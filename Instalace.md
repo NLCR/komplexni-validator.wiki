@@ -25,12 +25,20 @@ Více na http://jpylyzer.openpreservation.org/installation.html.
 ###Nastavení pracovního adresáře
 Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář obsahující soubor jpylyzer.exe (Windows), jplyzer (Debian, Ubuntu, apod.), nebo jpylyzer.py (ostatní). Např. C:\Program Files\jpylyzer pro Windows.
 ##ImageMagick
+Na http://www.imagemagick.org/script/binary-releases.php jsou ke stažení instalátory.
 ###Windows
-TODO
-###Linux
-TODO
+Stáhněte se instalátor z https://www.imagemagick.org/download/binaries/ImageMagick-7.0.3-9-Q16-x64-dll.exe, případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
 ###macOS
-TODO
+ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) následovně:
+
+```sudo port install ImageMagick```
+
+Alternativně lze stáhnout archiv tar.gz z https://www.imagemagick.org/download/binaries/ImageMagick-x86_64-apple-darwin15.6.0.tar.gz a rozbalit.
+
+###Ostatní (Unix, Linux, atd.)
+Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris). Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
+###Nastavení pracovního adresáře
+Pokud Validátor nenachází ImageMagick, je potřeba nastavit pracovní adresář obsahující soubor magick.exe (Windows), nebo soubory identify a convert (Linux, macOS, ostatní). Např. C:\Program Files\jhove pro Windows.
 ##Kakadu
 ###Windows
 TODO
