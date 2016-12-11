@@ -40,9 +40,12 @@ Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris). Pro
 ###Nastavení pracovního adresáře
 Pokud Validátor nenachází ImageMagick, je potřeba nastavit pracovní adresář obsahující soubor magick.exe (Windows), nebo soubory identify a convert (Linux, macOS, ostatní). Např. C:\Program Files\jhove pro Windows.
 ##Kakadu
+Kakadu je placený sofware. Pro nekomerční účely lze použít demo dostupné na http://kakadusoftware.com/downloads/. 
 ###Windows
-TODO
+Pro 32b i 64b verzi Windows si stáhněte [KDU78_Demo_Apps_for_Win32_160226.msi_.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_Win32_160226.msi_.zip), rozbalte a spusťte msi instalátor.
 ###Linux
-TODO
+Stáhněte si [KDU78_Demo_Apps_for_Linux-x86-64_160226.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_Linux-x86-64_160226.zip), resp. [KDU78_Demo_Apps_for_Linux-x86-32_160226.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_Linux-x86-32_160226.zip) pro 32b systém a rozbalte do požadovaného adresáře.
 ###macOS
-TODO
+Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip), rozbalte zip a spusťte instalátor dmg.
+###Nastavení pracovního adresáře
+Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
