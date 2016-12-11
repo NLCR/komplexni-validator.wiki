@@ -16,6 +16,9 @@ Instalace probíhá stejně pro všechny platformy:
 
 Předpokladem pro spuštění instalátoru je nainstalovaná java.
 Více zde: http://jhove.openpreservation.org/getting-started/.
+###Nastavení pracovního adresáře
+Pokud Validátor nenachází JHOVE, je potřeba nastavit pracovní adresář obsahující soubor jhove.bat (Windows), nebo jhove (Linux, macOS). Např. C:\Program Files\jhove pro Windows.
+
 ##Jpylyzer
 ###Windows
 TODO
