@@ -1,4 +1,13 @@
-#Instalace#
+Instalační soubory jsou ke stažení v sekci [releases](https://github.com/rzeh4n/psp-validator/releases).
+
+#Aplikace pro terminál/příkazový řádek (CLI)#
+Soubor PspValidatorCLI-verze.zip obsahuje adresář fDMF a soubor PspValidatorCLI-verze.jar. Instalace spočívá pouze v rozbalení archivu. CLI aplikace se spouští následovně:
+```
+java -jar PspValidatorCLI-verze.jar -fd fDMF -pd /cesta/k/psp
+```
+Je potřeba minimálně Java 8. 
+
+#Grafická aplikace (GUI)#
 ###Windows
 TODO
 ###Linux
