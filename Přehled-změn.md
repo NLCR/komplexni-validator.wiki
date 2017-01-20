@@ -4,6 +4,7 @@ První veřejná verze
 ##fDMF##
 * Doplněna specifikace Periodical 1.4
 * Doplněna specifikace Monograph 1.0
+* Ignoruje se jmenný prostor při získávání dat ze souboru INFO
 
 ##GUI##
 * Dialog "Sumarizace výsledků validace" je dostupný z menu (Sumarizace -> Sumarizace výsledků proběhlé validace)
