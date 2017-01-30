@@ -10,7 +10,3 @@ První veřejná verze
 ##GUI##
 * Dialog "Sumarizace výsledků validace" je dostupný z menu (Sumarizace -> Sumarizace výsledků proběhlé validace)
 * Opravy chyb
- * #1
- * #3
-
-##CLI##
