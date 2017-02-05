@@ -1,12 +1,16 @@
-###Verze 1.0###
+##Verze 1.0##
 První veřejná verze
-###Verze 1.1###
-##fDMF##
+##Verze 1.1##
+###fDMF###
 * Doplněna specifikace Periodical 1.4
 * Doplněna specifikace Monograph 1.0
 * Ignoruje se jmenný prostor při získávání dat ze souboru INFO
 * Úpravy zařazení do úrovní chyb ERROR, WARNING
 
-##GUI##
+###GUI###
 * Dialog "Sumarizace výsledků validace" je dostupný z menu (Sumarizace -> Sumarizace výsledků proběhlé validace)
+* Opravy chyb
+
+##Verze 1.2##
+* Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním validačním šablonám.
 * Opravy chyb
