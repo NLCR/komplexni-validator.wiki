@@ -16,3 +16,4 @@ První veřejná verze
 * Validace ALTO podle XSD.
 * Opravy chyb.
 * Validace PREMIS a MIX technických metadat podle XSD.
+* Validace autorskoprávních metadat CopyrightMD podle XSD.
