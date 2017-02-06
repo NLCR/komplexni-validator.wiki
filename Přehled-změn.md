@@ -14,4 +14,5 @@ První veřejná verze
 ##Verze 1.2##
 * Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním validačním šablonám.
 * Validace ALTO podle XSD.
-* Opravy chyb
+* Opravy chyb.
+* Validace PREMIS a MIX technických metadat podle XSD.
