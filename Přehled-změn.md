@@ -22,4 +22,4 @@ První veřejná verze
 ###Validace bibliografických metadat###
  * Úpravy šablon pro MODS, Dublin Core.
  * Úpravy validačního enginu.
-  * nový atribut _ignoreUnexpectedChildElements_ elementu _element_
+  * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
