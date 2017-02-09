@@ -17,3 +17,9 @@ První veřejná verze
 * Opravy chyb.
 * Validace PREMIS a MIX technických metadat podle XSD.
 * Validace autorskoprávních metadat CopyrightMD podle XSD.
+
+##Verze 1.3##
+###Validace bibliografických metadat###
+ * Úpravy šablon pro MODS, Dublin Core.
+ * Úpravy validačního enginu.
+  * nový atribut _ignoreUnexpectedChildElements_ elementu _element_
