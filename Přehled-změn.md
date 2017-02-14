@@ -23,3 +23,4 @@ První veřejná verze
  * Úpravy šablon pro MODS, Dublin Core.
  * Úpravy validačního enginu.
   * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
+  * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
