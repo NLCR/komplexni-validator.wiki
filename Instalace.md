@@ -1,23 +1,23 @@
-Instalační soubory jsou ke stažení v sekci [releases](https://github.com/rzeh4n/psp-validator/releases).
+Instalační soubory jsou ke stažení v sekci [releases](https://github.com/rzeh4n/komplexni-validator/releases).
 
 #Aplikace pro terminál/příkazový řádek (CLI)#
-Soubor `PspValidatorCLI-verze.zip` obsahuje adresář `fDMF` a soubor `PspValidatorCLI-verze.jar`. Instalace spočívá pouze v rozbalení archivu. CLI aplikace se spouští následovně:
+Soubor `KomplexniValidatorCLI-verze.zip` obsahuje adresář `fDMF` a soubor `KomplexniValidatorCLI-verze.jar`. Instalace spočívá pouze v rozbalení archivu. CLI aplikace se spouští následovně:
 ```
-java -jar PspValidatorCLI-verze.jar -fd fDMF -pd /cesta/k/psp
+java -jar KomplexniValidatorCLI-verze.jar -fd fDMF -pd /cesta/k/psp
 ```
 Je potřeba minimálně Java 8. 
 
 #Grafická aplikace (GUI)#
 ###Windows 64b
-Stáhněte a spusťte soubor `PspValidatorGUI-verze_Windows_x64.exe`. Instalátor skopíruje potřebné soubory a aplikaci bude možné spouštět přes seznam programů v hlavním menu Windows.
+Stáhněte a spusťte soubor `KomplexniValidatorGUI-verze_Windows_x64.exe`. Instalátor skopíruje potřebné soubory a aplikaci bude možné spouštět přes seznam programů v hlavním menu Windows.
 ###Linux 64b
-Stáhněte a rozbalte soubor `PspValidatorGUI-verze_Linux-x64.zip`. Aplikace se spouští přes binární soubor PspValidatorGUI v kořenovém adresáři.
+Stáhněte a rozbalte soubor `KomplexniValidatorGUI-verze_Linux-x64.zip`. Aplikace se spouští přes binární soubor KomplexniValidatorGUI v kořenovém adresáři.
 ###macOS (OS X) 64b
-Stáhněte a spusťte instalátor `PspValidatorGUI-verze_macOs_x64.dmg`.
+Stáhněte a spusťte instalátor `KomplexniValidatorGUI-verze_macOs_x64.dmg`.
 ###Ostatní###
-Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít čistě balík `PspValidatorGUI-version_universal.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
+Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít čistě balík `KomplexniValidatorGUI-version_universal.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
 ```
-java -jar PspValidatorGUI.jar
+java -jar KomplexniValidatorGUI.jar
 ```
 Opět je potřeba Java alespoň ve verzi 8.
 #Instalace nástrojů pro validaci obrazových souborů#
