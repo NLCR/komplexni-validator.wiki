@@ -19,6 +19,8 @@ První veřejná verze
 * Validace autorskoprávních metadat CopyrightMD podle XSD.
 
 ##Verze 1.3##
+ * Aplikace přejmenována z _Psp Validátor_ na _Komplexní validátor_ 
+
 ###Validace bibliografických metadat###
  * Úpravy šablon pro MODS, Dublin Core.
  * Úpravy validačního enginu.
