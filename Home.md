@@ -1,1 +1,1 @@
-Welcome to the psp-validator wiki!
+Welcome to the komplexni-validator wiki!
