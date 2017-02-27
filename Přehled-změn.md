@@ -20,6 +20,7 @@ První veřejná verze
 
 ##Verze 1.3##
  * Aplikace přejmenována z _Psp Validátor_ na _Komplexní validátor_ 
+ * Drobné úpravy jpeg2000 profilů
 
 ###Validace bibliografických metadat###
  * Úpravy šablon pro MODS, Dublin Core.
