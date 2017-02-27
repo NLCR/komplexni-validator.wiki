@@ -25,7 +25,7 @@ Stáhněte a rozbalte soubor `KomplexniValidatorGUI-verze_Linux-x64.zip`. Aplika
 ###macOS (OS X) 64b
 Stáhněte a spusťte instalátor `KomplexniValidatorGUI-verze_macOs_x64.dmg`.
 ###Ostatní###
-Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít čistě balík `KomplexniValidatorGUI-version_universal.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
+Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít balík `KomplexniValidatorGUI-verze.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
 ```
 java -jar KomplexniValidatorGUI.jar
 ```
