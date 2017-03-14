@@ -1,0 +1,2 @@
+##Poznámky##
+ * Není doporučeno používat mezery a diakritiku v adresářové cestě k PSP balíkům. Některé verze externích nástrojů pro validaci obrazových dat nezvládnou takové cesty zpracovat. Více v [#30](https://github.com/NLCR/komplexni-validator/issues/30).
