@@ -1,6 +1,6 @@
 Instalační soubory jsou ke stažení v sekci [releases](https://github.com/NLCR/komplexni-validator/releases).
 
-# Aplikace pro terminál/příkazový řádek (CLI) #
+# Aplikace pro terminál/příkazový řádek (CLI)#
 Soubor `KomplexniValidatorCLI-verze.zip` obsahuje adresář `validatorConfig` a soubor `KomplexniValidatorCLI-verze.jar`. Adresář [validatorConfig](https://github.com/NLCR/komplexni-validator/tree/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig) obsahuje formalizovaná pravidla pro jednotlivé verze DMF a konfiguraci sdílenou napříč verzemi, jako jsou kontrolované slovníky a definice spouštění a extrakcí výstupů externích nástrojů pro kontrolu obrazových dat.
 `KomplexniValidatorCLI-verze.jar` je samotná aplikace pro příkazový řádek.
 
