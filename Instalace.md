@@ -1,6 +1,6 @@
 Instalační soubory jsou ke stažení v sekci [releases](https://github.com/NLCR/komplexni-validator/releases).
 
-#Aplikace pro terminál/příkazový řádek (CLI)#
+# Aplikace pro terminál/příkazový řádek (CLI)#
 Soubor `KomplexniValidatorCLI-verze.zip` obsahuje adresář `validatorConfig` a soubor `KomplexniValidatorCLI-verze.jar`. Adresář [validatorConfig](https://github.com/NLCR/komplexni-validator/tree/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig) obsahuje formalizovaná pravidla pro jednotlivé verze DMF a konfiguraci sdílenou napříč verzemi, jako jsou kontrolované slovníky a definice spouštění a extrakcí výstupů externích nástrojů pro kontrolu obrazových dat.
 `KomplexniValidatorCLI-verze.jar` je samotná aplikace pro příkazový řádek.
 
@@ -17,21 +17,21 @@ java -jar KomplexniValidatorCLI-verze.jar --help
 
 Je potřeba minimálně Java 8. 
 
-#Grafická aplikace (GUI)#
-###Windows 64b
+# Grafická aplikace (GUI)#
+### Windows 64b
 Stáhněte a spusťte soubor `KomplexniValidatorGUI-verze_Windows_x64.exe`. Instalátor skopíruje potřebné soubory a aplikaci bude možné spouštět přes seznam programů v hlavním menu Windows.
-###Linux 64b
+### Linux 64b
 Stáhněte a rozbalte soubor `KomplexniValidatorGUI-verze_Linux-x64.zip`. Aplikace se spouští přes binární soubor KomplexniValidatorGUI v kořenovém adresáři.
-###macOS (OS X) 64b
+### macOS (OS X) 64b
 Stáhněte a spusťte instalátor `KomplexniValidatorGUI-verze_macOs_x64.dmg`.
-###Ostatní###
+### Ostatní###
 Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít balík `KomplexniValidatorGUI-verze.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
 ```
 java -jar KomplexniValidatorGUI.jar
 ```
 Opět je potřeba Java alespoň ve verzi 8.
-#Instalace nástrojů pro validaci obrazových souborů#
-##JHOVE
+# Instalace nástrojů pro validaci obrazových souborů#
+## JHOVE
 Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
 Instalace probíhá stejně pro všechny platformy:
@@ -41,28 +41,28 @@ Instalace probíhá stejně pro všechny platformy:
 
 Předpokladem pro spuštění instalátoru je nainstalovaná java.
 Více zde: http://jhove.openpreservation.org/getting-started/.
-###Nastavení pracovního adresáře
+### Nastavení pracovního adresáře
 Pokud Validátor nenachází JHOVE, je potřeba nastavit pracovní adresář obsahující soubor jhove.bat (Windows), nebo jhove (Linux, macOS). Např. C:\Program Files\jhove pro Windows.
-##Jpylyzer
+## Jpylyzer
 Na http://jpylyzer.openpreservation.org/installation.html jsou k dispozici instalátory pro Windows (32b a 64b verze) a pro Debian (32b a 64b). Instalátory pro Windows jsou pouze zip archivy, celá instalace spočívá v rozbalení do požadované složky. 
 Pro ostatní platformy je možné spustit Jpylyzer jako Python skript. Kromě instalace Pythonu je potřeba stáhnout a rozbalit zdrojové kódy konkrétní verze z https://github.com/openpreserve/jpylyzer/releases (Source code (zip) nebo Source code (tar.gz)). 
 Více na http://jpylyzer.openpreservation.org/installation.html.
-###Nastavení pracovního adresáře
+### Nastavení pracovního adresáře
 Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář obsahující soubor jpylyzer.exe (Windows), jplyzer (Debian, Ubuntu, apod.), nebo jpylyzer.py (ostatní). Např. C:\Program Files\jpylyzer pro Windows.
-##ImageMagick
+## ImageMagick
 Na http://www.imagemagick.org/script/binary-releases.php jsou ke stažení instalátory.
-###Windows
+### Windows
 Stáhněte se instalátor z https://www.imagemagick.org/download/binaries/ImageMagick-7.0.3-9-Q16-x64-dll.exe, případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
-###macOS
+### macOS
 ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) následovně:
 
 ```sudo port install ImageMagick```
 
 Alternativně lze stáhnout archiv tar.gz z https://www.imagemagick.org/download/binaries/ImageMagick-x86_64-apple-darwin15.6.0.tar.gz a rozbalit.
 
-###Ostatní (Unix, Linux, atd.)
+### Ostatní (Unix, Linux, atd.)
 Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris). Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
-###Nastavení pracovního adresáře
+### Nastavení pracovního adresáře
 Pokud Validátor nenachází ImageMagick, je potřeba nastavit pracovní adresář obsahující soubor magick.exe (Windows), nebo soubory identify a convert (Linux, macOS, ostatní). Např. C:\Program Files\jhove pro Windows.
 ## Kakadu
 Kakadu je placený sofware. Pro nekomerční účely lze použít demo dostupné na http://kakadusoftware.com/downloads/. 
