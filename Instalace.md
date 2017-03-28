@@ -73,4 +73,4 @@ Stáhněte si [KDU78_Demo_Apps_for_Linux-x86-64_160226.zip](http://kakadusoftwar
 ###macOS
 Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip), rozbalte zip a spusťte instalátor dmg.
 ###Nastavení pracovního adresáře
-Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro **Windows**.
+Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
