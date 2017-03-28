@@ -24,13 +24,13 @@ Stáhněte a spusťte soubor `KomplexniValidatorGUI-verze_Windows_x64.exe`. Inst
 Stáhněte a rozbalte soubor `KomplexniValidatorGUI-verze_Linux-x64.zip`. Aplikace se spouští přes binární soubor KomplexniValidatorGUI v kořenovém adresáři.
 ### macOS (OS X) 64b
 Stáhněte a spusťte instalátor `KomplexniValidatorGUI-verze_macOs_x64.dmg`.
-### Ostatní###
+### Ostatní
 Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít balík `KomplexniValidatorGUI-verze.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
 ```
 java -jar KomplexniValidatorGUI.jar
 ```
 Opět je potřeba Java alespoň ve verzi 8.
-# Instalace nástrojů pro validaci obrazových souborů#
+# Instalace nástrojů pro validaci obrazových souborů
 ## JHOVE
 Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
