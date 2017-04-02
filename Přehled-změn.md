@@ -1,32 +1,34 @@
-##Verze 1.0##
+## Verze 1.0 ##
 První veřejná verze
-##Verze 1.1##
-###fDMF###
+## Verze 1.1 ##
+### fDMF ###
 * Doplněna specifikace Periodical 1.4
 * Doplněna specifikace Monograph 1.0
 * Ignoruje se jmenný prostor při získávání dat ze souboru INFO
 * Úpravy zařazení do úrovní chyb ERROR, WARNING
 
-###GUI###
+### GUI ###
 * Dialog "Sumarizace výsledků validace" je dostupný z menu (Sumarizace -> Sumarizace výsledků proběhlé validace)
 * Opravy chyb
 
-##Verze 1.2##
+## Verze 1.2 ##
 * Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním validačním šablonám.
 * Validace ALTO podle XSD.
 * Opravy chyb.
 * Validace PREMIS a MIX technických metadat podle XSD.
 * Validace autorskoprávních metadat CopyrightMD podle XSD.
 
-##Verze 1.3##
+## Verze 1.3 ##
  * Aplikace přejmenována z _Psp Validátor_ na _Komplexní validátor_ 
  * Drobné úpravy jpeg2000 profilů
 
-###Validace bibliografických metadat###
+### Validace bibliografických metadat ###
  * Úpravy šablon pro MODS, Dublin Core.
  * Úpravy validačního enginu.
   * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
   * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
 
-##Verze 1.4 (v přípravě)##
+## Verze 1.4 (v přípravě) ##
  * Úpravy šablon pro MODS, Dublin Core.
+ * Validace CopyrightMD oproti metadatovému profilu
+ * Validace technických metadat (PREMIS, MIX)
