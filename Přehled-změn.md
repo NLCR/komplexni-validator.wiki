@@ -29,6 +29,7 @@ První veřejná verze
   * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
 
 ## Verze 1.4 (v přípravě) ##
+ * Opravy chyb
  * Úpravy šablon pro MODS, Dublin Core.
  * Validace CopyrightMD oproti metadatovému profilu
  * Validace technických metadat (PREMIS, MIX)
