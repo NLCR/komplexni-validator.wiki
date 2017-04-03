@@ -28,7 +28,7 @@ První veřejná verze
   * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
   * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
 
-## Verze 1.4 (v přípravě) ##
+## Verze 1.4 ##
  * Opravy chyb
  * Úpravy šablon pro MODS, Dublin Core.
  * Validace CopyrightMD oproti metadatovému profilu
