@@ -37,4 +37,5 @@ První veřejná verze
 ## Verze 1.5 (v přípravě) ##
  * Validace fyzických a logických strukturálních map
  * Úpravy profilů pro technická metadata
+ * Úpravy profilů pro bibliografická metadata
 
