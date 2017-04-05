@@ -33,3 +33,8 @@ První veřejná verze
  * Úpravy šablon pro MODS, Dublin Core.
  * Validace CopyrightMD oproti metadatovému profilu
  * Validace technických metadat (PREMIS, MIX)
+
+## Verze 1.5 (v přípravě) ##
+ * Validace fyzických a logických strukturálních map
+ * Úpravy profilů pro technická metadata
+
