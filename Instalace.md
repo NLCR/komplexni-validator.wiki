@@ -52,6 +52,15 @@ Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Ja
 java -jar KomplexniValidatorGUI.jar
 ```
 Opět je potřeba Java alespoň ve verzi 8.
+#### Poznámka
+Můžete se setkat s následující chybou:
+```
+Error: Could not find or load main class nkp.pspValidator.gui.Main
+```
+V tomto případě může být problém v chybějící komponentě javaFx. Řešením je její doinstalanace, například následovně pro Linux a openJDK:
+```
+apt-get install openjfx
+```
 # Instalace nástrojů pro validaci obrazových souborů
 ## JHOVE
 Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
