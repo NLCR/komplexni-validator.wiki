@@ -34,8 +34,12 @@ První veřejná verze
  * Validace CopyrightMD oproti metadatovému profilu
  * Validace technických metadat (PREMIS, MIX)
 
-## Verze 1.5 (v přípravě) ##
+## Verze 1.5 ##
  * Validace fyzických a logických strukturálních map
  * Úpravy profilů pro technická metadata
  * Úpravy profilů pro bibliografická metadata
-
+ * Změny CLI
+   * nelze nadále vynutit typ DMF (Monografie/Periodikum) přes parametr _--dmf-type_, ten se vždy zjišťuje z dat PSP balíku.
+   * parametr --dmf-version nahrazen parametry _--prefer-dmf-mon-version_, _--prefer-dmf-per-version_, _--force-dmf-mon-version_ a _--force-dmf-per-version_.
+   * možnost validovat adresář, nebo zip obsahující více PSP balíků
+   * možost validovat PSP balík nejen jako adresář, ale i zabalený v ZIP souboru
