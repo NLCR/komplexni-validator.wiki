@@ -83,7 +83,7 @@ Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář 
 ## ImageMagick
 Na http://www.imagemagick.org/script/binary-releases.php jsou ke stažení instalátory.
 ### Windows
-Stáhněte se instalátor z https://www.imagemagick.org/download/binaries/ImageMagick-7.0.3-9-Q16-x64-dll.exe, případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
+Stáhněte se instalátor z http://www.imagemagick.org/script/binary-releases.php#windows (ImageMagick-7.0.5-4-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
 ### macOS
 ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) následovně:
 
