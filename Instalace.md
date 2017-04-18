@@ -92,7 +92,7 @@ ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) ná
 Alternativně lze stáhnout archiv tar.gz z http://www.imagemagick.org/script/binary-releases.php#macosx a rozbalit.
 
 ### Ostatní (Unix, Linux, atd.)
-Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris). Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
+Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris) http://www.imagemagick.org/script/binary-releases.php#unix. Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází ImageMagick, je potřeba nastavit pracovní adresář obsahující soubor magick.exe (Windows), nebo soubory identify a convert (Linux, macOS, ostatní). Např. C:\Program Files\jhove pro Windows.
 ## **Kakadu**
