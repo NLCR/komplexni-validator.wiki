@@ -18,6 +18,7 @@ java -jar KomplexniValidatorCLI-verze.jar
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp /cesta/k/zip/souborupsp/baliku
              --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
+             --action VALIDATE_PSP
 ```
 ## Validace skupiny PSP balíků (adresář) ##
 ```
@@ -32,6 +33,7 @@ java -jar KomplexniValidatorCLI-verze.jar
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp-group /cesta/k/zip/souboruobsahujicim/psp/baliky
              --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
+             --action VALIDATE_PSP_GROUP
 ```
 
 Případně s dalšími nepovinnými parametry. Přesný seznam parametrů lze zjistit následovně:
