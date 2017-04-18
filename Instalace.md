@@ -89,7 +89,7 @@ ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) ná
 
 ```sudo port install ImageMagick```
 
-Alternativně lze stáhnout archiv tar.gz z https://www.imagemagick.org/download/binaries/ImageMagick-x86_64-apple-darwin15.6.0.tar.gz a rozbalit.
+Alternativně lze stáhnout archiv tar.gz z http://www.imagemagick.org/script/binary-releases.php#macosx a rozbalit.
 
 ### Ostatní (Unix, Linux, atd.)
 Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris). Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
