@@ -10,6 +10,7 @@ Instalace spočívá pouze v rozbalení archivu. CLI aplikace se spouští násl
 java -jar KomplexniValidatorCLI-verze.jar 
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp /cesta/k/adresari/psp/baliku
+             --action VALIDATE_PSP
 ```
 ## Validace PSP balíku (ZIP soubor) ##
 ```
