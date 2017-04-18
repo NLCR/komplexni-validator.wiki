@@ -43,3 +43,5 @@ První veřejná verze
    * parametr --dmf-version nahrazen parametry _--prefer-dmf-mon-version_, _--prefer-dmf-per-version_, _--force-dmf-mon-version_ a _--force-dmf-per-version_.
    * možnost validovat adresář, nebo zip obsahující více PSP balíků
    * možost validovat PSP balík nejen jako adresář, ale i zabalený v ZIP souboru
+
+## Příští verze ##
