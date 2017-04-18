@@ -24,6 +24,7 @@ java -jar KomplexniValidatorCLI-verze.jar
 java -jar KomplexniValidatorCLI-verze.jar 
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp-group /cesta/k/adresari/obsahujicim/psp/baliky
+             --action VALIDATE_PSP_GROUP
 ```
 ## Validace skupiny PSP balíků (ZIP soubor) ##
 ```
