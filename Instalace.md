@@ -65,6 +65,10 @@ V tomto případě může být problém v chybějící komponentě javaFx. Řeš
 ```
 apt-get install openjfx
 ```
+Pro Arch Linux:
+```
+pacman -S java-openjfx
+```
 # Instalace nástrojů pro validaci obrazových souborů
 ## JHOVE
 Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
