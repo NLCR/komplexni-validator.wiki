@@ -44,4 +44,9 @@ První veřejná verze
    * možnost validovat adresář, nebo zip obsahující více PSP balíků
    * možost validovat PSP balík nejen jako adresář, ale i zabalený v ZIP souboru
 
+## Verze 1.6 ##
+ * Opravy chyb
+ * Úpravy validačních šablon a profilů
+
+
 ## Příští verze ##
