@@ -47,6 +47,9 @@ První veřejná verze
 ## Verze 1.6 ##
  * Opravy chyb
  * Úpravy validačních šablon a profilů
-
+    * dočasně zakomentována kontrola plnění atributu Type s hodnotou periodical (pro DMF 1.6), issue #41
+    * element dc:source nově nepovinný, issue #40
+    * element linkingEventIdentifier pro archivační kopie (PS) opět nepovinný
+    * validace obrazových dat, počet komponent může být jen 1 nebo 3
 
 ## Příští verze ##
