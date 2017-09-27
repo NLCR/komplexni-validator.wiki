@@ -70,6 +70,7 @@ Pro Arch Linux:
 pacman -S java-openjfx
 ```
 # Instalace nástrojů pro validaci obrazových souborů
+(v některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. #52, je tedy možné, že některé nástroje bude třeba aktualizovat)
 ## JHOVE
 Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
@@ -91,7 +92,7 @@ Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář 
 ## ImageMagick
 Na http://www.imagemagick.org/script/binary-releases.php jsou ke stažení instalátory.
 ### Windows
-Stáhněte se instalátor z http://www.imagemagick.org/script/binary-releases.php#windows (ImageMagick-7.0.5-4-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
+Stáhněte se instalátor z http://www.imagemagick.org/script/binary-releases.php#windows (kvůli #52 doporučujeme od verze ImageMagick-7.0.7-3-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
 ### macOS
 ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) následovně:
 
