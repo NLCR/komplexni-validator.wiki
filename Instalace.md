@@ -90,7 +90,7 @@ Více na http://jpylyzer.openpreservation.org/installation.html.
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář obsahující soubor jpylyzer.exe (Windows), jplyzer (Debian, Ubuntu, apod.), nebo jpylyzer.py (ostatní). Např. C:\Program Files\jpylyzer pro Windows.
 ## ImageMagick
-Na http://www.imagemagick.org/script/binary-releases.php jsou ke stažení instalátory.
+Na https://www.imagemagick.org/script/download.php jsou ke stažení instalátory.
 ### Windows
 Stáhněte se instalátor z http://www.imagemagick.org/script/binary-releases.php#windows (kvůli [#52]( https://github.com/NLCR/komplexni-validator/issues/52) doporučujeme od verze ImageMagick-7.0.7-3-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
 ### macOS
