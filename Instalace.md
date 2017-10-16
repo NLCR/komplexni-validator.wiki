@@ -92,16 +92,16 @@ Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář 
 ## ImageMagick
 Na https://www.imagemagick.org/script/download.php jsou ke stažení instalátory.
 ### Windows
-Stáhněte se instalátor z http://www.imagemagick.org/script/binary-releases.php#windows (kvůli [#52]( https://github.com/NLCR/komplexni-validator/issues/52) doporučujeme od verze ImageMagick-7.0.7-3-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
+Stáhněte se instalátor z https://www.imagemagick.org/script/download.php#windows (kvůli [#52]( https://github.com/NLCR/komplexni-validator/issues/52) doporučujeme od verze ImageMagick-7.0.7-3-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
 ### macOS
 ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) následovně:
 
 ```sudo port install ImageMagick```
 
-Alternativně lze stáhnout archiv tar.gz z http://www.imagemagick.org/script/binary-releases.php#macosx a rozbalit.
+Alternativně lze stáhnout archiv tar.gz z https://www.imagemagick.org/script/download.php#macosx a rozbalit.
 
 ### Ostatní (Unix, Linux, atd.)
-Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris) http://www.imagemagick.org/script/binary-releases.php#unix. Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
+Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris) https://www.imagemagick.org/script/download.php#unix. Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází ImageMagick, je potřeba nastavit pracovní adresář obsahující soubor magick.exe (Windows), nebo soubory identify a convert (Linux, macOS, ostatní). Např. C:\Program Files\jhove pro Windows.
 ## **Kakadu**
