@@ -1,38 +1,17 @@
-## Verze 1.0 ##
-První veřejná verze
-## Verze 1.1 ##
-### fDMF ###
-* Doplněna specifikace Periodical 1.4
-* Doplněna specifikace Monograph 1.0
-* Ignoruje se jmenný prostor při získávání dat ze souboru INFO
-* Úpravy zařazení do úrovní chyb ERROR, WARNING
-
-### GUI ###
-* Dialog "Sumarizace výsledků validace" je dostupný z menu (Sumarizace -> Sumarizace výsledků proběhlé validace)
-* Opravy chyb
-
-## Verze 1.2 ##
-* Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním validačním šablonám.
-* Validace ALTO podle XSD.
-* Opravy chyb.
-* Validace PREMIS a MIX technických metadat podle XSD.
-* Validace autorskoprávních metadat CopyrightMD podle XSD.
-
-## Verze 1.3 ##
- * Aplikace přejmenována z _Psp Validátor_ na _Komplexní validátor_ 
- * Drobné úpravy jpeg2000 profilů
-
-### Validace bibliografických metadat ###
- * Úpravy šablon pro MODS, Dublin Core.
- * Úpravy validačního enginu.
-  * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
-  * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
-
-## Verze 1.4 ##
+## Verze 1.7 (ve vývoji) ##
  * Opravy chyb
- * Úpravy šablon pro MODS, Dublin Core.
- * Validace CopyrightMD oproti metadatovému profilu
- * Validace technických metadat (PREMIS, MIX)
+ * Úpravy validačních šablon a profilů
+   * [issue #56](https://github.com/NLCR/komplexni-validator/issues/56): V PREMIS se kontroluje odkazování z (ID=OBJ_003) na archivní kopii (OBJ_002) namísto primární sken (ID=OBJ_001). 
+   * [issue #48](https://github.com/NLCR/komplexni-validator/issues/48): Úprava povinnosti atributu type elementu mods:name
+   * [issue #47](https://github.com/NLCR/komplexni-validator/issues/47): Chyba v šabloně nezprávně způsobovala v určitých případech chybovou hlášku pro element mods:namePart bez atributu type.
+
+## Verze 1.6 ##
+ * Opravy chyb
+ * Úpravy validačních šablon a profilů
+    * dočasně zakomentována kontrola plnění atributu Type s hodnotou periodical (pro DMF 1.6), issue #41
+    * element dc:source nově nepovinný, issue #40
+    * element linkingEventIdentifier pro archivační kopie (PS) opět nepovinný
+    * validace obrazových dat, počet komponent může být jen 1 nebo 3
 
 ## Verze 1.5 ##
  * Validace fyzických a logických strukturálních map
@@ -44,18 +23,49 @@ První veřejná verze
    * možnost validovat adresář, nebo zip obsahující více PSP balíků
    * možost validovat PSP balík nejen jako adresář, ale i zabalený v ZIP souboru
 
-## Verze 1.6 ##
+## Verze 1.4 ##
  * Opravy chyb
- * Úpravy validačních šablon a profilů
-    * dočasně zakomentována kontrola plnění atributu Type s hodnotou periodical (pro DMF 1.6), issue #41
-    * element dc:source nově nepovinný, issue #40
-    * element linkingEventIdentifier pro archivační kopie (PS) opět nepovinný
-    * validace obrazových dat, počet komponent může být jen 1 nebo 3
+ * Úpravy šablon pro MODS, Dublin Core.
+ * Validace CopyrightMD oproti metadatovému profilu
+ * Validace technických metadat (PREMIS, MIX)
 
-## Verze 1.7 (ve vývoji) ##
- * Opravy chyb
- * Úpravy validačních šablon a profilů
-   * [issue #56](https://github.com/NLCR/komplexni-validator/issues/56): V PREMIS se kontroluje odkazování z (ID=OBJ_003) na archivní kopii (OBJ_002) namísto primární sken (ID=OBJ_001). 
-   * [issue #48](https://github.com/NLCR/komplexni-validator/issues/48): Úprava povinnosti atributu type elementu mods:name
-   * [issue #47](https://github.com/NLCR/komplexni-validator/issues/47): Chyba v šabloně nezprávně způsobovala v určitých případech chybovou hlášku pro element mods:namePart bez atributu type.
+## Verze 1.3 ##
+ * Aplikace přejmenována z _Psp Validátor_ na _Komplexní validátor_ 
+ * Drobné úpravy jpeg2000 profilů
+
+### Validace bibliografických metadat ###
+ * Úpravy šablon pro MODS, Dublin Core.
+ * Úpravy validačního enginu.
+  * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
+  * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
+
+## Verze 1.2 ##
+* Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním validačním šablonám.
+* Validace ALTO podle XSD.
+* Opravy chyb.
+* Validace PREMIS a MIX technických metadat podle XSD.
+* Validace autorskoprávních metadat CopyrightMD podle XSD.
+
+## Verze 1.1 ##
+### fDMF ###
+* Doplněna specifikace Periodical 1.4
+* Doplněna specifikace Monograph 1.0
+* Ignoruje se jmenný prostor při získávání dat ze souboru INFO
+* Úpravy zařazení do úrovní chyb ERROR, WARNING
+
+### GUI ###
+* Dialog "Sumarizace výsledků validace" je dostupný z menu (Sumarizace -> Sumarizace výsledků proběhlé validace)
+* Opravy chyb
+
+## Verze 1.0 ##
+První veřejná verze
+
+
+
+
+
+
+
+
+
 
