@@ -52,4 +52,8 @@ První veřejná verze
     * element linkingEventIdentifier pro archivační kopie (PS) opět nepovinný
     * validace obrazových dat, počet komponent může být jen 1 nebo 3
 
-## Příští verze ##
+## Verze 1.7 (ve vývoji) ##
+ * Opravy chyb
+ * Úpravy validačních šablon a profilů
+   * [issue #56](https://github.com/NLCR/komplexni-validator/issues/56): V PREMIS se kontroluje odkazování z (ID=OBJ_003) na archivní kopii (OBJ_002) namísto primární sken (ID=OBJ_001). 
+
