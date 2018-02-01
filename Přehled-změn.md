@@ -56,5 +56,6 @@ První veřejná verze
  * Opravy chyb
  * Úpravy validačních šablon a profilů
    * [issue #56](https://github.com/NLCR/komplexni-validator/issues/56): V PREMIS se kontroluje odkazování z (ID=OBJ_003) na archivní kopii (OBJ_002) namísto primární sken (ID=OBJ_001). 
-   * [issue #48](https://github.com/NLCR/komplexni-validator/issues/48): Úprava povinnosti atributu mods:name/mods:namePart/@type
+   * [issue #48](https://github.com/NLCR/komplexni-validator/issues/48): Úprava povinnosti atributu type elementu mods:name
+   * [issue #47](https://github.com/NLCR/komplexni-validator/issues/47): Chyba v šabloně nezprávně způsobovala v určitých případech chybovou hlášku pro element mods:namePart bez atributu type.
 
