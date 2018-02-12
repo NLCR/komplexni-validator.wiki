@@ -6,7 +6,8 @@
    * [issue #47](https://github.com/NLCR/komplexni-validator/issues/47): Chyba v šabloně nezprávně způsobovala v určitých případech chybovou hlášku pro element mods:namePart bez atributu type.
    * [issue #53](https://github.com/NLCR/komplexni-validator/issues/53) a [issue #42](https://github.com/NLCR/komplexni-validator/issues/42): Upraveny povolené hodnoty typů stránek ve fyzických strukturálních mapách. 
    * [issue #41](https://github.com/NLCR/komplexni-validator/issues/41): U fyzických strukturálních map se nekontroluje obsah atributu TYPE elementu div pro monografii/periodikum, protože DMF nevyžaduje konkrétní hodnoty.
-   * [issue 45#](https://github.com/NLCR/komplexni-validator/issues/45): Pro přílohy Monografie není nadále dc:creator povinný (fDMF Monografie 1.2).
+   * [issue #45](https://github.com/NLCR/komplexni-validator/issues/45): Pro přílohy Monografie není nadále dc:creator povinný (fDMF Monografie 1.2).
+   * [issue #57](https://github.com/NLCR/komplexni-validator/issues/57): Kontrolují se hlavičky mets:metsHdr
 
 ## Verze 1.6 ##
  * Opravy chyb
