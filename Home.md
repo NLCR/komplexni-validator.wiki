@@ -4,7 +4,7 @@ Nástroj existuje jako grafická aplikace (GUI) ve verzích pro MacOS, Windows a
 Validovat lze buď jeden balíček jako adresář či zip archiv, nebo skupinu balíčků v adresáři/zipu.
 
 ## DMF
-DMF jsou standardy zhmotněné v podobě PDF dokumentů popisujícími požadovanou a doporučenou strukturu balíčků v podobě souborů, strukturálních, popisných, technických a dalších metadat, obrazových a OCR dat apod.
+DMF jsou standardy v podobě PDF dokumentů popisujícími požadovanou a doporučenou strukturu balíčků v podobě souborů, strukturálních, popisných, technických a dalších metadat, obrazových a OCR dat apod.
 Standardy DMF jsou dostupné na http://www.ndk.cz/standardy-digitalizace/metadata, s případnými odkazy na další standardy http://www.ndk.cz/standardy-digitalizace.
 ## fDMF
 Komplexní validátor zavádí tzv. **formalizované DMF** (dále fDMF), tedy DMF převedené na formální technickou specifikaci. Komplexní validátor tak validuje balíček podle konkrétní fDMF. Validátor je schopen vybrat vhodnou fDMF podle obsahu balíčku, lze ale uživatelsky vynutit validaci podle zvolené fDMF. 
