@@ -8,6 +8,7 @@ DMF jsou standardy v podobě PDF dokumentů, které  popisují požadovanou a do
 Standardy DMF jsou dostupné na http://www.ndk.cz/standardy-digitalizace/metadata, s odkazy na další standardy digitalizace http://www.ndk.cz/standardy-digitalizace.
 ## fDMF
 Komplexní validátor zavádí tzv. **formalizované DMF** (dále fDMF), tedy DMF převedené na formální technickou specifikaci. Komplexní validátor tak validuje balíček podle konkrétní fDMF. Validátor je schopen vybrat vhodnou fDMF podle obsahu balíčku, lze ale uživatelsky vynutit validaci podle zvolené fDMF. 
+Aktuální podoby fDMF jsou dostupné zde: https://github.com/NLCR/komplexni-validator/tree/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/fDMF
 
 ### Obsah fDMF
  * _rules.xml_ - seznam validačních pravidel rozdělených do sekcí
@@ -35,7 +36,7 @@ Obsah:
   * _metadata_profile_example_mods.xml_ - příklad metadatového profilu s popisem všech možností jazyka na konkrétních příkladech
 
 ## Úpravy přes změnu konfigurace validátoru a fDMF
-TODO
+Komplexní validátor byl navrhován tak, aby byly validace obecně rozšiřitelné a upravovatelné bez nutnosti velkého zásaho do zdrojového kódu validátoru. 
 
 ## Podporované DMF / existující fDMF
 Komplexní validátor v aktuální verzi (1.6) umožňuje validovat podle následujících aktuálních standardů DMF:
