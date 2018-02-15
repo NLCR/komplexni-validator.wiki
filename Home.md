@@ -46,10 +46,8 @@ Nelze naopak přidávat a upravovat validační a vyhodnocovací funkce v functi
 
 ### v rámci fDMF
  * upravovat metadatové profily pro popisná metadata
- * upravovat a přidávat pravidla do rules.xml
-
-
-  
+ * upravovat profily pro validace obrazových dat nástroji třetích stran
+ * upravovat a přidávat pravidla, promměnné a vzory v rules.xml  
 
 ## Podporované DMF / existující fDMF
 Komplexní validátor v aktuální verzi (1.6) umožňuje validovat podle následujících aktuálních standardů DMF:
