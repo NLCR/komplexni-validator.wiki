@@ -1,7 +1,7 @@
 # Komplexní validátor
 Komplexní validátor je softwarový nástroj určený pro validaci digitalizačních balíčků (PSP/SIP) podle standardů **Definice metadatových formátů** (dále DMF). 
 Nástroj existuje jako grafická aplikace (GUI) ve verzích pro MacOS, Windows a Linux a také jako aplikace pro příkazový řádek (CLI). 
-Je možné validovat jeden balíček jako adresář anebo soubor zip obsahujícím adresář balíčku. Validovat lze také skupinu balíčků v adresáři/zipu.
+Validovat lze buď jeden balíček jako adresář či zip archiv, nebo skupinu balíčků v adresáři/zipu.
 
 ## DMF
 DMF jsou standardy zhmotněné v podobě PDF dokumentů popisujícími požadovanou a doporučenou strukturu balíčků v podobě souborů, strukturálních, popisných, technických a dalších metadat, obrazových a OCR dat apod.
