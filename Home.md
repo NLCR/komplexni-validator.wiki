@@ -36,7 +36,20 @@ Obsah:
   * _metadata_profile_example_mods.xml_ - příklad metadatového profilu s popisem všech možností jazyka na konkrétních příkladech
 
 ## Úpravy přes změnu konfigurace validátoru a fDMF
-Komplexní validátor byl navrhován tak, aby byly validace obecně rozšiřitelné a upravovatelné bez nutnosti velkého zásaho do zdrojového kódu validátoru. 
+Komplexní validátor byl navrhován tak, aby byly validace obecně rozšiřitelné a upravovatelné bez nutnosti velkého zásaho do zdrojového kódu validátoru. Uživatel pro testovací a jiné účely může konfiguraci validátoru upravovat, zejména:
+### pro celý validátor
+ * upravovat existující slovníky
+ * přidávat nové slovníky
+ * upravovat _imageUtils.xml_, což dává smysl v případech, kdy je potřeba se přizpůsobit nové verzi nástroje třetí strany pro validaci obrázků, například pokud se změnil proud, do kterého nástroj vypisuje výsledky, jinak vypadá výpis nástroje pro zjištění verze apod.
+
+Nelze naopak přidávat a upravovat validační a vyhodnocovací funkce v functions/validationFunctions.xml a functions/evaluationFunctions.xml. Funkce jsou tam popsány jen za účelem dokumentace funkcí a jejich parametrů, realně musí být funkce implementovány v Javovém kódu.  
+
+### v rámci fDMF
+ * upravovat metadatové profily pro popisná metadata
+ * upravovat a přidávat pravidla do rules.xml
+
+
+  
 
 ## Podporované DMF / existující fDMF
 Komplexní validátor v aktuální verzi (1.6) umožňuje validovat podle následujících aktuálních standardů DMF:
