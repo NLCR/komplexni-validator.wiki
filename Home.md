@@ -2,17 +2,13 @@
 Komplexní validátor je softwarový nástroj určený pro validaci digitalizačních balíčků (PSP/SIP) podle standardů **Definice metadatových formátů** (dále DMF). 
 
 
-
-
-
-## DMF a fDMF
-### DMF
+## DMF
 DMF jsou standardy zhmotněné v podobě PDF dokumentů popisujícími požadovanou a doporučenou strukturu balíčků v podobě souborů, strukturálních, popisných, technických a dalších metadat, obrazových a OCR dat apod.
 Standardy DMF jsou dostupné na http://www.ndk.cz/standardy-digitalizace/metadata, s případnými odkazy na další standardy http://www.ndk.cz/standardy-digitalizace.
-### fDMF
+## fDMF
 Komplexní validátor zavádí tzv. **formalizované DMF** (dále fDMF), tedy DMF převedené na formální technickou specifikaci. Komplexní validátor tak validuje balíček podle konkrétní fDMF. Validátor je schopen vybrat vhodnou fDMF podle obsahu balíčku, lze ale uživatelsky vynutit validaci podle zvolené fDMF. 
 
-#### Obsah fDMF
+### Obsah fDMF
  * _rules.xml_ - seznam validačních pravidel rozdělených do sekcí
  * _patterns.xml_ - seznam "vzorů" oproti kterým jsou vyhodnocovány typicky názvy souborů
  * _variables.xml_ - seznam "proměnných", které se společně se vzory používají ve validačních pravidlech
@@ -23,9 +19,24 @@ Komplexní validátor zavádí tzv. **formalizované DMF** (dále fDMF), tedy DM
  * adresář _metsProfiles_ - obsahuje soubory metadatových profilů pro základní validace METS záznamů, nicméně většina validačních pravidel zahrnující METS se týká struktury souborů a dat v nich, což je nad možnosti jazyka metadatových profilů, proto se zde kontrolují jen základní věci typu hlaviček METS a většina ostatních validací je ve vlastních pravidlech
  * adresář _jpeg2000Profiles_ - profily pro validace výstupů nástrojů třetích stran pro kontrolu obrazových dat (imageMagick, jhove, jpylyzer, kakadu) ve verzích pro archivní a uživatelské kopie obrázků
 
+## Konfigurace validátoru
+Komplexní validátor obsahuje další konfiguraci, která je společná pro validace přes všechny fDMF, ta je dostupná na:
+https://github.com/NLCR/komplexni-validator/tree/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig
+Obsah:
+ * adresář _dictionaries_ - obsahuje slovníky používané ve validačních pravidlech, slovník zde znamená výčet povolených hodnot, např. kódy institucí (SIGLA) nebo kódy jazyků podle ISO 639-2
+ * adresář _functions_ - obsahuje definice validačních a vyhodnocovacích funkcí. Validační funkce se používají ve validačních pravidlech (rules.xml), kde dostávají na vstupu proměnné, vzory a konstantní hodnoty. Vyhodnocovací funkce vyhodnocují proměnné a vzory na základě jiných proměnných, vzorů a samotného obsahu validovaného balíčku.
+ * adresář _xsd_ - obsahuje XSD soubory pro validace samotných fDMF, tedy:
+   * _fdmfConfig.xsd_ - validace základního jazyka validátorů (soubory rules.xml, patterns.xml a variables.xml)
+   * _metadataProfile.xsd_ - validace metadatových profilů (soubory v adresářích biblioProfiles, metsProfiles, techProfiles)
+   * _j2kProfile.xsl_ - validace profilů pro validace výstupů nástrojů třetích stran pro kontrolu obrazových dat ([dosud neimplementováno](https://github.com/NLCR/komplexni-validator/issues/62))
+ * adresář _fDMF_ - samotné definice fDMF
+  * _imageUtils.xml_ - definice detekce verze, spuštění a získání výstupů nástrojů třetích stran pro validaci obrazových dat. 
+  * _metadata_profile_example_mods.xml_ - příklad metadatového profilu s popisem všech možností jazyka na konkrétních příkladech
 
+## Úpravy přes změnu konfigurace validátoru a fDMF
+TODO
 
-### Podporované DMF / existující fDMF
+## Podporované DMF / existující fDMF
 Komplexní validátor v aktuální verzi (1.6) umožňuje validovat podle následujících aktuálních standardů DMF:
 * DMF Monografie 1.2
   * DMF: http://www.ndk.cz/standardy-digitalizace/DMFmonografDok_12.pdf
