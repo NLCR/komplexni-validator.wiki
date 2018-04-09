@@ -8,6 +8,7 @@
    * [issue #41](https://github.com/NLCR/komplexni-validator/issues/41): U fyzických strukturálních map se nekontroluje obsah atributu TYPE elementu div pro monografii/periodikum, protože DMF nevyžaduje konkrétní hodnoty.
    * [issue #45](https://github.com/NLCR/komplexni-validator/issues/45): Pro přílohy Monografie není nadále dc:creator povinný (fDMF Monografie 1.2).
    * [issue #57](https://github.com/NLCR/komplexni-validator/issues/57): Kontrolují se hlavičky mets:metsHdr
+   * [issue #64](https://github.com/NLCR/komplexni-validator/issues/64): Zrušení validace hodnoty color-space nástroji jpylyzer a jhove
 * Změny v GUI
    * [issue #5](https://github.com/NLCR/komplexni-validator/issues/5): Přidaná možnost zastavit prováděnou validaci a to přes hlavní menu: `Validace -> Zrušit probíhající validaci`
 
