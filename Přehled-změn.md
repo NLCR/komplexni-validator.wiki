@@ -1,4 +1,6 @@
-## Verze 1.7 (ve vývoji) ##
+## Verze 1.7.1 (ve vývoji) ##
+* Změny v GUI
+## Verze 1.7 ##
  * Opravy chyb
  * Úpravy validačních šablon a profilů
    * [issue #56](https://github.com/NLCR/komplexni-validator/issues/56): V PREMIS se kontroluje odkazování z (ID=OBJ_003) na archivní kopii (OBJ_002) namísto primární sken (ID=OBJ_001). 
