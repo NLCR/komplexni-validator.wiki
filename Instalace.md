@@ -65,7 +65,7 @@ Můžete se setkat s následující chybou:
 ```
 Error: Could not find or load main class nkp.pspValidator.gui.Main
 ```
-V tomto případě může být problém v chybějící komponentě javaFx. Řešením je její doinstalanace, například následovně pro Linux a openJDK:
+V tomto případě může být problém v chybějící komponentě javaFx. Řešením je její doinstalanace. Ta může, pro určité Linuxové distribuce a openJDK, vypadat následovně:
 ```
 apt-get install openjfx
 ```
