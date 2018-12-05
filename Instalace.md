@@ -8,6 +8,7 @@ Instalace spočívá pouze v rozbalení archivu. CLI aplikace se spouští násl
 ## Validace PSP balíku (adresář) ##
 ```
 java -jar KomplexniValidatorCLI-verze.jar 
+             --action VALIDATE_PSP
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp /cesta/k/adresari/psp/baliku
              --action VALIDATE_PSP
@@ -15,6 +16,7 @@ java -jar KomplexniValidatorCLI-verze.jar
 ## Validace PSP balíku (ZIP soubor) ##
 ```
 java -jar KomplexniValidatorCLI-verze.jar 
+             --action VALIDATE_PSP
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp /cesta/k/zip/souborupsp/baliku
              --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
@@ -23,6 +25,7 @@ java -jar KomplexniValidatorCLI-verze.jar
 ## Validace skupiny PSP balíků (adresář) ##
 ```
 java -jar KomplexniValidatorCLI-verze.jar 
+             --action VALIDATE_PSP_GROUP
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp-group /cesta/k/adresari/obsahujicim/psp/baliky
              --action VALIDATE_PSP_GROUP
@@ -30,6 +33,7 @@ java -jar KomplexniValidatorCLI-verze.jar
 ## Validace skupiny PSP balíků (ZIP soubor) ##
 ```
 java -jar KomplexniValidatorCLI-verze.jar 
+             --action VALIDATE_PSP_GROUP
              --config-dir /cesta/k/adresari/validatorConfig 
              --psp-group /cesta/k/zip/souboruobsahujicim/psp/baliky
              --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
