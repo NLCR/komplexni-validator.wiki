@@ -91,6 +91,9 @@ Pokud Validátor nenachází JHOVE, je potřeba nastavit pracovní adresář obs
 Na http://jpylyzer.openpreservation.org/installation.html jsou k dispozici instalátory pro Windows (32b a 64b verze) a pro Debian (32b a 64b). Instalátory pro Windows jsou pouze zip archivy, celá instalace spočívá v rozbalení do požadované složky. 
 Pro ostatní platformy je možné spustit Jpylyzer jako Python skript. Kromě instalace Pythonu je potřeba stáhnout a rozbalit zdrojové kódy konkrétní verze z https://github.com/openpreserve/jpylyzer/releases (Source code (zip) nebo Source code (tar.gz)). 
 Více na http://jpylyzer.openpreservation.org/installation.html.
+
+Integrace s Jpylyzer 1.17.0 byla úspěšně otestována (pro Komplexní Validátor 1.7 byla) na všech platformách. Zapojení Jpylyzer 1.18.0 bylo úspěšně otestováno pro Windows 10 a Linux (Ubuntu 16.04), pro macOS se doporučuje zůstat u Jpylyzer 1.17.0.
+
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář obsahující soubor jpylyzer.exe (Windows), jplyzer (Debian, Ubuntu, apod.), nebo jpylyzer.py (ostatní). Např. C:\Program Files\jpylyzer pro Windows.
 ## ImageMagick
