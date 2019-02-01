@@ -7,10 +7,10 @@
   * přidána kontrola identifikátorů URN:NBN oproti [Rezolveru URN:NBN](http://resolver.nkp.cz) přes [CZIDLO](https://github.com/NLCR/CZIDLO) API 
 ## Verze 1.7 ##
  * Opravy chyb
- * Úpravy validačních šablon a profilů
+ * Úpravy metadatových profilů
    * [issue #56](https://github.com/NLCR/komplexni-validator/issues/56): V PREMIS se kontroluje odkazování z (ID=OBJ_003) na archivní kopii (OBJ_002) namísto primární sken (ID=OBJ_001). 
    * [issue #48](https://github.com/NLCR/komplexni-validator/issues/48): Úprava povinnosti atributu type elementu mods:name.
-   * [issue #47](https://github.com/NLCR/komplexni-validator/issues/47): Chyba v šabloně nezprávně způsobovala v určitých případech chybovou hlášku pro element mods:namePart bez atributu type.
+   * [issue #47](https://github.com/NLCR/komplexni-validator/issues/47): Chyba v profilu nesprávně způsobovala v určitých případech chybovou hlášku pro element mods:namePart bez atributu type.
    * [issue #53](https://github.com/NLCR/komplexni-validator/issues/53) a [issue #42](https://github.com/NLCR/komplexni-validator/issues/42): Upraveny povolené hodnoty typů stránek ve fyzických strukturálních mapách. 
    * [issue #41](https://github.com/NLCR/komplexni-validator/issues/41): U fyzických strukturálních map se nekontroluje obsah atributu TYPE elementu div pro monografii/periodikum, protože DMF nevyžaduje konkrétní hodnoty.
    * [issue #45](https://github.com/NLCR/komplexni-validator/issues/45): Pro přílohy Monografie není nadále dc:creator povinný (fDMF Monografie 1.2).
@@ -21,7 +21,7 @@
 
 ## Verze 1.6 ##
  * Opravy chyb
- * Úpravy validačních šablon a profilů
+ * Úpravy metadatových profilů
     * dočasně zakomentována kontrola plnění atributu Type s hodnotou periodical (pro DMF 1.6), issue #41
     * element dc:source nově nepovinný, issue #40
     * element linkingEventIdentifier pro archivační kopie (PS) opět nepovinný
@@ -39,7 +39,7 @@
 
 ## Verze 1.4 ##
  * Opravy chyb
- * Úpravy šablon pro MODS, Dublin Core.
+ * Úpravy profilů pro MODS, Dublin Core.
  * Validace CopyrightMD oproti metadatovému profilu
  * Validace technických metadat (PREMIS, MIX)
 
@@ -48,13 +48,13 @@
  * Drobné úpravy jpeg2000 profilů
 
 ### Validace bibliografických metadat ###
- * Úpravy šablon pro MODS, Dublin Core.
+ * Úpravy profilů pro MODS, Dublin Core.
  * Úpravy validačního enginu.
   * nové atributy _ignoreUnexpectedChildElements_ a _ignoreUnexpectedAttributes_ elementu _element_
   * nový element _recommendedContent_ jako alternativa k _expectedContent_, která způsobuje WARNING namísto ERROR
 
 ## Verze 1.2 ##
-* Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním validačním šablonám.
+* Validace bibliografických dat (Dublin Core, MODS) oproti XSD a vlastním metadatovým profilům.
 * Validace ALTO podle XSD.
 * Opravy chyb.
 * Validace PREMIS a MIX technických metadat podle XSD.
