@@ -5,6 +5,13 @@
   * nově nastavitelná úroveň popisu textového logu s výsledkem validace
 * Validace
   * přidána kontrola identifikátorů URN:NBN oproti [Rezolveru URN:NBN](http://resolver.nkp.cz) přes [CZIDLO](https://github.com/NLCR/CZIDLO) API 
+
+* Úpravy metadatových profilů
+  * [issue #73](https://github.com/NLCR/komplexni-validator/issues/73)
+* Ostatní
+  * Opravy chyb
+  * Sjednocení terminologie (vždy _metadatové profily_, nadále se nepoužívá pojem _validační šablona_) 
+
 ## Verze 1.7 ##
  * Opravy chyb
  * Úpravy metadatových profilů
