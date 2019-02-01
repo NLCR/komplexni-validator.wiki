@@ -1,5 +1,10 @@
-## Verze 1.7.1 (ve vývoji) ##
+## Verze 2.0 (ve vývoji) ##
 * Změny v GUI
+  * přidána možnost validace PSP balíčku v podobě souboru ZIP
+  * přidána možnost aktualizovat slovníky ze serveru, zatím použita pro slovník/seznam identifikátorů institucí Sigla
+  * nově nastavitelná úroveň popisu textového logu s výsledkem validace
+* Validace
+  * přidána kontrola identifikátorů URN:NBN oproti [Rezolveru URN:NBN](http://resolver.nkp.cz) přes [CZIDLO](https://github.com/NLCR/CZIDLO) API 
 ## Verze 1.7 ##
  * Opravy chyb
  * Úpravy validačních šablon a profilů
