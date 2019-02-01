@@ -4,48 +4,7 @@ Instalační soubory jsou ke stažení v sekci [releases](https://github.com/NLC
 Soubor `KomplexniValidatorCLI-verze.zip` obsahuje adresář `validatorConfig` a soubor `KomplexniValidatorCLI-verze.jar`. Adresář [validatorConfig](https://github.com/NLCR/komplexni-validator/tree/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig) obsahuje formalizovaná pravidla pro jednotlivé verze DMF a konfiguraci sdílenou napříč verzemi, jako jsou kontrolované slovníky a definice spouštění a extrakcí výstupů externích nástrojů pro kontrolu obrazových dat.
 `KomplexniValidatorCLI-verze.jar` je samotná aplikace pro příkazový řádek.
 
-Instalace spočívá pouze v rozbalení archivu. CLI aplikace se spouští následovně:
-## Validace PSP balíku (adresář) ##
-```
-java -jar KomplexniValidatorCLI-verze.jar 
-             --action VALIDATE_PSP
-             --config-dir /cesta/k/adresari/validatorConfig 
-             --psp /cesta/k/adresari/psp/baliku
-             --action VALIDATE_PSP
-```
-## Validace PSP balíku (ZIP soubor) ##
-```
-java -jar KomplexniValidatorCLI-verze.jar 
-             --action VALIDATE_PSP
-             --config-dir /cesta/k/adresari/validatorConfig 
-             --psp /cesta/k/zip/souborupsp/baliku
-             --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
-             --action VALIDATE_PSP
-```
-## Validace skupiny PSP balíků (adresář) ##
-```
-java -jar KomplexniValidatorCLI-verze.jar 
-             --action VALIDATE_PSP_GROUP
-             --config-dir /cesta/k/adresari/validatorConfig 
-             --psp-group /cesta/k/adresari/obsahujicim/psp/baliky
-             --action VALIDATE_PSP_GROUP
-```
-## Validace skupiny PSP balíků (ZIP soubor) ##
-```
-java -jar KomplexniValidatorCLI-verze.jar 
-             --action VALIDATE_PSP_GROUP
-             --config-dir /cesta/k/adresari/validatorConfig 
-             --psp-group /cesta/k/zip/souboruobsahujicim/psp/baliky
-             --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
-             --action VALIDATE_PSP_GROUP
-```
-
-Případně s dalšími nepovinnými parametry. Přesný seznam parametrů lze zjistit následovně:
-```
-java -jar KomplexniValidatorCLI-verze.jar --help
-```
-
-Je potřeba minimálně Java 8. 
+Instalace spočívá pouze v rozbalení archivu. Informace o možnostech spuštění jsou na stránce [Validace](https://github.com/NLCR/komplexni-validator/wiki/Validace).
 
 # Grafická aplikace (GUI)
 ### Windows 64b
