@@ -3,6 +3,7 @@
   * přidána možnost validace PSP balíčku v podobě souboru ZIP
   * přidána možnost aktualizovat slovníky ze serveru, zatím použita pro slovník/seznam identifikátorů institucí Sigla
   * nově nastavitelná úroveň popisu textového logu s výsledkem validace
+  * opravy chyb
 * Validace
   * přidána kontrola identifikátorů URN:NBN oproti [Rezolveru URN:NBN](http://resolver.nkp.cz) přes [CZIDLO](https://github.com/NLCR/CZIDLO) API 
 
