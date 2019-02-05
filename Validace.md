@@ -46,7 +46,7 @@ java -jar KomplexniValidatorCLI-verze.jar
              --psp "D:\\Moje data\PSP\b50eb6b0-f0a4-11e3-b72e-005056827e52" 
 ```
 
-Přesto se ale nedoporučuje používat v cestách dikritiku a ne-asci znaky. Důvodem je to, že s jejich zpracováním můžou mít problém nástroje třetích stran, které Validátor využívá. Tedy nástroje pro kontrolu obrazových data (Kakadu, ImageMagick, JHOVE a Jpylyzer) a nástroje pro kontrolu zvukových dat (). 
+Přesto se ale nedoporučuje používat v cestách mezery a dikritiku. Důvodem je to, že s jejich zpracováním můžou mít problémy nástroje třetích stran, které Validátor využívá. Tedy nástroje pro kontrolu obrazových data (Kakadu, ImageMagick, JHOVE a Jpylyzer) a nástroje pro kontrolu zvukových dat (). 
 ## Související problémy ## 
  * [issue #30](https://github.com/NLCR/komplexni-validator/issues/30)
 
