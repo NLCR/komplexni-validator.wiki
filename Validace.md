@@ -37,10 +37,16 @@ Případně s dalšími nepovinnými parametry. Přesný seznam parametrů lze z
 ```
 java -jar KomplexniValidatorCLI-verze.jar --help
 ```
+# Mezery a diakritika v cestách k adresářům/souborům #
+Validátor umí pracovat s cestami, které obsahují jiné, než ASCI znaky, typicky diakritiku. Pokud ale cesta obsahuje mezery, je nutné uvádět cesty v uvozovkách při spouštění přes CLI. Např.:
+```
+java -jar KomplexniValidatorCLI-verze.jar 
+             --config-dir "C:\\Program Files\Komplexní Validátor\validatorConfig" 
+             --action VALIDATE_PSP
+             --psp "D:\\Moje data\PSP\b50eb6b0-f0a4-11e3-b72e-005056827e52" 
+```
 
-# Poznámky #
- * Není doporučeno používat mezery a diakritiku v adresářové cestě k PSP balíkům. Některé verze externích nástrojů pro validaci obrazových dat nezvládnou takové cesty zpracovat. Více v [#30](https://github.com/NLCR/komplexni-validator/issues/30).
-
-
-
+Přesto se ale nedoporučuje používat v cestách dikritiku a ne-asci znaky. Důvodem je to, že s jejich zpracováním můžou mít problém nástroje třetích stran, které Validátor využívá. Tedy nástroje pro kontrolu obrazových data (Kakadu, ImageMagick, JHOVE a Jpylyzer) a nástroje pro kontrolu zvukových dat (). 
+## Související problémy ## 
+ * [issue #30](https://github.com/NLCR/komplexni-validator/issues/30)
 
