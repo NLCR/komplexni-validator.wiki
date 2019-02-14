@@ -10,9 +10,13 @@
 
 * Úpravy metadatových profilů
   * [issue #73](https://github.com/NLCR/komplexni-validator/issues/73)
+  * [issue #74](https://github.com/NLCR/komplexni-validator/issues/74)
+
 * Ostatní
   * Opravy chyb
-  * Sjednocení terminologie (vždy _metadatové profily_, nadále se nepoužívá pojem _validační šablona_) 
+  * Sjednocení terminologie (vždy _metadatové profily_, nadále se nepoužívá pojem _validační šablona_)
+  * Doplnění a sjednocení jmenných prostorů a xsd pro konfigurační soubory dmf, metadatové profily, profily jp2k
+  * Změna zápisu "pattern" v konfiguračních souborech - odstraněna nadbytečná úroveň expressions 
 
 ## Verze 1.7 ##
  * Opravy chyb
