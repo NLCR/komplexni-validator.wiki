@@ -1,4 +1,12 @@
-## Verze 2.0 (ve vývoji) ##
+## Verze 2.1 (ve vývoji) ##
+
+## Verze 2.0 ##
+* fDMF
+  * Přidána fDMF Monograph 1.3
+  * Přidána fDMF Monograph 1.3.1
+  * Přidána fDMF Monograph 1.3.2
+  * Přidána fDMF Periodical 1.7
+  * Přidána fDMF Periodical 1.7.1
 * Změny v GUI
   * přidána možnost validace PSP balíčku v podobě souboru ZIP
   * přidána možnost aktualizovat slovníky ze serveru, zatím použita pro slovník/seznam identifikátorů institucí Sigla
