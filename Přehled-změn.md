@@ -4,11 +4,11 @@
 
 ## Verze 2.0 ##
 * fDMF
-  * přidána fDMF Monograph 1.3
-  * přidána fDMF Monograph 1.3.1
-  * přidána fDMF Monograph 1.3.2
-  * přidána fDMF Periodical 1.7
-  * přidána fDMF Periodical 1.7.1
+  * podpora DMF Monografie 1.3
+  * podpora fDMF Monografie 1.3.1
+  * podpora fDMF Monografie 1.3.2
+  * podpora fDMF Periodika 1.7
+  * podpora fDMF Periodika 1.7.1
 * Změny v GUI
   * přidána možnost validace PSP balíčku v podobě souboru ZIP
   * přidána možnost aktualizovat slovníky ze serveru, zatím použita pro slovník/seznam identifikátorů institucí Sigla
@@ -85,8 +85,8 @@
 
 ## Verze 1.1 ##
 ### fDMF ###
-* Doplněna specifikace Periodical 1.4
-* Doplněna specifikace Monograph 1.0
+* Doplněna specifikace Periodika 1.4
+* Doplněna specifikace Monografie 1.0
 * Ignoruje se jmenný prostor při získávání dat ze souboru INFO
 * Úpravy zařazení do úrovní chyb ERROR, WARNING
 
