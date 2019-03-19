@@ -1,6 +1,8 @@
 ## Verze 2.1 (ve vývoji) ##
 * Změny v GUI
   * Dialog O aplikaci obsahuje informaci o umístění adresáře s konfigurací Validátoru a tlačítko pro otevření adresáře
+* Úpravy metadatových profilů
+  * [issue #84](https://github.com/NLCR/komplexni-validator/issues/84) - úprava povolených hodnot v mods:physicalDescription/mods:form/@authority
 
 ## Verze 2.0 ##
 * fDMF
