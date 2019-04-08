@@ -33,7 +33,11 @@ Pro Arch Linux:
 pacman -S java-openjfx
 ```
 # Instalace nástrojů pro validaci obrazových/zvukových souborů
-(v některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. [#52]( https://github.com/NLCR/komplexni-validator/issues/52), je tedy možné, že některé nástroje bude třeba aktualizovat)
+Validátor využívá externí nástroje pro kontroly a validace obrazových (jpeg 2000) a zvukových (wav, mp3) souborů. Komunikace probíhá voláním CLI těchto nástrojů. Konfigurace této komunikace je definována v souboru [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml), který je součástí konfigurace Validátoru. 
+
+Zde můžete CLI volání nástroje přizpůsobit, třeba proto, že v novější verzi nástroje došlo ke změnám CLI, ať už v názvech parametrů, nebo třeba v tom, do kterého výstupního proudu vypisuje nástroj výstup validace. V tom totiž bývají nástroje nekonzistentní, příkladem jpylyzer vrací informaci o své verzi (_jpylyzer --version_) do chybového výstupního proudu a výsledek validace (_jpylyzer jp2In SOUBOR_) do standardního výstupního proudu. Práce s výstupními proudy navíc může být nekonzistentní mezi platformami - třeba v dřívejších verzích imageMagick tento nástroj vypisoval výsledek validace (_identify SOUBOR_) na platformách Linux a Windows do chybového výstupního proudu a na platformě MacOS do standardního výstupního proudu.
+
+V některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. [#52]( https://github.com/NLCR/komplexni-validator/issues/52), je tedy možné, že některé nástroje bude třeba aktualizovat.
 ## JHOVE
 Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
