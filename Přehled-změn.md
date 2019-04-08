@@ -3,6 +3,9 @@
   * Dialog O aplikaci obsahuje informaci o umístění adresáře s konfigurací Validátoru a tlačítko pro otevření adresáře
 * Úpravy metadatových profilů
   * [issue #84](https://github.com/NLCR/komplexni-validator/issues/84) - úprava povolených hodnot v mods:physicalDescription/mods:form/@authority
+* fDMF Zvuk 0.3
+  * přidána podpora pro nový typ DMF
+  * doplněna integrace externích nástrojů pro validaci zvukový dat (MP3val, shntool, Checkmate)
 
 ## Verze 2.0 ##
 * fDMF
