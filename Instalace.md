@@ -86,6 +86,7 @@ Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftwar
 Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
 ## **MP3val**
 http://mp3val.sourceforge.net/
+
 Nástroj MP3val slouží k validaci formátu mp3 a k detekci možných poškození souborů mp3. Stažení nástroje: http://mp3val.sourceforge.net/ pro Windows stáhněte verzi _Download MP3val 0.1.8 binaries for Windows (frontend version 0.1.1 included) (130 Kb)_ (doplnit pro ostaní OS)
 ## **shntool**
 http://shnutils.freeshell.org/shntool/
