@@ -86,7 +86,14 @@ Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftwar
 Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
 ## **MP3val**
 http://mp3val.sourceforge.net/
+Nástroj MP3val slouží k validaci formátu mp3 a k detekci možných poškození souborů mp3. Stažení nástroje: http://mp3val.sourceforge.net/ pro Windows stáhněte verzi _Download MP3val 0.1.8 binaries for Windows (frontend version 0.1.1 included) (130 Kb)_ (doplnit pro ostaní OS)
 ## **shntool**
 http://shnutils.freeshell.org/shntool/
+
+Nástroj shntool slouží ke kontrole předepsaných hodnot u zvukových souborů ve formátu WAV (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data) a zároveň slouží pro detekci poškození zvukového souboru. Stažení nástroje: http://shnutils.freeshell.org/shntool/ pro Windows stáhněte verzi pro win32. 
 ## **Checkmate**
 https://github.com/Sjord/checkmate
+
+Nástroj Checkmate slouží pro kontrolu předepsaných hodnot u zvukových souborů ve formátu MP3 (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data).
+Stažení nástroje:https://github.com/Sjord/checkmate/releases pro Windows stáhněte verzi _mpck-x.xx.ex_e, kde x.xx znamená číslo verze (např. mpck-0.21.exe) (doplnit pro jiné OS)
+Ve verzi validátoru 2.1 je pro použití nástroje nutné smazat z názvu -0.21, validátor pracuje s příkazem mpck.exe.  
