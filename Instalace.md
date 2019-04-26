@@ -85,7 +85,7 @@ Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftwar
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
 
-#**Nástroje pro kontrolu zvukových souborů (WAV, mp3)**
+# **Nástroje pro kontrolu zvukových souborů (WAV, mp3)**
 
 ## **MP3val**
 http://mp3val.sourceforge.net/
