@@ -91,7 +91,7 @@ Nástroj MP3val slouží k validaci formátu mp3 a k detekci možných poškozen
 ## **shntool**
 http://shnutils.freeshell.org/shntool/
 
-Nástroj shntool slouží ke kontrole předepsaných hodnot u zvukových souborů ve formátu WAV (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data) a zároveň slouží pro detekci poškození zvukového souboru. Stažení nástroje: http://shnutils.freeshell.org/shntool/ pro Windows stáhněte verzi pro win32. 
+Nástroj shntool slouží ke kontrole předepsaných hodnot u zvukových souborů ve formátu WAV (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data) a zároveň slouží pro detekci poškození zvukového souboru WAV. Stažení nástroje: http://shnutils.freeshell.org/shntool/ pro Windows stáhněte verzi pro win32. 
 ## **Checkmate**
 https://github.com/Sjord/checkmate
 
