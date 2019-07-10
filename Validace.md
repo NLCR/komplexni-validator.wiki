@@ -45,6 +45,7 @@ java -jar KomplexniValidatorCLI-verze.jar
  --preferred-dmf-mon-version VERZE 
  --preferred-dmf-per-version VERZE
  --preferred-dmf-sr-version VERZE
+
  --forced-dmf-mon-version VERZE 
  --forced-dmf-per-version VERZE
  --forced-dmf-sr-version VERZE
