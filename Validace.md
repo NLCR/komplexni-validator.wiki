@@ -32,8 +32,51 @@ java -jar KomplexniValidatorCLI-verze.jar
              --psp-group /cesta/k/zip/souboruobsahujicim/psp/baliky
              --tmp-dir /cesta/k/adresari/s/docasnymi/soubory
 ```
+## Další parametry ##
 
-Případně s dalšími nepovinnými parametry. Přesný seznam parametrů lze zjistit následovně:
+### Specifikace uložení protokolu o dokončené validaci v XML ###
+```
+ --xml-protocol-dir ADRESAR
+ --xml-protocol-file SOUBOR
+```
+
+### Preference/vynucení použití konkrétní verze DMF ###
+```
+ --preferred-dmf-mon-version VERZE 
+ --preferred-dmf-per-version VERZE
+ --preferred-dmf-sr-version VERZE
+ --forced-dmf-mon-version VERZE 
+ --forced-dmf-per-version VERZE
+ --forced-dmf-sr-version VERZE
+```
+
+### Vypnutí / nastavení nástrojů pro kontrolu binárních souborů (obrazová, zvuková data) ###
+```   
+ --imagemagick-path ADRESAR
+ --jhove-path ADRESAR
+ --jpylyzer-path ADRESAR
+ --kakadu-path ADRESAR
+ --shntool-path ADRESAR
+ --checkmate-path ADRESAR
+
+ --disable-imagemagick
+ --disable-jhove
+ --disable-jpylyzer
+ --disable-kakadu
+ --disable-mp3val
+ --disable-shntool
+ --disable-checkmate
+```
+
+
+### Ostatní ###
+```
+ -v,--verbosity <0-3> 
+ --help    
+ --version 
+```
+
+Podrobnější popis a aktuální seznam parametrů lze zjistit následovně:
 ```
 java -jar KomplexniValidatorCLI-verze.jar --help
 ```
