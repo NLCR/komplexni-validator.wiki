@@ -1,4 +1,4 @@
-# Aplikace pro terminál/příkazový řádek (CLI) #
+# Validace přes terminál/příkazový řádek (CLI) #
 
 Pro spuštění CLI verze aplikace je potřeba Java a to minimálně ve verzi 8. 
 
