@@ -48,5 +48,6 @@ java -jar KomplexniValidatorCLI-verze.jar
 
 Přesto se ale nedoporučuje používat v cestách mezery a dikritiku. Důvodem je to, že s jejich zpracováním můžou mít problémy nástroje třetích stran, které Validátor využívá. Tedy nástroje pro kontrolu obrazových data (Kakadu, ImageMagick, JHOVE a Jpylyzer) a nástroje pro kontrolu zvukových dat (). 
 ## Související problémy ## 
- * [issue #30](https://github.com/NLCR/komplexni-validator/issues/30)
+ * [~~issue #30~~](https://github.com/NLCR/komplexni-validator/issues/30)
+
 
