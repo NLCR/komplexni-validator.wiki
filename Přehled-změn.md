@@ -1,4 +1,6 @@
-## Verze 2.1 (ve vývoji) ##
+## Verze 2.1.1 ##
+ * Úpravy metadatových profilů
+## Verze 2.1 ##
 * Změny v GUI
   * Dialog O aplikaci obsahuje informaci o umístění adresáře s konfigurací Validátoru a tlačítko pro otevření adresáře
 * Úpravy metadatových profilů
