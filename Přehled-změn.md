@@ -1,3 +1,7 @@
+## Verze 2.2 ##
+ * Opravy chyb: #127, #126, #110, #123, #117, 
+ * Drobná rozšíření: #86, 
+
 ## Verze 2.1.1 ##
  * Úpravy metadatových profilů
 ## Verze 2.1 ##
