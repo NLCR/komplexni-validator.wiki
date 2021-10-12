@@ -1,4 +1,4 @@
-## Verze 2.2 ##
+## Verze 2.2 (v přípravě) ##
  * Opravy chyb: #127, #126, #110, #123, #117, 
  * Drobná rozšíření: #86, 
 
