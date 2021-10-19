@@ -1,4 +1,4 @@
-## Verze 2.2 (v přípravě) ##
+## Verze 2.2 ##
  * podpora DMF Monografie 1.4
  * podpora DMF Periodika 1.8
  * opravy chyb: #127, #126, #110, #123, #117, #122, #106, #99, #102, ...
