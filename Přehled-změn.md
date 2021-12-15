@@ -2,6 +2,7 @@
  * doplněna kontrola hodnot v mets:metsHdr/@LASTMODDATE a mets:metsHdr/CREATEDATE
  * doplněna kontrola hodnot v mods:recordCreationDate a mods:recordChangeDate
  * doplněna kontrola hodnot pro mods:identifier[@type='uuid']
+ * oprava [issue #130](https://github.com/NLCR/komplexni-validator/issues/130)
 
 ## Verze 2.2 ##
  * podpora DMF Monografie 1.4
