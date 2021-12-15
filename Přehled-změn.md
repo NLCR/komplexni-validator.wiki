@@ -1,7 +1,7 @@
 ## Verze 2.2.1 (probíhá) ##
  * doplněna kontrola hodnot v mets:metsHdr/@LASTMODDATE a mets:metsHdr/CREATEDATE
  * doplněna kontrola hodnot v mods:recordCreationDate a mods:recordChangeDate
- * doplněna kontrola hodnot pro mods:identifier[@type='uuid]
+ * doplněna kontrola hodnot pro mods:identifier[@type='uuid']
 
 ## Verze 2.2 ##
  * podpora DMF Monografie 1.4
