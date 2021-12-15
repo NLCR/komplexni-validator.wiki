@@ -7,6 +7,7 @@
    * hláška INFO při nenalezení nepovinného elementu
    * hláška INFO při nenalezení nepovinného atributu
    * zahrnutí errorMessage v chybových hláškách
+ * drobné změny v GUI
 
 ## Verze 2.2 ##
  * podpora DMF Monografie 1.4
