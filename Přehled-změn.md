@@ -3,6 +3,10 @@
  * doplněna kontrola hodnot v mods:recordCreationDate a mods:recordChangeDate
  * doplněna kontrola hodnot pro mods:identifier[@type='uuid']
  * oprava [issue #130](https://github.com/NLCR/komplexni-validator/issues/130)
+ * validace podle metadatových profilů:
+   * hláška INFO při nenalezení nepovinného elementu
+   * hláška INFO při nenalezení nepovinného atributu
+   * zahrnutí errorMessage v chybových hláškách
 
 ## Verze 2.2 ##
  * podpora DMF Monografie 1.4
