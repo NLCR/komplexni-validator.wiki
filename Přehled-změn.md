@@ -1,4 +1,4 @@
-## Verze 2.2.1 (probíhá) ##
+## Verze 2.2.1 ##
  * doplněna kontrola hodnot v mets:metsHdr/@LASTMODDATE a mets:metsHdr/CREATEDATE
  * doplněna kontrola hodnot v mods:recordCreationDate a mods:recordChangeDate
  * doplněna kontrola hodnot pro mods:identifier[@type='uuid']
