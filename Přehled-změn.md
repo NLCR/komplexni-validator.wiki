@@ -1,3 +1,8 @@
+## Verze 2.3 (probíhá) ##
+ * podpora DMF Monografie 2.0
+ * podpora DMF Periodika 1.9
+ * kontrola kódování souborů txt a alto (UTF-8)
+
 ## Verze 2.2.1 ##
  * doplněna kontrola hodnot v mets:metsHdr/@LASTMODDATE a mets:metsHdr/CREATEDATE
  * doplněna kontrola hodnot v mods:recordCreationDate a mods:recordChangeDate
