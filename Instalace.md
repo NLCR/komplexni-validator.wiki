@@ -18,7 +18,7 @@ Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Ja
 ```
 java -jar KomplexniValidatorGUI.jar
 ```
-Opět je potřeba Java alespoň ve verzi 8.
+Opět je potřeba Java ve verzi 8.
 #### Poznámka
 Můžete se setkat s následující chybou:
 ```
