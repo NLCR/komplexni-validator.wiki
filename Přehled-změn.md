@@ -2,6 +2,7 @@
  * podpora DMF Monografie 2.0
  * podpora DMF Periodika 1.9
  * kontrola kódování souborů txt a alto (UTF-8)
+ * do CLI přidána akce BUILD_MINIFIED_PACKAGE pro výrobu zmenšeného balíku
 
 ## Verze 2.2.1 ##
  * doplněna kontrola hodnot v mets:metsHdr/@LASTMODDATE a mets:metsHdr/CREATEDATE
