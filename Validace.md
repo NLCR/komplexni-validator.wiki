@@ -94,4 +94,21 @@ Přesto se ale nedoporučuje používat v cestách mezery a dikritiku. Důvodem 
 ## Související problémy ## 
  * [~~issue #30~~](https://github.com/NLCR/komplexni-validator/issues/30)
 
+# Webová validace #
+
+## Výroba minifikovaného balíku ##
+Minifikovaný PSP balík je původní PSP balík výrazně zmenšený odebráním obrazových, zvukových a OCR dat.
+Oproti původnímu balíku, který může zabírat až stovky MB je zmenšený balík vhodný pro upload a webovou validaci.
+Na přípravu použijeme CLI:
+
+```
+java -jar KomplexniValidatorCLI-verze.jar 
+             --config-dir "C:\\Program Files\Komplexní Validátor\validatorConfig" 
+             --action BUILD_MINIFIED_PACKAGE
+             --psp "D:\\Moje data\PSP\b50eb6b0-f0a4-11e3-b72e-005056827e52" 
+             --minified-psp-dir "D:\\Moje data\PSP\minifikované" 
+```
+Pro minifikaci lze použít PSP balík v podobě adresáře, nebo souboru zip.
+
+
 
