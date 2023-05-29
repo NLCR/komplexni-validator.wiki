@@ -1,11 +1,15 @@
 ## Verze 2.3 (probíhá) ##
  * podpora DMF Monografie 2.0
  * podpora DMF Periodika 1.9
+ * podpora DMF Zvuky gramofonové desky 0.4
+ * podpora DMF Zvuky gramofonové desky 0.5
+ * podpora DMF Zvuky fonografické válečky 0.3
  * kontrola kódování souborů txt a alto (UTF-8): #137
  * větší validace identifikátorů: #136
  * do CLI přidána akce BUILD_MINIFIED_PACKAGE pro výrobu zmenšeného balíku: #59
  * GUI: filtrování zobrazených chyb u pravidel: #131 
  * větší strukturalizace xml logu: #135
+ * různé opravy
 
 ## Verze 2.2.1 ##
  * doplněna kontrola hodnot v mets:metsHdr/@LASTMODDATE a mets:metsHdr/CREATEDATE
