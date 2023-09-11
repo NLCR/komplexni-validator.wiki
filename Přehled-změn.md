@@ -1,4 +1,4 @@
-## Verze 2.3 (probíhá) ##
+## Verze 2.3 ##
  * podpora DMF Monografie 2.0
  * podpora DMF Periodika 1.9
  * podpora DMF Zvuky gramofonové desky 0.4
