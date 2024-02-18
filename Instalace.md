@@ -39,7 +39,7 @@ Zde můžete CLI volání nástroje přizpůsobit, třeba proto, že v novějš�
 
 V některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. [#52]( https://github.com/NLCR/komplexni-validator/issues/52), je tedy možné, že některé nástroje bude třeba aktualizovat.
 ## JHOVE
-Minimální podporovaná verze JHOVE je 1.29. 
+Minimální podporovaná verze JHOVE je 1.29 (Platí pro Komplexní Validátor 2.4) 
 
 Některé předchozí verze (starší, než 1.14) obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
