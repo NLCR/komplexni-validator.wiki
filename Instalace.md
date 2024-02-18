@@ -39,15 +39,18 @@ Zde můžete CLI volání nástroje přizpůsobit, třeba proto, že v novějš�
 
 V některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. [#52]( https://github.com/NLCR/komplexni-validator/issues/52), je tedy možné, že některé nástroje bude třeba aktualizovat.
 ## JHOVE
-Minimální podporovaná verze JHOVE je 1.14. Některé předchozí verze obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
+Minimální podporovaná verze JHOVE je 1.29. 
+
+Některé předchozí verze (starší, než 1.14) obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
 Instalace probíhá stejně pro všechny platformy:
- * stáhnout soubor jhove-latest.jar z http://software.openpreservation.org/rel/jhove-latest.jar
- * spustit soubor jhove-latest.jar (dvojitým klikem, nebo java -jar jhove-latest.jar z terminálu/příkazové řádky)
+ * najít verzi jhove-xplt-installer-1.29.0-SNAPSHOT.jar pro svůj operační systém, soubory jsou součástí instalačního balíku Validátoru
+ * spustit instalátor: `java -jar jhove-xplt-installer-1.29.0-SNAPSHOT.jar`
  * pokračovat podle pokynů instalátoru
 
-Předpokladem pro spuštění instalátoru je nainstalovaná java.
-Více zde: http://jhove.openpreservation.org/getting-started/.
+Předpokladem pro spuštění instalátoru je nainstalovaná java (verze 1.8)
+
+Informace o vlastním buildu jhove: https://github.com/openpreserve/jhove
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází JHOVE, je potřeba nastavit pracovní adresář obsahující soubor jhove.bat (Windows), nebo jhove (Linux, macOS). Např. C:\Program Files\jhove pro Windows.
 ## Jpylyzer
@@ -55,7 +58,7 @@ Na http://jpylyzer.openpreservation.org/installation.html jsou k dispozici insta
 Pro ostatní platformy je možné spustit Jpylyzer jako Python skript. Kromě instalace Pythonu je potřeba stáhnout a rozbalit zdrojové kódy konkrétní verze z https://github.com/openpreserve/jpylyzer/releases (Source code (zip) nebo Source code (tar.gz)). 
 Více na http://jpylyzer.openpreservation.org/installation.html.
 
-Integrace s Jpylyzer 1.17.0 byla úspěšně otestována (pro Komplexní Validátor 1.7 byla) na všech platformách. Zapojení Jpylyzer 1.18.0 bylo úspěšně otestováno pro Windows 10 a Linux (Ubuntu 16.04), pro macOS se doporučuje zůstat u Jpylyzer 1.17.0.
+Integrace s Jpylyzer 1.17.0 byla úspěšně otestována (pro Komplexní Validátor 1.7) na všech platformách. Zapojení Jpylyzer 1.18.0 bylo úspěšně otestováno pro Windows 10 a Linux (Ubuntu 16.04), pro macOS se doporučuje zůstat u Jpylyzer 1.17.0.
 
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář obsahující soubor jpylyzer.exe (Windows), jplyzer (Debian, Ubuntu, apod.), nebo jpylyzer.py (ostatní). Např. C:\Program Files\jpylyzer pro Windows.
