@@ -54,9 +54,10 @@ Informace o vlastním buildu jhove: https://github.com/openpreserve/jhove
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází JHOVE, je potřeba nastavit pracovní adresář obsahující soubor jhove.bat (Windows), nebo jhove (Linux, macOS). Např. C:\Program Files\jhove pro Windows.
 ## Jpylyzer
-Na http://jpylyzer.openpreservation.org/installation.html jsou k dispozici instalátory pro Windows (32b a 64b verze) a pro Debian (32b a 64b). Instalátory pro Windows jsou pouze zip archivy, celá instalace spočívá v rozbalení do požadované složky. 
+Na http://jpylyzer.openpreservation.org/installation.html jsou k dispozici instalátory pro Windows a pro Linuz Debian. Instalátory pro Windows jsou pouze zip archivy, celá instalace spočívá v rozbalení do požadované složky. 
 Pro ostatní platformy je možné spustit Jpylyzer jako Python skript. Kromě instalace Pythonu je potřeba stáhnout a rozbalit zdrojové kódy konkrétní verze z https://github.com/openpreserve/jpylyzer/releases (Source code (zip) nebo Source code (tar.gz)). 
 Více na http://jpylyzer.openpreservation.org/installation.html.
+Další možností instalace je přes pip.
 
 Doporučuje se používat verzi Jpylyzer 2.2.0, která byla otestována pro všechny platformy (pro Komplexní Validátor 2.4).
 
