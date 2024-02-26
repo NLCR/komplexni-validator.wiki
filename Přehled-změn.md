@@ -1,3 +1,8 @@
+## Verze 2.4-beta ##
+ * podpora DMF Monografie 2.1
+ * podpora DMF Periodika 2.0
+ * různé opravy
+
 ## Verze 2.3 ##
  * podpora DMF Monografie 2.0
  * podpora DMF Periodika 1.9
