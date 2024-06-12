@@ -39,13 +39,13 @@ Zde můžete CLI volání nástroje přizpůsobit, třeba proto, že v novějš�
 
 V některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. [#52]( https://github.com/NLCR/komplexni-validator/issues/52), je tedy možné, že některé nástroje bude třeba aktualizovat.
 ## JHOVE
-Minimální podporovaná verze JHOVE je 1.29 (Platí pro Komplexní Validátor 2.4) 
+Minimální podporovaná verze JHOVE je 1.28 (Platí pro Komplexní Validátor 2.4) 
 
 Některé předchozí verze (starší, než 1.14) obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
 
 Instalace probíhá stejně pro všechny platformy:
- * najít verzi jhove-xplt-installer-1.29.0-SNAPSHOT.jar pro svůj operační systém, soubory jsou součástí instalačního balíku Validátoru
- * spustit instalátor: `java -jar jhove-xplt-installer-1.29.0-SNAPSHOT.jar`
+ * stáhnout jhove-xplt-installer-1.28.0.jar z této adresy: https://software.openpreservation.org/releases/jhove/1.28
+ * spustit instalátor: `java -jar jhove-xplt-installer-1.28.0.jar`
  * pokračovat podle pokynů instalátoru
 
 Předpokladem pro spuštění instalátoru je nainstalovaná java (verze 1.8)
