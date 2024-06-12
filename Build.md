@@ -42,14 +42,14 @@ nebo
 ```
 ./gradlew :modules:cliModule:runTestValidate
 ```
-Vlastní tasky lze nakonfigurovat zde: https://github.com/NLCR/validator-e-publikaci/blob/358a94ad8cbbb9b5a00fd831c6e71777fe6b78d4/modules/cliModule/build.gradle
+Vlastní tasky lze nakonfigurovat zde: https://github.com/NLCR/komplexni-validator/blob/f23b955264779b809a8e164d1584cf42214e774e/modules/guiModule/build.gradle
 
 
 ## Desktopová aplikace
 
 ### Build instalátoru
 ```
-./gradlew :modules:guiModule:buildInstaller
+./gradlew :modules:guiModule:jpackage
 ```
 Vyrobí instalátor pro aktulální platformu. 
 Instalátor je uložen do adresáře `modules/guiModule/build/jpackage/`, např.:
