@@ -1,11 +1,12 @@
 ## Verze 2.5-beta ##
  * Podpora nových fDMF (mono 2.2, perio 2.1)
- * Oprava issues: #181, #183, #187, #188, #189
+ * Oprava issues: 
+[issue #181](https://github.com/NLCR/komplexni-validator/issues/181), [issue #183](https://github.com/NLCR/komplexni-validator/issues/183), [issue #187](https://github.com/NLCR/komplexni-validator/issues/187), [issue #188](https://github.com/NLCR/komplexni-validator/issues/188), [issue #189](https://github.com/NLCR/komplexni-validator/issues/189)
 
 ## Verze 2.4.2 ##
- * opravy chyb: #170, #158, #154, #149, #140, #138, #167
- * vypnuta nefunkční pravidla v issues #151 a #157 a #162
- * vyřešeno issue #179 
+ * opravy chyb: [issue #170](https://github.com/NLCR/komplexni-validator/issues/170), [issue #158](https://github.com/NLCR/komplexni-validator/issues/158), [issue #154](https://github.com/NLCR/komplexni-validator/issues/154), [issue #149](https://github.com/NLCR/komplexni-validator/issues/149), [issue #140](https://github.com/NLCR/komplexni-validator/issues/140), [issue #138](https://github.com/NLCR/komplexni-validator/issues/138), [issue #167](https://github.com/NLCR/komplexni-validator/issues/167)
+ * vypnuta nefunkční pravidla v [issue #151](https://github.com/NLCR/komplexni-validator/issues/151), [issue #157](https://github.com/NLCR/komplexni-validator/issues/157) a [issue #162](https://github.com/NLCR/komplexni-validator/issues/162)
+ * vyřešeno [issue #179](https://github.com/NLCR/komplexni-validator/issues/179)
 
 ## Verze 2.4 ##
  * podpora DMF Monografie 2.1
