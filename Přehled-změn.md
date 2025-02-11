@@ -1,4 +1,13 @@
-## Verze 2.4-beta ##
+## Verze 2.5-beta ##
+ * Podpora nových fDMF (mono 2.2, perio 2.1)
+ * Oprava issues: #181, #183, #187, #188, #189
+
+## Verze 2.4.2 ##
+ * opravy chyb: #170, #158, #154, #149, #140, #138, #167
+ * vypnuta nefunkční pravidla v issues #151 a #157 a #162
+ * vyřešeno issue #179 
+
+## Verze 2.4 ##
  * podpora DMF Monografie 2.1
  * podpora DMF Periodika 2.0
  * různé opravy
