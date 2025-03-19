@@ -1,4 +1,7 @@
-## Verze 2.5-beta ##
+## Verze 2.6 ##
+ * Podpora nového druhu fDMF - digitální disky (verze 0.1)
+
+## Verze 2.5 ##
  * Podpora nových fDMF (mono 2.2, perio 2.1)
  * Oprava issues: 
 [issue #181](https://github.com/NLCR/komplexni-validator/issues/181), [issue #183](https://github.com/NLCR/komplexni-validator/issues/183), [issue #187](https://github.com/NLCR/komplexni-validator/issues/187), [issue #188](https://github.com/NLCR/komplexni-validator/issues/188), [issue #189](https://github.com/NLCR/komplexni-validator/issues/189)
