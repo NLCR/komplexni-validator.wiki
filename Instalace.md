@@ -89,6 +89,45 @@ Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftwar
 ### Nastavení pracovního adresáře
 Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
 
+# Nástroje pro kontrolu e-publikací (PDF, EPUB)
+
+## veraPDF
+veraPDF kontroluje soubory PDF v e-publikacích (validace PDF/A). Minimální doporučená verze je veraPDF 1.24 (od ní je sjednocený formát XML výstupu). Ověřeno s veraPDF 1.30. Ke spuštění je potřeba Java 8, 11, 17 nebo 21.
+
+Stránka projektu: https://verapdf.org/, instalátory: https://software.verapdf.org/releases/.
+### Windows
+Stáhněte instalátor https://software.verapdf.org/releases/verapdf-installer.zip, rozbalte ho a spusťte `java -jar verapdf-izpack-installer-*.jar` (název jar souboru závisí na verzi), případně dvojklikem. Pokračujte podle pokynů instalátoru. Instalační adresář obsahuje soubor `verapdf.bat`.
+### macOS
+Doporučená je instalace přes [Homebrew](https://brew.sh/):
+
+```brew install verapdf```
+
+Spustitelný soubor `verapdf` je pak v adresáři `$(brew --prefix)/bin` (typicky `/opt/homebrew/bin` na Apple Silicon, `/usr/local/bin` na Intelu). Alternativně lze použít instalátor stejně jako na Linuxu.
+
+Poznámka: formule Homebrew má verzi 1.30.2, ale příkaz `verapdf --version` vypíše `veraPDF 1.30.0`. Je to verze aplikační části, knihovny mají verzi 1.30.2; jde o stejnou instalaci a Validátor s ní pracuje správně.
+### Linux
+Stáhněte a rozbalte https://software.verapdf.org/releases/verapdf-installer.zip a spusťte instalátor `java -jar verapdf-izpack-installer-*.jar` (v terminálu, případně s volbou `-console`). Zvolte instalační adresář, který obsahuje spustitelný soubor `verapdf`.
+### Nastavení pracovního adresáře
+Pokud Validátor nenachází veraPDF, je potřeba nastavit pracovní adresář obsahující spustitelný soubor `verapdf.bat` (Windows), nebo `verapdf` (Linux, macOS). Např. C:\Program Files\veraPDF pro Windows, `$(brew --prefix)/bin` pro macOS s Homebrew. V CLI se zadává parametrem `--verapdf-path`.
+## EPUBCheck
+EPUBCheck kontroluje soubory EPUB v e-publikacích. Minimální doporučená verze je EPUBCheck 5.0 (podpora EPUB 3.3). Ověřeno s verzí 5.4.0.
+
+Pro spuštění EPUBCheck musí být v proměnné PATH program `java` (Java 8 nebo novější). Validátor EPUBCheck spouští příkazem `java -jar <adresář>/epubcheck.jar`, kde `java` je program z PATH, nikoli Java, ve které běží samotný Validátor. Pokud `java` v PATH chybí (typicky u GUI z instalátoru, které má vlastní přibalenou Javu), EPUBCheck se ohlásí jako nedostupný a je potřeba Javu doinstalovat a přidat do PATH.
+
+Stránka projektu: https://github.com/w3c/epubcheck, ke stažení: https://github.com/w3c/epubcheck/releases.
+### Windows
+Z https://github.com/w3c/epubcheck/releases stáhněte soubor `epubcheck-<verze>.zip` a rozbalte ho do požadovaného adresáře (např. C:\Tools\epubcheck-5.4.0). Instalace spočívá jen v rozbalení. Výsledný adresář obsahuje `epubcheck.jar` a podadresář `lib`. Použijte cestu bez mezer, Validátor příkaz dělí podle mezer.
+### macOS
+Doporučená je instalace přes [Homebrew](https://brew.sh/):
+
+```brew install epubcheck```
+
+Adresář s `epubcheck.jar` je `$(brew --prefix epubcheck)/libexec`. Nezadávejte `$(brew --prefix)/bin`: je tam jen spouštěcí skript `epubcheck` bez `epubcheck.jar`. Alternativně lze použít zip archiv stejně jako na Linuxu.
+### Linux
+Z https://github.com/w3c/epubcheck/releases stáhněte `epubcheck-<verze>.zip` a rozbalte, např. `unzip epubcheck-5.4.0.zip -d ~/tools`. Výsledný adresář (např. `~/tools/epubcheck-5.4.0`) obsahuje `epubcheck.jar` a podadresář `lib`.
+### Nastavení pracovního adresáře
+Pokud Validátor nenachází EPUBCheck, je potřeba nastavit pracovní adresář obsahující soubor `epubcheck.jar` (rozbalený zip, ne adresář se skriptem `epubcheck`). Např. C:\Tools\epubcheck-5.4.0 pro Windows, `$(brew --prefix epubcheck)/libexec` pro macOS s Homebrew. V CLI se zadává parametrem `--epubcheck-path`.
+
 # **Nástroje pro kontrolu zvukových souborů (WAV, mp3)**
 
 ## **MP3val**
