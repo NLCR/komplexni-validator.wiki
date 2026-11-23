@@ -95,7 +95,7 @@ Běžná formule `imagemagick` JPEG 2000 neumí. Formule `imagemagick-full` se n
 ### Ostatní (Unix, Linux, atd.)
 Na Linuxu instalace z balíčků distribuce: `sudo apt install imagemagick` (Debian, Ubuntu). Validátor volá příkazy `convert` a `identify`. Podporu JPEG 2000 ověřte podle `convert -version` (řádek `Delegates` s `jp2`).
  * **ImageMagick 7** (Debian 13 dává 7.1.1-43): ověřeno, funguje bez výhrad.
- * **ImageMagick 6.9** (Ubuntu 22.04 a 24.04, Debian 12): na Linuxu zatím neověřený. Spuštěný z PATH (bez zadaného adresáře) hlásí chyby JPEG 2000 pod názvem `identify-im6.q16` a validátor je nezachytí, poškozený soubor tak projde bez chyby. Kdo ho přesto používá, musí adresář `/usr/bin` zadat výslovně; pak se chyby zachytí stejně jako u ImageMagicku 7.
+ * **ImageMagick 6.9** (Ubuntu 22.04 a 24.04, Debian 12; Ubuntu 24.04 dává 6.9.12-98): ověřeno, funguje z PATH i se zadaným adresářem `/usr/bin`. Spuštěný z PATH hlásí chyby pod názvem programu `identify-im6.q16`, validátor od verze 3.0 je zachytí stejně jako u ImageMagicku 7 (starší verze validátoru je nezachytí, tam adresář `/usr/bin` zadejte výslovně).
 
 Oficiální AppImage obsahuje jen příkaz `magick`, s validátorem na Linuxu tedy nejspíš nefunguje (neověřeno).
 ### Nastavení pracovního adresáře
