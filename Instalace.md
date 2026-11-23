@@ -99,7 +99,7 @@ Demo pro Windows 64 bit stáhněte ze stránky ke stažení a nainstalujte. Výr
 ### Linux
 Demo pro Linux 64 bit stáhněte ze stránky ke stažení a rozbalte do požadovaného adresáře. Neověřeno.
 ### macOS
-Demo pro macOS stáhněte ze stránky ke stažení; podle výrobce se instaluje do `/Library/Kakadu`. Neověřeno s demem, ověřeno jen s vlastním sestavením Kakadu SDK 8.5: takové sestavení potřebuje k nalezení knihoven proměnnou `DYLD_LIBRARY_PATH`, kterou GUI spuštěné z Finderu nemá, v GUI pak Kakadu ohlásí chybu při spuštění.
+Demo pro macOS stáhněte ze stránky ke stažení; podle výrobce se instaluje do `/Library/Kakadu`. Neověřeno s demem, ověřeno jen s vlastním sestavením Kakadu SDK 8.5. Knihovny dodané s nástrojem (adresář `lib/<platforma>` vedle `bin/<platforma>`, nebo přímo vedle programu) si validátor najde sám, stačí zadat adresář s programem `kdu_expand`; proměnnou `DYLD_LIBRARY_PATH` není potřeba nastavovat.
 ### Nastavení pracovního adresáře
 Adresář, který obsahuje soubor `kdu_expand.exe` (Windows), nebo `kdu_expand` (Linux, macOS). Např. `C:\Program Files\Kakadu` pro Windows.
 
