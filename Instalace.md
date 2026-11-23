@@ -1,30 +1,27 @@
-Instalační soubory jsou ke stažení v sekci [releases](https://github.com/NLCR/komplexni-validator/releases).
+Instalační soubory jsou ke stažení v sekci [releases](https://github.com/NLCR/komplexni-validator/releases). Tato stránka popisuje Komplexní validátor 3.0; návod pro starší verze je v [historii stránky](https://github.com/NLCR/komplexni-validator/wiki/Instalace/_history).
 
 # Aplikace pro terminál/příkazový řádek (CLI) #
-Soubor `KomplexniValidatorCLI-verze.zip` obsahuje adresář `validatorConfig` a soubor `KomplexniValidatorCLI-verze.jar`. Adresář [validatorConfig](https://github.com/NLCR/komplexni-validator/tree/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig) obsahuje formalizovaná pravidla pro jednotlivé verze DMF a konfiguraci sdílenou napříč verzemi, jako jsou kontrolované slovníky a definice spouštění a extrakcí výstupů externích nástrojů pro kontrolu obrazových dat.
-`KomplexniValidatorCLI-verze.jar` je samotná aplikace pro příkazový řádek.
+Soubor `KomplexniValidatorCLI-<verze>.zip` obsahuje adresář `validatorConfig` a soubor `KomplexniValidatorCLI.jar`. Adresář [validatorConfig](https://github.com/NLCR/komplexni-validator/tree/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig) obsahuje formalizovaná pravidla pro jednotlivé verze DMF a konfiguraci sdílenou napříč verzemi, jako jsou kontrolované slovníky a definice spouštění a čtení výstupů externích nástrojů.
+`KomplexniValidatorCLI.jar` je samotná aplikace pro příkazový řádek, potřebuje Javu 17 nebo novější.
 
-Instalace spočívá pouze v rozbalení archivu. Informace o možnostech spuštění jsou na stránce [Validace](https://github.com/NLCR/komplexni-validator/wiki/Validace).
+Instalace spočívá pouze v rozbalení archivu. Informace o možnostech spuštění jsou na stránce [Validace](https://github.com/NLCR/komplexni-validator/wiki/Validace) a v [README](https://github.com/NLCR/komplexni-validator#readme).
 
 # Grafická aplikace (GUI)
+Instalátory a portable verze obsahují vlastní Javu, na počítači tedy Java nainstalovaná být nemusí. Nejsou podepsané: Windows SmartScreen při prvním spuštění zobrazí varování (zvolit „Více informací“ a „Přesto spustit“), macOS stažený soubor zablokuje (aplikaci povolit v Nastavení → Soukromí a zabezpečení → „Přesto otevřít“).
 ### Windows 64b
-Stáhněte a spusťte soubor `KomplexniValidatorGUI-verze_Windows_x64.exe`. Instalátor skopíruje potřebné soubory a aplikaci bude možné spouštět přes seznam programů v hlavním menu Windows.
+Stáhněte a spusťte `KomplexniValidatorGUI-<verze>_Windows_x86_64_installer.exe`. Instalátor nepotřebuje práva správce, aplikaci nainstaluje pro přihlášeného uživatele do `%LOCALAPPDATA%\KomplexniValidator` a aplikace se spouští ze seznamu programů v nabídce Start. Bez instalace: rozbalte `KomplexniValidatorGUI-<verze>_Windows_x86_64_portable.zip` a spusťte `KomplexniValidator.exe`.
 ### Linux 64b
-Stáhněte a rozbalte soubor `KomplexniValidatorGUI-verze_Linux-x64.zip`. Aplikace se spouští přes binární soubor KomplexniValidatorGUI v kořenovém adresáři.
+Stáhněte a rozbalte `KomplexniValidatorGUI-<verze>_Linux_x64_portable.zip`. Aplikace se spouští souborem `bin/KomplexniValidator`.
 ### macOS (OS X) 64b
-Stáhněte a spusťte instalátor `KomplexniValidatorGUI-verze_macOs_x64.dmg`.
+Pro Mac s procesorem Apple Silicon stáhněte `KomplexniValidatorGUI-<verze>_macOS_AppleSilicon_installer.dmg`, otevřete ho a aplikaci přetáhněte do složky Aplikace. Pro Mac s procesorem Intel instalátor není, použijte balík pro ostatní platformy.
 ### Ostatní
-Pro ostarní platformy (zastaralé 32b OS a obecně všechno, na čem funguje Java) lze použít balík `KomplexniValidatorGUI-verze.zip`, který neobsahuje přibalené JRE. Po rozbalení se spouští následovně:
+Pro ostatní platformy lze použít balík `KomplexniValidatorGUI-<verze>.zip`, který neobsahuje Javu. Po rozbalení se spouští následovně:
 ```
 java -jar KomplexniValidatorGUI.jar
 ```
-Opět je potřeba Java ve verzi 8.
+Je potřeba Java 17 nebo novější s JavaFX (jar obsahuje knihovny JavaFX jen pro Linux).
 #### Poznámka
-Můžete se setkat s následující chybou:
-```
-Error: Could not find or load main class nkp.pspValidator.gui.Main
-```
-V tomto případě může být problém v chybějící komponentě javaFx. Řešením je její doinstalanace. Ta může, pro určité Linuxové distribuce a openJDK, vypadat následovně:
+Když Java neobsahuje JavaFX, aplikace se nespustí a Java ohlásí chybějící třídy JavaFX. Řešením je Java s JavaFX (některé distribuce Javy ho nabízejí přibalený), případně doinstalování JavaFX. To může pro některé linuxové distribuce s OpenJDK vypadat následovně (pro verzi 3.0 neověřeno):
 ```
 apt-get install openjfx
 ```
@@ -33,114 +30,144 @@ Pro Arch Linux:
 pacman -S java-openjfx
 ```
 # Instalace nástrojů pro validaci obrazových/zvukových souborů
-Validátor využívá externí nástroje pro kontroly a validace obrazových (jpeg 2000) a zvukových (wav, mp3) souborů. Komunikace probíhá voláním CLI těchto nástrojů. Konfigurace této komunikace je definována v souboru [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml), který je součástí konfigurace Validátoru. 
+Validátor využívá externí nástroje pro kontroly obrazových (JPEG 2000), zvukových (WAV, MP3) a e-publikačních (PDF, EPUB) souborů. Všechny nástroje jsou volitelné: bez nástroje se kontroly souborů, které ho potřebují, přeskočí a protokol to uvede.
 
-Zde můžete CLI volání nástroje přizpůsobit, třeba proto, že v novější verzi nástroje došlo ke změnám CLI, ať už v názvech parametrů, nebo třeba v tom, do kterého výstupního proudu vypisuje nástroj výstup validace. V tom totiž bývají nástroje nekonzistentní, příkladem jpylyzer vrací informaci o své verzi (_jpylyzer --version_) do chybového výstupního proudu a výsledek validace (_jpylyzer jp2In SOUBOR_) do standardního výstupního proudu. Práce s výstupními proudy navíc může být nekonzistentní mezi platformami - třeba v dřívejších verzích imageMagick tento nástroj vypisoval výsledek validace (_identify SOUBOR_) na platformách Linux a Windows do chybového výstupního proudu a na platformě MacOS do standardního výstupního proudu.
+**Podporované a ověřené verze nástrojů** se vedou na jednom místě, v README repozitáře: [Podporované verze nástrojů](https://github.com/NLCR/komplexni-validator/blob/master/README.md#podporovan%C3%A9-verze-n%C3%A1stroj%C5%AF). Tam je i to, co znamená neověřená verze a jaké jsou minimální požadavky. Tato stránka popisuje jen instalaci. Nástroje stahujte z oficiálních stránek projektů uvedených níže; instalátory nejsou součástí repozitáře ani vydání validátoru.
 
-V některých případech se výsledky validace mohou u různých verzí jednoho nástroje lišit, viz např. [#52]( https://github.com/NLCR/komplexni-validator/issues/52), je tedy možné, že některé nástroje bude třeba aktualizovat.
+Kam zadat nástroj: v GUI v okně Nastavení → Externí nástroje tlačítkem „Nastavit cestu…“ (stejnou tabulku ukazuje i dialog Externí nástroje při startu aplikace), v CLI parametrem `--<nástroj>-path`, např. `--jhove-path`. Zadává se vždy **adresář**, ve kterém je spustitelný soubor nástroje (u každého nástroje v oddílu „Nastavení pracovního adresáře“). Bez zadané cesty se nástroj hledá v PATH; výjimkou je EPUBCheck, u něhož se bez cesty hledá `epubcheck.jar` v pracovním adresáři.
+
+Cesty k nástrojům i k balíkům smějí obsahovat mezery a českou diakritiku. Na Windows ale JHOVE, shntool a MP3val nenajdou soubor, jehož cesta obsahuje znak mimo znakovou sadu systému (v českých Windows středoevropskou, tedy například řecké nebo ruské písmeno v názvu adresáře); validace pak hlásí chyby těchto nástrojů, i když jsou soubory v pořádku. Balíky i nástroje proto na Windows ukládejte do cest bez takových znaků.
+
+Volání nástrojů a čtení jejich výstupu definuje soubor [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml), který je součástí konfigurace validátoru. Výstup nástroje se může mezi verzemi lišit (viz např. [#52](https://github.com/NLCR/komplexni-validator/issues/52)); proto validátor u verze mimo ověřené řady upozorní (v GUI „neověřená verze“, v protokolu jedna informace u pravidel, která nástroj používají) a validace běží dál.
+
+Návody označené „ověřeno“ byly vyzkoušeny při přípravě verze 3.0 (Windows 11, macOS na Apple Silicon); ostatní postupy vycházejí z dokumentace projektů.
 ## JHOVE
-Minimální podporovaná verze JHOVE je 1.28 (Platí pro Komplexní Validátor 2.4) 
+Stránka projektu: https://jhove.openpreservation.org/, instalátory: https://software.openpreservation.org/releases/jhove/.
 
-Některé předchozí verze (starší, než 1.14) obsahovaly chybu, která se projevuje na OS Windows. Více zde: https://github.com/openpreserve/jhove/issues/32. 
+JHOVE je aplikace v Javě, potřebuje nainstalovanou Javu 8 nebo novější. Instalace probíhá stejně pro všechny platformy:
+ * stáhněte instalátor `jhove-installer-<verze>.jar` (starší verze se jmenují `jhove-xplt-installer-<verze>.jar`),
+ * spusťte ho dvojklikem nebo příkazem `java -jar jhove-installer-<verze>.jar`,
+ * pokračujte podle pokynů instalátoru a zvolte instalační adresář.
 
-Instalace probíhá stejně pro všechny platformy:
- * stáhnout jhove-xplt-installer-1.28.0.jar z této adresy: https://software.openpreservation.org/releases/jhove/1.28
- * spustit instalátor: `java -jar jhove-xplt-installer-1.28.0.jar`
- * pokračovat podle pokynů instalátoru
+Ověřeno na Windows a macOS s verzí 1.34.0. Linux: stejný instalátor (neověřeno). Balíček `jhove` v Debianu 12 má verzi 1.20.1, která nestačí.
 
-Předpokladem pro spuštění instalátoru je nainstalovaná java (verze 1.8)
-
-Informace o vlastním buildu jhove: https://github.com/openpreserve/jhove
+Informace o vlastním buildu JHOVE: https://github.com/openpreserve/jhove
 ### Nastavení pracovního adresáře
-Pokud Validátor nenachází JHOVE, je potřeba nastavit pracovní adresář obsahující soubor jhove.bat (Windows), nebo jhove (Linux, macOS). Např. C:\Program Files\jhove pro Windows.
+Adresář, který obsahuje soubor `jhove.bat` (Windows), nebo `jhove` (Linux, macOS), tedy instalační adresář. Např. `C:\Program Files\jhove` pro Windows.
 ## Jpylyzer
-Na http://jpylyzer.openpreservation.org/installation.html jsou k dispozici instalátory pro Windows a pro Linuz Debian. Instalátory pro Windows jsou pouze zip archivy, celá instalace spočívá v rozbalení do požadované složky. 
-Pro ostatní platformy je možné spustit Jpylyzer jako Python skript. Kromě instalace Pythonu je potřeba stáhnout a rozbalit zdrojové kódy konkrétní verze z https://github.com/openpreserve/jpylyzer/releases (Source code (zip) nebo Source code (tar.gz)). 
-Více na http://jpylyzer.openpreservation.org/installation.html.
-Další možností instalace je přes pip.
+Stránka projektu: https://jpylyzer.openpreservation.org/ (návod k instalaci: https://jpylyzer.openpreservation.org/installation.html), vydání: https://github.com/openpreserve/jpylyzer/releases.
 
-Doporučuje se používat verzi Jpylyzer 2.2.0, která byla otestována pro všechny platformy (pro Komplexní Validátor 2.4).
+Validátor potřebuje Jpylyzer řady 2.x (výstup verze 1.x nepřečte) a spouští ho příkazem `jpylyzer` (Windows `jpylyzer.exe`). Spouštění skriptu `jpylyzer.py` přes Python, popsané ve starších verzích této stránky, s dnešní konfigurací validátoru nefunguje.
 
+ * **Windows** (ověřeno): stáhněte `jpylyzer_<verze>_win64.zip` a rozbalte ho do požadovaného adresáře. Zip obsahuje adresář `jpylyzer` se souborem `jpylyzer.exe`. Python není potřeba.
+ * **macOS** (ověřeno): Jpylyzer se instaluje z PyPI do virtuálního prostředí Pythonu 3, např. `python3 -m venv ~/jpylyzer` a `~/jpylyzer/bin/pip install jpylyzer`. Příkaz `jpylyzer` je pak v `~/jpylyzer/bin`. Projekt uvádí i instalaci nástrojem `uv` (`uv tool install jpylyzer`) nebo `pipx` (neověřeno).
+ * **Linux**: balík `opf-jpylyzer_<verze>_all.deb` ze stránky vydání (Debian, Ubuntu), nebo instalace z PyPI jako na macOS (neověřeno). Balíčky `jpylyzer` v distribucích bývají starší (Debian 12 a 13 mají 2.1.0).
+
+Ověření instalace: `jpylyzer --version` vypíše číslo verze.
 ### Nastavení pracovního adresáře
-Pokud Validátor nenachází Jpylyzer, je potřeba nastavit pracovní adresář obsahující soubor jpylyzer.exe (Windows), jplyzer (Debian, Ubuntu, apod.), nebo jpylyzer.py (ostatní). Např. C:\Program Files\jpylyzer pro Windows.
+Adresář, který obsahuje soubor `jpylyzer.exe` (Windows), nebo příkaz `jpylyzer` (Linux, macOS). Např. `C:\Program Files\jpylyzer` pro Windows, `~/jpylyzer/bin` pro macOS s instalací do virtuálního prostředí.
 ## ImageMagick
-Na https://www.imagemagick.org/script/download.php jsou ke stažení instalátory.
+Stránka projektu: https://imagemagick.org/, ke stažení: https://imagemagick.org/download/.
+
+ImageMagick musí umět dekódovat JPEG 2000. Ověření: ve výpisu `magick -version` (na Linuxu a macOS `convert -version`) musí řádek `Delegates` obsahovat `jp2`. ImageMagick bez podpory JPEG 2000 validátor najde, ale u každého souboru JP2 hlásí chybu.
 ### Windows
-Stáhněte se instalátor z https://www.imagemagick.org/script/download.php#windows (kvůli [#52]( https://github.com/NLCR/komplexni-validator/issues/52) doporučujeme od verze ImageMagick-7.0.7-3-Q16-x64-dll.exe), případně jinou verzi (32b systém, staticky linkované knihovny). Spusťte instalátor a následujte instrukce.
+Ověřeno: stáhněte instalátor `ImageMagick-<verze>-Q16-HDRI-x64-dll.exe` ze stránky https://imagemagick.org/download/ (odkazuje na vydání na GitHubu) a spusťte ho; instalace vyžaduje práva správce. Volbu „Add application directory to your system path“ můžete nechat zapnutou (pak se adresář ve validátoru zadávat nemusí), nebo ji vypnout a adresář zadat. Bezobslužně jde ImageMagick nainstalovat i přes winget (`winget install ImageMagick.ImageMagick`). Oficiální sestavení pro Windows JPEG 2000 umí. Validátor na Windows volá `magick.exe`, potřebuje tedy ImageMagick 7.
 ### macOS
-ImageMagick je možné instalovat přes [MacPorts](http://www.macports.org/) následovně:
+Ověřeno: instalace přes [Homebrew](https://brew.sh/), a to formule `imagemagick-full`:
 
-```sudo port install ImageMagick```
+```brew install imagemagick-full```
 
-Alternativně lze stáhnout archiv tar.gz z https://www.imagemagick.org/script/download.php#macosx a rozbalit.
-
+Běžná formule `imagemagick` JPEG 2000 neumí. Formule `imagemagick-full` se nepřidává do PATH, adresář je proto potřeba zadat (viz níže). Instalace přes MacPorts (`sudo port install ImageMagick`) nebyla pro verzi 3.0 ověřena.
 ### Ostatní (Unix, Linux, atd.)
-Pro některé systémy je k dispozici instalátor (RedHat, CentOS, Solaris) https://www.imagemagick.org/script/download.php#unix. Pro ostatní platformy je potřeba instalovat ze zdrojových kódů dostupných na http://www.imagemagick.org/script/install-source.php.
+Na Linuxu instalace z balíčků distribuce, např. `sudo apt install imagemagick` (Debian, Ubuntu); validátor volá příkazy `convert` a `identify`, které mají ImageMagick 6 i 7. Podporu JPEG 2000 ověřte podle `convert -version` (neověřeno pro jednotlivé distribuce). Oficiální AppImage obsahuje jen příkaz `magick`, s validátorem na Linuxu tedy nefunguje.
 ### Nastavení pracovního adresáře
-Pokud Validátor nenachází ImageMagick, je potřeba nastavit pracovní adresář obsahující soubor magick.exe (Windows), nebo soubory identify a convert (Linux, macOS, ostatní). Např. C:\Program Files\jhove pro Windows.
+Adresář, který obsahuje soubor `magick.exe` (Windows), nebo soubory `identify` a `convert` (Linux, macOS, ostatní). Např. `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI` pro Windows, `$(brew --prefix imagemagick-full)/bin` (typicky `/opt/homebrew/opt/imagemagick-full/bin`) pro macOS s Homebrew.
 ## **Kakadu**
-Kakadu je placený sofware. Pro nekomerční účely lze použít demo dostupné na http://kakadusoftware.com/downloads/. 
+Stránka výrobce: https://kakadusoftware.com/, ke stažení: https://kakadusoftware.com/documentation-downloads/downloads/.
+
+Kakadu je komerční software (Kakadu Software Pty Ltd). Pro jeho použití je potřeba licence od výrobce, nebo demo, které výrobce nabízí ke stažení pro Windows, macOS a Linux (64 bit, přes formulář na stránce ke stažení). Nástroj je volitelný: soubory JPEG 2000 kontrolují i JHOVE, Jpylyzer a ImageMagick.
+
+Podmínky použití dema podle stránky výrobce (citace, https://kakadusoftware.com/documentation-downloads/downloads/, staženo 23. 11. 2026):
+
+> The executables available here are made available for demonstration purposes only. Neither the author, Professor Taubman, nor Kakadu Software Pty Ltd accept any liability arising from their use or re-distribution. These may not be deployed in any system, project nor used to compress or decompress imagery other than to demonstrate the software. You need to contact the Kakadu Team if you wish to use these executables in your library, business or in any other manner.
+
+> You are free to trial these executables and even to re-distribute them, so long as such use or re-distribution is accompanied with this copyright notice and is not for commercial gain. These are for provided for demonstration purposes only and any other use requires a licence from Kakadu Software Pty Ltd.
+
+Zda podmínky dovolují konkrétní použití, posuďte sami; v případě pochybností se obraťte na výrobce.
 ### Windows
-Pro 32b i 64b verzi Windows si stáhněte [KDU78_Demo_Apps_for_Win32_160226.msi_.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_Win32_160226.msi_.zip), rozbalte a spusťte msi instalátor.
+Demo pro Windows 64 bit stáhněte ze stránky ke stažení a nainstalujte. Výrobce upozorňuje, že předchozí verzi dema je třeba nejdřív odinstalovat. Neověřeno.
 ### Linux
-Stáhněte si [KDU78_Demo_Apps_for_Linux-x86-64_160226.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_Linux-x86-64_160226.zip), resp. [KDU78_Demo_Apps_for_Linux-x86-32_160226.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_Linux-x86-32_160226.zip) pro 32b systém a rozbalte do požadovaného adresáře.
+Demo pro Linux 64 bit stáhněte ze stránky ke stažení a rozbalte do požadovaného adresáře. Neověřeno.
 ### macOS
-Stáhněte si [KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip](http://kakadusoftware.com/wp-content/uploads/2014/06/KDU78_Demo_Apps_for_OSX1011_160322.dmg_.zip), rozbalte zip a spusťte instalátor dmg.
+Demo pro macOS stáhněte ze stránky ke stažení; podle výrobce se instaluje do `/Library/Kakadu`. Neověřeno s demem, ověřeno jen s vlastním sestavením Kakadu SDK 8.5: takové sestavení potřebuje k nalezení knihoven proměnnou `DYLD_LIBRARY_PATH`, kterou GUI spuštěné z Finderu nemá, v GUI pak Kakadu ohlásí chybu při spuštění.
 ### Nastavení pracovního adresáře
-Pokud Validátor nenachází Kakadu, je potřeba nastavit pracovní adresář obsahující soubor kdu_expand.exe (Windows), nebo kdu_expand (Linux, macOS). Např. C:\Program Files\kakadu pro Windows.
+Adresář, který obsahuje soubor `kdu_expand.exe` (Windows), nebo `kdu_expand` (Linux, macOS). Např. `C:\Program Files\Kakadu` pro Windows.
 
 # Nástroje pro kontrolu e-publikací (PDF, EPUB)
 
 ## veraPDF
-veraPDF kontroluje soubory PDF v e-publikacích (validace PDF/A). Minimální doporučená verze je veraPDF 1.24 (od ní je sjednocený formát XML výstupu). Ověřeno s veraPDF 1.30. Ke spuštění je potřeba Java 8, 11, 17 nebo 21.
+veraPDF kontroluje soubory PDF v e-publikacích (validace PDF/A). Je to aplikace v Javě, potřebuje Javu 8, 11, 17 nebo 21.
 
 Stránka projektu: https://verapdf.org/, instalátory: https://software.verapdf.org/releases/.
 ### Windows
-Stáhněte instalátor https://software.verapdf.org/releases/verapdf-installer.zip, rozbalte ho a spusťte `java -jar verapdf-izpack-installer-*.jar` (název jar souboru závisí na verzi), případně dvojklikem. Pokračujte podle pokynů instalátoru. Instalační adresář obsahuje soubor `verapdf.bat`.
+Ověřeno: stáhněte instalátor `verapdf-installer.zip` ze stránky s instalátory, rozbalte ho a spusťte `verapdf-install.bat`, případně `java -jar verapdf-izpack-installer-<verze>.jar`. Pokračujte podle pokynů instalátoru. Instalační adresář obsahuje soubor `verapdf.bat`.
 ### macOS
-Doporučená je instalace přes [Homebrew](https://brew.sh/):
+Ověřeno: instalace přes [Homebrew](https://brew.sh/):
 
 ```brew install verapdf```
 
 Spustitelný soubor `verapdf` je pak v adresáři `$(brew --prefix)/bin` (typicky `/opt/homebrew/bin` na Apple Silicon, `/usr/local/bin` na Intelu). Alternativně lze použít instalátor stejně jako na Linuxu.
 
-Poznámka: formule Homebrew má verzi 1.30.2, ale příkaz `verapdf --version` vypíše `veraPDF 1.30.0`. Je to verze aplikační části, knihovny mají verzi 1.30.2; jde o stejnou instalaci a Validátor s ní pracuje správně.
+Poznámka: `verapdf --version` vypisuje verzi aplikační části, která se může lišit od verze formule Homebrew (např. formule 1.30.2 vypíše `veraPDF 1.30.0`); jde o stejnou instalaci a validátor s ní pracuje správně.
 ### Linux
-Stáhněte a rozbalte https://software.verapdf.org/releases/verapdf-installer.zip a spusťte instalátor `java -jar verapdf-izpack-installer-*.jar` (v terminálu, případně s volbou `-console`). Zvolte instalační adresář, který obsahuje spustitelný soubor `verapdf`.
+Stáhněte a rozbalte `verapdf-installer.zip` ze stránky s instalátory a spusťte instalátor `java -jar verapdf-izpack-installer-<verze>.jar` (v terminálu, případně s volbou `-console`). Zvolte instalační adresář, který obsahuje spustitelný soubor `verapdf`. Neověřeno.
 ### Nastavení pracovního adresáře
-Pokud Validátor nenachází veraPDF, je potřeba nastavit pracovní adresář obsahující spustitelný soubor `verapdf.bat` (Windows), nebo `verapdf` (Linux, macOS). Např. C:\Program Files\veraPDF pro Windows, `$(brew --prefix)/bin` pro macOS s Homebrew. V CLI se zadává parametrem `--verapdf-path`.
+Adresář, který obsahuje spustitelný soubor `verapdf.bat` (Windows), nebo `verapdf` (Linux, macOS). Např. `C:\Program Files\veraPDF` pro Windows, `$(brew --prefix)/bin` pro macOS s Homebrew. V CLI se zadává parametrem `--verapdf-path`.
 ## EPUBCheck
-EPUBCheck kontroluje soubory EPUB v e-publikacích. Minimální doporučená verze je EPUBCheck 5.0 (podpora EPUB 3.3). Ověřeno s verzí 5.4.0.
+EPUBCheck kontroluje soubory EPUB v e-publikacích.
 
-Pro spuštění EPUBCheck musí být v proměnné PATH program `java` (Java 8 nebo novější). Validátor EPUBCheck spouští příkazem `java -jar <adresář>/epubcheck.jar`, kde `java` je program z PATH, nikoli Java, ve které běží samotný Validátor. Pokud `java` v PATH chybí (typicky u GUI z instalátoru, které má vlastní přibalenou Javu), EPUBCheck se ohlásí jako nedostupný a je potřeba Javu doinstalovat a přidat do PATH.
+Pro spuštění EPUBCheck musí být v proměnné PATH program `java` (Java 8 nebo novější). Validátor EPUBCheck spouští příkazem `java -jar <adresář>/epubcheck.jar`, kde `java` je program z PATH, nikoli Java, ve které běží samotný validátor. Pokud `java` v PATH chybí (typicky u GUI z instalátoru, které má vlastní přibalenou Javu), EPUBCheck se ohlásí jako nedostupný a je potřeba Javu doinstalovat a přidat do PATH.
 
 Stránka projektu: https://github.com/w3c/epubcheck, ke stažení: https://github.com/w3c/epubcheck/releases.
 ### Windows
-Z https://github.com/w3c/epubcheck/releases stáhněte soubor `epubcheck-<verze>.zip` a rozbalte ho do požadovaného adresáře (např. C:\Tools\epubcheck-5.4.0). Instalace spočívá jen v rozbalení. Výsledný adresář obsahuje `epubcheck.jar` a podadresář `lib`. Použijte cestu bez mezer, Validátor příkaz dělí podle mezer.
+Ověřeno: ze stránky vydání stáhněte soubor `epubcheck-<verze>.zip` a rozbalte ho do požadovaného adresáře. Instalace spočívá jen v rozbalení. Výsledný adresář (např. `C:\Tools\epubcheck-5.4.0`) obsahuje `epubcheck.jar` a podadresář `lib`. Cesta smí obsahovat mezery.
 ### macOS
-Doporučená je instalace přes [Homebrew](https://brew.sh/):
+Ověřeno: instalace přes [Homebrew](https://brew.sh/):
 
 ```brew install epubcheck```
 
 Adresář s `epubcheck.jar` je `$(brew --prefix epubcheck)/libexec`. Nezadávejte `$(brew --prefix)/bin`: je tam jen spouštěcí skript `epubcheck` bez `epubcheck.jar`. Alternativně lze použít zip archiv stejně jako na Linuxu.
 ### Linux
-Z https://github.com/w3c/epubcheck/releases stáhněte `epubcheck-<verze>.zip` a rozbalte, např. `unzip epubcheck-5.4.0.zip -d ~/tools`. Výsledný adresář (např. `~/tools/epubcheck-5.4.0`) obsahuje `epubcheck.jar` a podadresář `lib`.
+Ze stránky vydání stáhněte `epubcheck-<verze>.zip` a rozbalte, např. `unzip epubcheck-5.4.0.zip -d ~/tools`. Výsledný adresář (např. `~/tools/epubcheck-5.4.0`) obsahuje `epubcheck.jar` a podadresář `lib`. Balíček `epubcheck` v Debianu (4.2.6) nestačí. Neověřeno.
 ### Nastavení pracovního adresáře
-Pokud Validátor nenachází EPUBCheck, je potřeba nastavit pracovní adresář obsahující soubor `epubcheck.jar` (rozbalený zip, ne adresář se skriptem `epubcheck`). Např. C:\Tools\epubcheck-5.4.0 pro Windows, `$(brew --prefix epubcheck)/libexec` pro macOS s Homebrew. V CLI se zadává parametrem `--epubcheck-path`.
+Adresář, který obsahuje soubor `epubcheck.jar` (rozbalený zip, ne adresář se skriptem `epubcheck`). Např. `C:\Tools\epubcheck-5.4.0` pro Windows, `$(brew --prefix epubcheck)/libexec` pro macOS s Homebrew. V CLI se zadává parametrem `--epubcheck-path`.
 
 # **Nástroje pro kontrolu zvukových souborů (WAV, mp3)**
 
 ## **MP3val**
-http://mp3val.sourceforge.net/
+Stránka projektu: https://mp3val.sourceforge.net/, ke stažení: https://sourceforge.net/projects/mp3val/files/.
 
-Nástroj MP3val slouží k validaci formátu mp3 a k detekci možných poškození souborů mp3. Stažení nástroje: http://mp3val.sourceforge.net/ pro Windows stáhněte verzi _Download MP3val 0.1.8 binaries for Windows (frontend version 0.1.1 included) (130 Kb)_ (doplnit pro ostaní OS)
+Nástroj MP3val slouží k validaci formátu MP3 a k detekci možných poškození souborů MP3.
+ * **Windows** (ověřeno): ze stránky ke stažení (adresář `mp3val 0.1.8`) stáhněte `mp3val-<verze>-bin-win32.zip` a rozbalte ho do požadovaného adresáře (zip nemá kořenový adresář, obsahuje `mp3val.exe`). Balík s grafickým rozhraním (`mp3val-bundle`, „with frontend“) není potřeba. Balík je 32bitový, na 64bitových Windows běží.
+ * **macOS** (ověřeno): `brew install mp3val` ([Homebrew](https://brew.sh/)), příkaz je pak v `$(brew --prefix)/bin`.
+ * **Linux**: `sudo apt install mp3val` (Debian, Ubuntu; neověřeno).
+### Nastavení pracovního adresáře
+Adresář, který obsahuje `mp3val.exe` (Windows), nebo `mp3val` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin` (typicky `/opt/homebrew/bin`).
 ## **shntool**
-http://shnutils.freeshell.org/shntool/
+Stránka projektu: http://shnutils.freeshell.org/shntool/ (jen HTTP).
 
-Nástroj shntool slouží ke kontrole předepsaných hodnot u zvukových souborů ve formátu WAV (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data) a zároveň slouží pro detekci poškození zvukového souboru WAV. Stažení nástroje: http://shnutils.freeshell.org/shntool/ pro Windows stáhněte verzi pro win32. 
+Nástroj shntool slouží ke kontrole předepsaných hodnot u zvukových souborů ve formátu WAV (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data) a zároveň slouží pro detekci poškození zvukového souboru WAV.
+ * **Windows** (ověřeno): na stránce projektu stáhněte zip pro Win32 (`shntool-<verze>.zip`) a rozbalte ho. Zip obsahuje adresář `shntool-<verze>` se souborem `shntool.exe`.
+ * **macOS** (ověřeno): `brew install shntool` ([Homebrew](https://brew.sh/)), příkaz je pak v `$(brew --prefix)/bin`.
+ * **Linux**: `sudo apt install shntool` (Debian, Ubuntu; neověřeno).
+### Nastavení pracovního adresáře
+Adresář, který obsahuje `shntool.exe` (Windows, adresář `shntool-<verze>` z rozbaleného zipu), nebo `shntool` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin`.
 ## **Checkmate**
-https://github.com/Sjord/checkmate
+Stránka projektu: https://github.com/Sjord/checkmate, ke stažení: https://github.com/Sjord/checkmate/releases.
 
-Nástroj Checkmate slouží pro kontrolu předepsaných hodnot u zvukových souborů ve formátu MP3 (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data).
-Stažení nástroje:https://github.com/Sjord/checkmate/releases pro Windows stáhněte verzi _mpck-x.xx.ex_e, kde x.xx znamená číslo verze (např. mpck-0.21.exe) (doplnit pro jiné OS)
-Ve verzi validátoru 2.1 je pro použití nástroje nutné smazat z názvu -0.21, validátor pracuje s příkazem mpck.exe.  
+Nástroj Checkmate (příkaz `mpck`) slouží pro kontrolu předepsaných hodnot u zvukových souborů ve formátu MP3 (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data).
+ * **Windows** (ověřeno): ze stránky vydání stáhněte `mpck.exe` (verze 0.22) a uložte ho do požadovaného adresáře. Přejmenování není potřeba. Jen u starší verze 0.21 se soubor jmenuje `mpck-0.21.exe` a je potřeba ho přejmenovat na `mpck.exe`.
+ * **macOS** (ověřeno): `brew install mpck` ([Homebrew](https://brew.sh/)), příkaz je pak v `$(brew --prefix)/bin`.
+ * **Linux**: v balíčcích Debianu ani Ubuntu není. Ze stránky vydání stáhněte balík `mpck_<verze>_amd64.deb` (jen pro x86-64) a nainstalujte ho, např. `sudo apt install ./mpck_0.22-1_amd64.deb`; příkaz `mpck` je pak v `/usr/bin` (neověřeno). Pro jiné architektury je potřeba sestavení ze zdrojového kódu.
+### Nastavení pracovního adresáře
+Adresář, který obsahuje `mpck.exe` (Windows), nebo `mpck` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin`.
