@@ -36,24 +36,33 @@ Validátor využívá externí nástroje pro kontroly obrazových (JPEG 2000), z
 
 Kam zadat nástroj: v GUI v okně Nastavení → Externí nástroje tlačítkem „Nastavit cestu…“ (stejnou tabulku ukazuje i dialog Externí nástroje při startu aplikace), v CLI parametrem `--<nástroj>-path`, např. `--jhove-path`. Zadává se vždy **adresář**, ve kterém je spustitelný soubor nástroje (u každého nástroje v oddílu „Nastavení pracovního adresáře“). Bez zadané cesty se nástroj hledá v PATH; výjimkou je EPUBCheck, u něhož se bez cesty hledá `epubcheck.jar` v pracovním adresáři.
 
-Cesty k nástrojům i k balíkům smějí obsahovat mezery a českou diakritiku. Na Windows ale JHOVE, shntool a MP3val nenajdou soubor, jehož cesta obsahuje znak mimo znakovou sadu systému (v českých Windows středoevropskou, tedy například řecké nebo ruské písmeno v názvu adresáře); validace pak hlásí chyby těchto nástrojů, i když jsou soubory v pořádku. Balíky i nástroje proto na Windows ukládejte do cest bez takových znaků.
+Cesty k nástrojům i k balíkům smějí obsahovat mezery a českou diakritiku. Na Windows ale JHOVE, shntool, MP3val a Kakadu nenajdou soubor, jehož cesta obsahuje znak mimo znakovou sadu systému (v českých Windows středoevropskou, tedy například řecké nebo ruské písmeno v názvu adresáře); validace pak hlásí chyby těchto nástrojů, i když jsou soubory v pořádku. Balíky i nástroje proto na Windows ukládejte do cest bez takových znaků.
 
 Volání nástrojů a čtení jejich výstupu definuje soubor [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml), který je součástí konfigurace validátoru. Výstup nástroje se může mezi verzemi lišit (viz např. [#52](https://github.com/NLCR/komplexni-validator/issues/52)); proto validátor u verze mimo ověřené řady upozorní (v GUI „neověřená verze“, v protokolu jedna informace u pravidel, která nástroj používají) a validace běží dál.
 
-Návody označené „ověřeno“ byly vyzkoušeny při přípravě verze 3.0 (Windows 11, macOS na Apple Silicon); ostatní postupy vycházejí z dokumentace projektů.
+Návody označené „ověřeno“ byly vyzkoušeny při přípravě verze 3.0 (Windows 11, macOS na Apple Silicon, Linux: Debian 13 a Ubuntu 24.04); ostatní postupy vycházejí z dokumentace projektů.
+
+Linux: příkazy níže jsou pro Debian a Ubuntu (`sudo`, nebo jako root). veraPDF, EPUBCheck a Kakadu z oficiálních instalátorů a archivů v PATH nejsou, jejich adresář je proto potřeba zadat. Validátor spouštějte s UTF-8 locale (`LANG=cs_CZ.UTF-8` nebo aspoň `C.UTF-8`); bez něj vypisuje CLI místo české diakritiky otazníky (protokol XML je v pořádku) a desetinný oddělovač v hláškách se řídí locale.
 ## JHOVE
 Stránka projektu: https://jhove.openpreservation.org/, instalátory: https://software.openpreservation.org/releases/jhove/.
 
-JHOVE je aplikace v Javě, potřebuje nainstalovanou Javu 8 nebo novější. Instalace probíhá stejně pro všechny platformy:
+JHOVE je aplikace v Javě, potřebuje nainstalovanou Javu 8 nebo novější (Debian, Ubuntu: např. `sudo apt install openjdk-21-jdk-headless`). Instalace probíhá stejně pro všechny platformy:
  * stáhněte instalátor `jhove-installer-<verze>.jar` (starší verze se jmenují `jhove-xplt-installer-<verze>.jar`),
  * spusťte ho dvojklikem nebo příkazem `java -jar jhove-installer-<verze>.jar`,
  * pokračujte podle pokynů instalátoru a zvolte instalační adresář.
 
-Ověřeno na Windows a macOS s verzí 1.34.0. Linux: stejný instalátor (neověřeno). Balíček `jhove` v Debianu 12 má verzi 1.20.1, která nestačí.
+Ověřeno na Windows, macOS a Linuxu s verzí 1.34.0. Na Linuxu jde instalátor spustit i bez dotazů, s instalačním adresářem v souboru voleb:
+```
+curl -LO https://software.openpreservation.org/releases/jhove/1.34/jhove-installer-1.34.0.jar
+printf 'INSTALL_PATH=/opt/jhove-1.34.0\n' > jhove.properties
+sudo java -jar jhove-installer-1.34.0.jar -options jhove.properties
+/opt/jhove-1.34.0/jhove --version
+```
+Na Linuxu lze použít i balíček distribuce: `sudo apt install jhove` dává v Debianu 13 a Ubuntu 24.04 verzi 1.28.0 (ověřeno, výsledky stejné jako s 1.34.0; příkaz `/usr/bin/jhove`). Debian 12 balíček nenabízí a Ubuntu 22.04 má verzi 1.20.1, která nestačí; tam jen instalátor.
 
 Informace o vlastním buildu JHOVE: https://github.com/openpreserve/jhove
 ### Nastavení pracovního adresáře
-Adresář, který obsahuje soubor `jhove.bat` (Windows), nebo `jhove` (Linux, macOS), tedy instalační adresář. Např. `C:\Program Files\jhove` pro Windows.
+Adresář, který obsahuje soubor `jhove.bat` (Windows), nebo `jhove` (Linux, macOS), tedy instalační adresář. Např. `C:\Program Files\jhove` pro Windows, `/opt/jhove-1.34.0` pro Linux s instalátorem, `/usr/bin` pro Linux s balíčkem distribuce.
 ## Jpylyzer
 Stránka projektu: https://jpylyzer.openpreservation.org/ (návod k instalaci: https://jpylyzer.openpreservation.org/installation.html), vydání: https://github.com/openpreserve/jpylyzer/releases.
 
@@ -61,11 +70,16 @@ Validátor potřebuje Jpylyzer řady 2.x (výstup verze 1.x nepřečte) a spouš
 
  * **Windows** (ověřeno): stáhněte `jpylyzer_<verze>_win64.zip` a rozbalte ho do požadovaného adresáře. Zip obsahuje adresář `jpylyzer` se souborem `jpylyzer.exe`. Python není potřeba.
  * **macOS** (ověřeno): Jpylyzer se instaluje z PyPI do virtuálního prostředí Pythonu 3, např. `python3 -m venv ~/jpylyzer` a `~/jpylyzer/bin/pip install jpylyzer`. Příkaz `jpylyzer` je pak v `~/jpylyzer/bin`. Projekt uvádí i instalaci nástrojem `uv` (`uv tool install jpylyzer`) nebo `pipx` (neověřeno).
- * **Linux**: balík `opf-jpylyzer_<verze>_all.deb` ze stránky vydání (Debian, Ubuntu), nebo instalace z PyPI jako na macOS (neověřeno). Balíčky `jpylyzer` v distribucích bývají starší (Debian 12 a 13 mají 2.1.0).
+ * **Linux** (ověřeno s balíkem `.deb` 2.2.1 na Debianu 13 a Ubuntu 24.04): balík `opf-jpylyzer_<verze>_all.deb` ze stránky vydání je pro všechny architektury (čistý Python):
+   ```
+   curl -LO https://github.com/openpreserve/jpylyzer/releases/download/2.2.1/opf-jpylyzer_2.2.1_all.deb
+   sudo apt install ./opf-jpylyzer_2.2.1_all.deb
+   ```
+   Příkaz `jpylyzer` je pak v `/usr/bin`. Instalace z PyPI jako na macOS (`uv tool install jpylyzer`, `pipx install jpylyzer`) neověřena. Balíčky `jpylyzer` v distribucích bývají starší (Debian 12 a 13 mají 2.1.0).
 
 Ověření instalace: `jpylyzer --version` vypíše číslo verze.
 ### Nastavení pracovního adresáře
-Adresář, který obsahuje soubor `jpylyzer.exe` (Windows), nebo příkaz `jpylyzer` (Linux, macOS). Např. `C:\Program Files\jpylyzer` pro Windows, `~/jpylyzer/bin` pro macOS s instalací do virtuálního prostředí.
+Adresář, který obsahuje soubor `jpylyzer.exe` (Windows), nebo příkaz `jpylyzer` (Linux, macOS). Např. `C:\Program Files\jpylyzer` pro Windows, `~/jpylyzer/bin` pro macOS s instalací do virtuálního prostředí, `/usr/bin` pro Linux s balíkem `.deb`.
 ## ImageMagick
 Stránka projektu: https://imagemagick.org/, ke stažení: https://imagemagick.org/download/.
 
@@ -79,9 +93,13 @@ Ověřeno: instalace přes [Homebrew](https://brew.sh/), a to formule `imagemagi
 
 Běžná formule `imagemagick` JPEG 2000 neumí. Formule `imagemagick-full` se nepřidává do PATH, adresář je proto potřeba zadat (viz níže). Instalace přes MacPorts (`sudo port install ImageMagick`) nebyla pro verzi 3.0 ověřena.
 ### Ostatní (Unix, Linux, atd.)
-Na Linuxu instalace z balíčků distribuce, např. `sudo apt install imagemagick` (Debian, Ubuntu); validátor volá příkazy `convert` a `identify`, které mají ImageMagick 6 i 7. Podporu JPEG 2000 ověřte podle `convert -version` (neověřeno pro jednotlivé distribuce). Oficiální AppImage obsahuje jen příkaz `magick`, s validátorem na Linuxu tedy nefunguje.
+Na Linuxu instalace z balíčků distribuce: `sudo apt install imagemagick` (Debian, Ubuntu). Validátor volá příkazy `convert` a `identify`. Podporu JPEG 2000 ověřte podle `convert -version` (řádek `Delegates` s `jp2`).
+ * **ImageMagick 7** (Debian 13 dává 7.1.1-43): ověřeno, funguje bez výhrad.
+ * **ImageMagick 6.9** (Ubuntu 22.04 a 24.04, Debian 12): na Linuxu zatím neověřený. Spuštěný z PATH (bez zadaného adresáře) hlásí chyby JPEG 2000 pod názvem `identify-im6.q16` a validátor je nezachytí, poškozený soubor tak projde bez chyby. Kdo ho přesto používá, musí adresář `/usr/bin` zadat výslovně; pak se chyby zachytí stejně jako u ImageMagicku 7.
+
+Oficiální AppImage obsahuje jen příkaz `magick`, s validátorem na Linuxu tedy nejspíš nefunguje (neověřeno).
 ### Nastavení pracovního adresáře
-Adresář, který obsahuje soubor `magick.exe` (Windows), nebo soubory `identify` a `convert` (Linux, macOS, ostatní). Např. `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI` pro Windows, `$(brew --prefix imagemagick-full)/bin` (typicky `/opt/homebrew/opt/imagemagick-full/bin`) pro macOS s Homebrew.
+Adresář, který obsahuje soubor `magick.exe` (Windows), nebo soubory `identify` a `convert` (Linux, macOS, ostatní). Např. `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI` pro Windows, `$(brew --prefix imagemagick-full)/bin` (typicky `/opt/homebrew/opt/imagemagick-full/bin`) pro macOS s Homebrew, `/usr/bin` pro Linux.
 ## **Kakadu**
 Stránka výrobce: https://kakadusoftware.com/, ke stažení: https://kakadusoftware.com/documentation-downloads/downloads/.
 
@@ -94,14 +112,16 @@ Podmínky použití dema podle stránky výrobce (citace, https://kakadusoftware
 > You are free to trial these executables and even to re-distribute them, so long as such use or re-distribution is accompanied with this copyright notice and is not for commercial gain. These are for provided for demonstration purposes only and any other use requires a licence from Kakadu Software Pty Ltd.
 
 Zda podmínky dovolují konkrétní použití, posuďte sami; v případě pochybností se obraťte na výrobce.
+
+Stav ověření: Kakadu je ověřené na všech třech platformách na sestaveních ze zdrojového SDK výrobce (s licencí), ověřené řady jsou v README ([Podporované verze nástrojů](https://github.com/NLCR/komplexni-validator/blob/master/README.md#podporovan%C3%A9-verze-n%C3%A1stroj%C5%AF)). Demo binárky výrobce ověřené nejsou na žádné platformě. Při sestavení ze SDK lze od verze 8.5 sestavit program staticky (proměnná `KDU_STATIC_BUILD=1` při překladu), pak nepotřebuje žádné knihovny. Soubor, který Kakadu nemůže otevřít (neexistuje, není čitelný, nebo na Windows cesta obsahuje znak mimo znakovou sadu systému), validátor u pravidla Kakadu hlásí jako chybu.
 ### Windows
-Demo pro Windows 64 bit stáhněte ze stránky ke stažení a nainstalujte. Výrobce upozorňuje, že předchozí verzi dema je třeba nejdřív odinstalovat. Neověřeno.
+Demo pro Windows 64 bit stáhněte ze stránky ke stažení a nainstalujte. Výrobce upozorňuje, že předchozí verzi dema je třeba nejdřív odinstalovat. S demem neověřeno, ověřeno s vlastním sestavením Kakadu SDK 7.9, 8.5 a 8.7 (u dynamického sestavení stačí knihovny DLL vedle `kdu_expand.exe`).
 ### Linux
-Demo pro Linux 64 bit stáhněte ze stránky ke stažení a rozbalte do požadovaného adresáře. Neověřeno.
+Demo pro Linux 64 bit stáhněte ze stránky ke stažení a rozbalte do požadovaného adresáře. S demem neověřeno, ověřeno s vlastním sestavením Kakadu SDK 8.1, 8.5, 8.6 a 8.7 (Debian 13). Řada 8.2 na Linuxu nevyhovuje: při vícevláknovém dekódování hlásí i u bezvadných souborů falešnou chybu („System is entering deadlock“). Knihovny dodané s nástrojem (adresář `lib/<platforma>` vedle `bin/<platforma>`, nebo přímo vedle programu) si validátor najde sám, stačí zadat adresář s programem `kdu_expand`; proměnnou `LD_LIBRARY_PATH` není potřeba nastavovat (ověřeno s dynamicky sestaveným Kakadu 8.1, knihovna vedle programu).
 ### macOS
-Demo pro macOS stáhněte ze stránky ke stažení; podle výrobce se instaluje do `/Library/Kakadu`. Neověřeno s demem, ověřeno jen s vlastním sestavením Kakadu SDK 8.5. Knihovny dodané s nástrojem (adresář `lib/<platforma>` vedle `bin/<platforma>`, nebo přímo vedle programu) si validátor najde sám, stačí zadat adresář s programem `kdu_expand`; proměnnou `DYLD_LIBRARY_PATH` není potřeba nastavovat.
+Demo pro macOS stáhněte ze stránky ke stažení; podle výrobce se instaluje do `/Library/Kakadu`. Neověřeno s demem, ověřeno s vlastním sestavením Kakadu SDK 8.5 a 8.7. Knihovny dodané s nástrojem (adresář `lib/<platforma>` vedle `bin/<platforma>`, nebo přímo vedle programu) si validátor najde sám, stačí zadat adresář s programem `kdu_expand`; proměnnou `DYLD_LIBRARY_PATH` není potřeba nastavovat.
 ### Nastavení pracovního adresáře
-Adresář, který obsahuje soubor `kdu_expand.exe` (Windows), nebo `kdu_expand` (Linux, macOS). Např. `C:\Program Files\Kakadu` pro Windows.
+Adresář, který obsahuje soubor `kdu_expand.exe` (Windows), nebo `kdu_expand` (Linux, macOS). Např. `C:\Program Files\Kakadu` pro Windows. Kakadu v PATH obvykle není, adresář je proto potřeba zadat.
 
 # Nástroje pro kontrolu e-publikací (PDF, EPUB)
 
@@ -120,7 +140,15 @@ Spustitelný soubor `verapdf` je pak v adresáři `$(brew --prefix)/bin` (typick
 
 Poznámka: `verapdf --version` vypisuje verzi aplikační části, která se může lišit od verze formule Homebrew (např. formule 1.30.2 vypíše `veraPDF 1.30.0`); jde o stejnou instalaci a validátor s ní pracuje správně.
 ### Linux
-Stáhněte a rozbalte `verapdf-installer.zip` ze stránky s instalátory a spusťte instalátor `java -jar verapdf-izpack-installer-<verze>.jar` (v terminálu, případně s volbou `-console`). Zvolte instalační adresář, který obsahuje spustitelný soubor `verapdf`. Neověřeno.
+Ověřeno (1.30.4, Debian 13 a Ubuntu 24.04): stáhněte a rozbalte `verapdf-installer.zip` ze stránky s instalátory a spusťte instalátor `java -jar verapdf-izpack-installer-<verze>.jar` (v terminálu, případně s volbou `-console`). Bez dotazů jde instalovat se souborem voleb:
+```
+curl -LO https://software.verapdf.org/releases/verapdf-installer.zip
+unzip verapdf-installer.zip
+printf 'INSTALL_PATH=/opt/verapdf\n' > verapdf.properties
+sudo java -jar verapdf-greenfield-*/verapdf-izpack-installer-*.jar -options verapdf.properties
+/opt/verapdf/verapdf --version
+```
+Instalační adresář (zde `/opt/verapdf`) obsahuje spustitelný soubor `verapdf`; v PATH není, adresář je proto potřeba zadat.
 ### Nastavení pracovního adresáře
 Adresář, který obsahuje spustitelný soubor `verapdf.bat` (Windows), nebo `verapdf` (Linux, macOS). Např. `C:\Program Files\veraPDF` pro Windows, `$(brew --prefix)/bin` pro macOS s Homebrew. V CLI se zadává parametrem `--verapdf-path`.
 ## EPUBCheck
@@ -138,7 +166,7 @@ Ověřeno: instalace přes [Homebrew](https://brew.sh/):
 
 Adresář s `epubcheck.jar` je `$(brew --prefix epubcheck)/libexec`. Nezadávejte `$(brew --prefix)/bin`: je tam jen spouštěcí skript `epubcheck` bez `epubcheck.jar`. Alternativně lze použít zip archiv stejně jako na Linuxu.
 ### Linux
-Ze stránky vydání stáhněte `epubcheck-<verze>.zip` a rozbalte, např. `unzip epubcheck-5.4.0.zip -d ~/tools`. Výsledný adresář (např. `~/tools/epubcheck-5.4.0`) obsahuje `epubcheck.jar` a podadresář `lib`. Balíček `epubcheck` v Debianu (4.2.6) nestačí. Neověřeno.
+Ověřeno (5.4.0, Debian 13 a Ubuntu 24.04): ze stránky vydání stáhněte `epubcheck-<verze>.zip` a rozbalte, např. `curl -LO https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip` a `unzip epubcheck-5.4.0.zip -d ~/tools`. Výsledný adresář (např. `~/tools/epubcheck-5.4.0`) obsahuje `epubcheck.jar` a podadresář `lib`. Balíček `epubcheck` v Debianu (4.2.6) nestačí.
 ### Nastavení pracovního adresáře
 Adresář, který obsahuje soubor `epubcheck.jar` (rozbalený zip, ne adresář se skriptem `epubcheck`). Např. `C:\Tools\epubcheck-5.4.0` pro Windows, `$(brew --prefix epubcheck)/libexec` pro macOS s Homebrew. V CLI se zadává parametrem `--epubcheck-path`.
 
@@ -150,7 +178,7 @@ Stránka projektu: https://mp3val.sourceforge.net/, ke stažení: https://source
 Nástroj MP3val slouží k validaci formátu MP3 a k detekci možných poškození souborů MP3.
  * **Windows** (ověřeno): ze stránky ke stažení (adresář `mp3val 0.1.8`) stáhněte `mp3val-<verze>-bin-win32.zip` a rozbalte ho do požadovaného adresáře (zip nemá kořenový adresář, obsahuje `mp3val.exe`). Balík s grafickým rozhraním (`mp3val-bundle`, „with frontend“) není potřeba. Balík je 32bitový, na 64bitových Windows běží.
  * **macOS** (ověřeno): `brew install mp3val` ([Homebrew](https://brew.sh/)), příkaz je pak v `$(brew --prefix)/bin`.
- * **Linux**: `sudo apt install mp3val` (Debian, Ubuntu; neověřeno).
+ * **Linux** (ověřeno na Debianu 13 a Ubuntu 24.04, verze 0.1.8): `sudo apt install mp3val`, příkaz je pak v `/usr/bin`.
 ### Nastavení pracovního adresáře
 Adresář, který obsahuje `mp3val.exe` (Windows), nebo `mp3val` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin` (typicky `/opt/homebrew/bin`).
 ## **shntool**
@@ -159,7 +187,7 @@ Stránka projektu: http://shnutils.freeshell.org/shntool/ (jen HTTP).
 Nástroj shntool slouží ke kontrole předepsaných hodnot u zvukových souborů ve formátu WAV (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data) a zároveň slouží pro detekci poškození zvukového souboru WAV.
  * **Windows** (ověřeno): na stránce projektu stáhněte zip pro Win32 (`shntool-<verze>.zip`) a rozbalte ho. Zip obsahuje adresář `shntool-<verze>` se souborem `shntool.exe`.
  * **macOS** (ověřeno): `brew install shntool` ([Homebrew](https://brew.sh/)), příkaz je pak v `$(brew --prefix)/bin`.
- * **Linux**: `sudo apt install shntool` (Debian, Ubuntu; neověřeno).
+ * **Linux** (ověřeno na Debianu 13 a Ubuntu 24.04, verze 3.0.10): `sudo apt install shntool`, příkaz je pak v `/usr/bin`.
 ### Nastavení pracovního adresáře
 Adresář, který obsahuje `shntool.exe` (Windows, adresář `shntool-<verze>` z rozbaleného zipu), nebo `shntool` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin`.
 ## **Checkmate**
@@ -168,6 +196,16 @@ Stránka projektu: https://github.com/Sjord/checkmate, ke stažení: https://git
 Nástroj Checkmate (příkaz `mpck`) slouží pro kontrolu předepsaných hodnot u zvukových souborů ve formátu MP3 (dle https://www.ndk.cz/standardy-digitalizace/standardy-pro-zvukova-data).
  * **Windows** (ověřeno): ze stránky vydání stáhněte `mpck.exe` (verze 0.22) a uložte ho do požadovaného adresáře. Přejmenování není potřeba. Jen u starší verze 0.21 se soubor jmenuje `mpck-0.21.exe` a je potřeba ho přejmenovat na `mpck.exe`.
  * **macOS** (ověřeno): `brew install mpck` ([Homebrew](https://brew.sh/)), příkaz je pak v `$(brew --prefix)/bin`.
- * **Linux**: v balíčcích Debianu ani Ubuntu není. Ze stránky vydání stáhněte balík `mpck_<verze>_amd64.deb` (jen pro x86-64) a nainstalujte ho, např. `sudo apt install ./mpck_0.22-1_amd64.deb`; příkaz `mpck` je pak v `/usr/bin` (neověřeno). Pro jiné architektury je potřeba sestavení ze zdrojového kódu.
+ * **Linux**: v balíčcích Debianu ani Ubuntu není.
+   * x86-64 (ověřeno na Debianu 13): ze stránky vydání stáhněte balík `mpck_<verze>_amd64.deb` a nainstalujte ho, např. `sudo apt install ./mpck_0.22-1_amd64.deb` (potřebuje `libc6` 2.34 nebo novější, tedy Debian 12, Ubuntu 22.04 a novější); příkaz `mpck` je pak v `/usr/bin`.
+   * jiné architektury, např. arm64 (ověřeno na Debianu 13 a Ubuntu 24.04): sestavení ze zdrojového kódu, příkaz `mpck` je pak v `/usr/local/bin`:
+     ```
+     sudo apt install build-essential autoconf automake
+     curl -L -o checkmate-0.22.tar.gz https://github.com/Sjord/checkmate/archive/refs/tags/v0.22.tar.gz
+     tar xzf checkmate-0.22.tar.gz && cd checkmate-0.22
+     autoreconf -fi && ./configure --prefix=/usr/local && make && sudo make install
+     mpck -V
+     ```
+     Skript `autogen.sh` potřebuje navíc balíček `libtool`, `autoreconf -fi` stačí bez něj.
 ### Nastavení pracovního adresáře
-Adresář, který obsahuje `mpck.exe` (Windows), nebo `mpck` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin`.
+Adresář, který obsahuje `mpck.exe` (Windows), nebo `mpck` (Linux, macOS). Na macOS s Homebrew `$(brew --prefix)/bin`, na Linuxu `/usr/bin` (balík `.deb`) nebo `/usr/local/bin` (sestavení ze zdroje).
