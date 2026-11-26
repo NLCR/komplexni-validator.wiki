@@ -1,3 +1,46 @@
+## Verze 3.0 ##
+Verze 3.0 je ve stavu předvydání (3.0-alpha); finální vydání viz [vydání](https://github.com/NLCR/komplexni-validator/releases). Úplné poznámky k vydání jsou u příslušného vydání na GitHubu.
+ * Začleněn Validátor e-publikací: nové typy dokumentů e-monografie (2.3, 2.4, 3.0, 3.1), e-periodika (2.3, 2.4, 2.5, 2.6) a skládaná e-periodika (1.3), v CLI i GUI. Zkratky pro volby verze DMF: `emo`, `epe`, `sep` (volby `emon`, `eper`, `comper` z Validátoru e-publikací se přijímají jako zastaralé aliasy). Opravy převzaté z issues Validátoru e-publikací: [issue #258](https://github.com/NLCR/komplexni-validator/issues/258), [issue #262](https://github.com/NLCR/komplexni-validator/issues/262), [issue #263](https://github.com/NLCR/komplexni-validator/issues/263), [issue #264](https://github.com/NLCR/komplexni-validator/issues/264), [issue #265](https://github.com/NLCR/komplexni-validator/issues/265), [issue #266](https://github.com/NLCR/komplexni-validator/issues/266), [issue #267](https://github.com/NLCR/komplexni-validator/issues/267), [issue #268](https://github.com/NLCR/komplexni-validator/issues/268), [issue #269](https://github.com/NLCR/komplexni-validator/issues/269)
+ * Nové GUI: jeden dialog „Nová validace“ pro adresář, soubor ZIP i skupinu balíků (také v jednom souboru ZIP), „Validovat znovu“ ([issue #87](https://github.com/NLCR/komplexni-validator/issues/87)), výsledky ve třech panelech s filtrem a s průběhem validace, Nastavení v jednom okně se záložkami, externí nástroje jako tabulka, změna adresáře konfigurace, nová ikona aplikace ([issue #272](https://github.com/NLCR/komplexni-validator/issues/272)). Dialog „Sumarizace výsledků“ je zrušen, jeho obsah je v horní liště hlavního okna.
+ * Nové externí nástroje veraPDF (validace PDF/A) a EPUBCheck (validace EPUB): CLI `--verapdf-path`, `--epubcheck-path`, `--disable-verapdf`, `--disable-epubcheck`, GUI Nastavení → Externí nástroje. Nástroje nejsou součástí instalátorů, instalují se zvlášť (viz [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace)).
+ * Změny chování externích nástrojů: nedostupný nástroj se hlásí jednou informací „nástroj … není dostupný“ místo chyby u každého souboru, nástroj, který soubor nezkontroloval (pád, neobvyklý návratový kód), už neprojde bez hlášky, validátor označuje verze nástrojů, které nebyly ověřeny (ověřené řady jsou v README), a sám nastavuje cestu ke knihovnám nástrojů (Kakadu) na macOS a Linuxu.
+ * Změna chování: velikost písmen v odkazech na soubory v metadatech balíčku (`FLocat`, `item`, `checksum`, `mainmets` v info.xml, cesty v souboru md5) se kontroluje na všech systémech stejně. Na Windows a macOS se tak u balíčků s odkazy, které se liší velikostí písmen od skutečných názvů, nově objeví chyby, které dosud hlásil jen Linux.
+ * Změny úrovně hlášek: nevalidní info.xml proti XSD je varování (dříve chyba), u zvukových dokumentů jsou kontroly, které DMF uvádí jen jako doporučení (např. rozlišení 300 PPI u obrazových kopií obalů a nosičů), varování místo chyby.
+ * Další opravy: archivní kopie zvuku se kontroluje nástroji pro WAV ([issue #104](https://github.com/NLCR/komplexni-validator/issues/104)), OCR u zvuku je nepovinné podle DMF, ALTO 2.x se validuje proti schématu 2.0 nebo 2.1, CLI skončí kódem 1, když pro zjištěný typ a verzi DMF neexistuje fDMF.
+ * Rychlost: načítá se konfigurace jen pro typ a verzi DMF použitou v balíčku, takže spuštění CLI u malých balíků je dvakrát až třikrát rychlejší; validace skupiny balíků načte konfiguraci a zjistí nástroje jednou ([issue #166](https://github.com/NLCR/komplexni-validator/issues/166)).
+ * Instalátory a názvy souborů: Windows aplikace i spustitelný soubor se jmenují „Komplexní validátor“ (`Komplexní validátor.exe`). Windows instalátor novější verze nahradí starší i mezi předvydáními; **instalátor 3.0-alpha odinstaluje nainstalovanou verzi 2.9, kdo chce 2.9 ponechat, použije portable zip**. Soubory vydání jsou `KomplexniValidatorGUI-<verze>_<platforma>_…` a `KomplexniValidatorCLI-<verze>.zip` (viz [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace)).
+ * Konvence verzí: `3.0-alpha`, `3.0-alpha2`, `3.0-beta`, `3.0-rc1`, `3.0`, `3.0.1` ([issue #248](https://github.com/NLCR/komplexni-validator/issues/248)). Atribut `validatorVersion` vlastní konfigurace se porovnává jen s hlavní verzí aplikace; konfiguraci z verze 2.9 je třeba přepsat na `3.0`.
+
+## Verze 2.9 ##
+Vydáno 8. 11. 2026, [vydání 2.9](https://github.com/NLCR/komplexni-validator/releases/tag/v2.9).
+ * Podpora DMF Jednotky fondu 0.2 (nová konfigurace `fund_unit_0.2`, verze 0.1 zůstává): [issue #243](https://github.com/NLCR/komplexni-validator/issues/243)
+ * GUI: umístění konfigurace validace a nastavení podle způsobu spuštění (instalovaná a portable aplikace ukládají nastavení a logy do adresáře uživatele, nastavení z verze 2.8 se převezme)
+ * Instalátory: Windows instalátor bez práv správce, instalátor dmg pro macOS na Apple Silicon (oba nepodepsané), sestavení jednou úlohou `jpackage`: [issue #251](https://github.com/NLCR/komplexni-validator/issues/251)
+ * Oprava kontroly duplicitních identifikátorů ve všech DMF: [issue #190](https://github.com/NLCR/komplexni-validator/issues/190)
+ * Kontrola registrace URN:NBN v Resolveru: odolnější vůči neúplným a neplatným odpovědím, čtení odpovědi v UTF-8 ([issue #202](https://github.com/NLCR/komplexni-validator/issues/202))
+ * Opravy: [issue #245](https://github.com/NLCR/komplexni-validator/issues/245) (`premis:agentType` `hardware`), [issue #254](https://github.com/NLCR/komplexni-validator/issues/254), [issue #256](https://github.com/NLCR/komplexni-validator/issues/256), [issue #257](https://github.com/NLCR/komplexni-validator/issues/257), [issue #218](https://github.com/NLCR/komplexni-validator/issues/218), opravy profilů MIX ve všech DMF a datových disků 0.1
+
+## Verze 2.8 ##
+Vydáno 16. 10. 2026, [vydání 2.8](https://github.com/NLCR/komplexni-validator/releases/tag/v2.8) (předvydání: [2.8-beta](https://github.com/NLCR/komplexni-validator/releases/tag/v2.8-beta)).
+ * Podpora nového druhu fDMF – Jednotky fondu 0.1 (kartotéční lístky a výstřižky), METS `TYPE` `Clipping`, `Clipping index` a `Card index`; CLI `--preferred-dmf-fdu-version` a `--forced-dmf-fdu-version`
+ * Validace ALTO proti schématu podle verze (2.x, 3.x, 4.x), zapnuto u Jednotek fondu 0.1, Monografie 2.2 a 2.3, Periodika 2.1 a 2.2 a Zvuku 0.3 až 1.0
+ * Kontrola URN:NBN v Resolveru rozšířena o jednotky fondu, nový parametr `--urnnbn-resolver-url` (a `--urnnbn-resolver-allow-http`)
+ * Výchozí verze DMF při automatické detekci: Monografie 2.3 a Periodika 2.2
+ * GUI: dialogy validace v dvousloupcovém uspořádání, výška dialogů omezena na viditelnou plochu obrazovky
+ * Namespace XML protokolu změněn na `pspValidator/2.8/validationProtocol`
+ * Opravy: přiřazování profilů podle prefixu ID dmdSec, hlášky s textem „null“, pád kontroly identifikátorů při prázdném seznamu, zvuk 0.3 až 1.0 bez adresáře ALTO
+ * Dokumentace README.md a ALTO.md, postup vydání release.md
+
+## Verze 2.7 ##
+Vydáno 24. 6. 2026, [vydání 2.7](https://github.com/NLCR/komplexni-validator/releases/tag/v2.7) (předvydání: [2.7-beta](https://github.com/NLCR/komplexni-validator/releases/tag/v2.7-beta) a [2.7-beta2](https://github.com/NLCR/komplexni-validator/releases/tag/v2.7-beta2)).
+ * Podpora nových fDMF: Monografie 2.3, Periodika 2.2, Zvuky 1.0 (včetně nových typů dokumentů „zvukový disk“ a „zvukový dokument bez nosiče“)
+ * Kontrola identifikátorů v `<titleid>` souboru info.xml vůči identifikátorům na titulové úrovni: [issue #159](https://github.com/NLCR/komplexni-validator/issues/159)
+ * Obohacení sémantiky a reorganizace XML validačních reportů pro možnost agregace: [issue #201](https://github.com/NLCR/komplexni-validator/issues/201)
+ * XML report i pro částečné validace `VALIDATE_METADATA_BY_PROFILE`: [issue #205](https://github.com/NLCR/komplexni-validator/issues/205)
+ * XSD pro XML validační report: [issue #211](https://github.com/NLCR/komplexni-validator/issues/211)
+ * Duplicitní identifikátory jsou nově hlášeny jako chyba: [issue #224](https://github.com/NLCR/komplexni-validator/issues/224); revize chybových hlášek u atributu `authority` v MODS: [issue #230](https://github.com/NLCR/komplexni-validator/issues/230)
+ * Opravy chyb: [issue #13](https://github.com/NLCR/komplexni-validator/issues/13), [issue #203](https://github.com/NLCR/komplexni-validator/issues/203), [issue #220](https://github.com/NLCR/komplexni-validator/issues/220), [issue #222](https://github.com/NLCR/komplexni-validator/issues/222), [issue #223](https://github.com/NLCR/komplexni-validator/issues/223)
+
 ## Verze 2.6 ##
  * Podpora nového druhu fDMF - digitální disky (verze 0.1)
 
