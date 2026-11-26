@@ -91,7 +91,9 @@ Ověřeno: stáhněte instalátor `ImageMagick-<verze>-Q16-HDRI-x64-dll.exe` ze 
 ### macOS
 Ověřeno: instalace přes [Homebrew](https://brew.sh/), a to formule `imagemagick-full`:
 
-```brew install imagemagick-full```
+```
+brew install imagemagick-full
+```
 
 Běžná formule `imagemagick` JPEG 2000 neumí. Formule `imagemagick-full` se nepřidává do PATH, adresář je proto potřeba zadat (viz níže). Instalace přes MacPorts (`sudo port install ImageMagick`) nebyla pro verzi 3.0 ověřena.
 ### Ostatní (Unix, Linux, atd.)
@@ -136,7 +138,9 @@ Ověřeno: stáhněte instalátor `verapdf-installer.zip` ze stránky s instalá
 ### macOS
 Ověřeno: instalace přes [Homebrew](https://brew.sh/):
 
-```brew install verapdf```
+```
+brew install verapdf
+```
 
 Spustitelný soubor `verapdf` je pak v adresáři `$(brew --prefix)/bin` (typicky `/opt/homebrew/bin` na Apple Silicon, `/usr/local/bin` na Intelu). Alternativně lze použít instalátor stejně jako na Linuxu.
 
@@ -164,7 +168,9 @@ Ověřeno: ze stránky vydání stáhněte soubor `epubcheck-<verze>.zip` a rozb
 ### macOS
 Ověřeno: instalace přes [Homebrew](https://brew.sh/):
 
-```brew install epubcheck```
+```
+brew install epubcheck
+```
 
 Adresář s `epubcheck.jar` je `$(brew --prefix epubcheck)/libexec`. Nezadávejte `$(brew --prefix)/bin`: je tam jen spouštěcí skript `epubcheck` bez `epubcheck.jar`. Alternativně lze použít zip archiv stejně jako na Linuxu.
 ### Linux
