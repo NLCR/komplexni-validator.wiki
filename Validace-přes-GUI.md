@@ -1,4 +1,4 @@
-Tato stránka popisuje validaci v grafické aplikaci Komplexní validátor 3.0. Instalaci aplikace a externích nástrojů popisuje stránka [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace), validaci z příkazového řádku stránka [Validace](https://github.com/NLCR/komplexni-validator/wiki/Validace). Snímky obrazovky jsou z macOS, na Windows a Linuxu je vzhled stejný, liší se jen menu a klávesové zkratky (viz poslední oddíl).
+Tato stránka popisuje validaci v grafické aplikaci Komplexní validátor 3.0. Instalaci aplikace a externích nástrojů popisuje stránka [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace), validaci z příkazového řádku stránka [Validace](https://github.com/NLCR/komplexni-validator/wiki/Validace). Snímky obrazovky jsou z macOS. Na Windows a Linuxu vypadají okna stejně, liší se jen vzhledem systému (rámeček okna, písmo) a klávesovými zkratkami (viz poslední oddíl).
 
 # Spuštění aplikace #
 Aplikaci spusťte podle návodu na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace). Při startu se nejdřív načte konfigurace validátoru (pravidla pro jednotlivé verze DMF, slovníky) a pak aplikace zkontroluje, které externí nástroje najde. Zobrazí se okno **Externí nástroje**:
@@ -11,9 +11,9 @@ Tabulka ukazuje u každého nástroje, k čemu slouží a v jakém je stavu:
  * **chyba při spuštění** (červená tečka); u nedostupného nástroje je odkaz **Podrobnosti…** s výstupem kontroly a návodem k instalaci,
  * u nalezeného nástroje s verzí, kterou validátor neověřil, se zobrazí „neověřená verze“ a žlutá tečka.
 
-Nástroje jsou **volitelné**. Bez nástroje se kontroly souborů, které ho potřebují, přeskočí a protokol to uvede. Pokud nástroj leží v adresáři, který aplikace nezná, zadejte ho tlačítkem **Nastavit cestu…** (zadává se adresář, ve kterém je spustitelný soubor nástroje). Cesta se hned zkontroluje. Instalace nástrojů a odkaz na podporované verze jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace) (odkazy „Návod k instalaci nástrojů“ a „Podporované verze nástrojů“ v dolní části okna).
+Nástroje jsou **volitelné**. Bez nástroje se kontroly souborů, které ho potřebují, přeskočí a protokol to uvede. Pokud nástroj leží v adresáři, který aplikace nezná, zadejte ho tlačítkem **Nastavit cestu…** (zadává se adresář, ve kterém je spustitelný soubor nástroje). Cesta se hned zkontroluje. Tlačítko **Zrušit cestu** (jen u nástroje s nastavenou cestou) nastavení odstraní. Instalace nástrojů a odkaz na podporované verze jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace) (odkazy „Návod k instalaci nástrojů“ a „Podporované verze nástrojů“ v dolní části okna).
 
-Okno zavřete tlačítkem **Pokračovat** (nebo křížkem, aplikace tím neskončí). Když jsou všechny nástroje nalezeny a okno se už dříve zobrazilo, zavře se samo. Kontrolu nástrojů lze kdykoli zopakovat tlačítkem **Zkontrolovat znovu**, nebo v hlavním okně odkazem **Zkontrolovat nástroje**.
+Okno zavřete tlačítkem **Pokračovat** (nebo křížkem, aplikace tím neskončí). Když jsou všechny nástroje nalezeny a okno se už dříve zobrazilo, zavře se samo. Kontrolu nástrojů zopakujete tlačítkem **Zkontrolovat znovu**. Odkaz **Zkontrolovat nástroje** v hlavním okně otevře Nastavení na záložce Externí nástroje.
 
 Po zavření se zobrazí hlavní okno:
 
@@ -40,7 +40,7 @@ Skupina balíčků a soubor ZIP vypadají v dialogu stejně, mění se jen popis
 
 ![Dialog Nová validace se zdrojem Skupina balíků](images/gui-06-nova-validace-skupina.png)
 
-Soubor ZIP se při validaci rozbalí do dočasného adresáře, který se po validaci smaže. Průběh rozbalování je vidět v hlavním okně a lze ho zrušit.
+Soubor ZIP se při validaci rozbalí do dočasného adresáře, který se po validaci smaže. U jednoho balíčku ukazuje průběh rozbalování samostatné okno, u skupiny hlavní okno; rozbalování lze zrušit.
 
 ## Sbalené sekce dialogu ##
 Každá ze tří sekcí ukazuje v záhlaví aktuální stav a rozbalí se odkazem na pravé straně (**Změnit**, **Zobrazit**).
@@ -87,7 +87,7 @@ Nad panely jsou **filtry**: zaškrtávátka chyby, varování a informace určuj
 
 **Protokol a log:** pokud jste při validaci zapnuli protokol XML nebo textový log, jsou v horní liště odkazy **Protokol XML** a **Textový log**; otevřou soubor ve výchozí aplikaci systému. Ikona složky vedle odkazu (**Zobrazit ve složce**) ukáže soubor ve správci souborů. Totéž nabízí menu **Zobrazit**.
 
-**Validovat znovu:** tlačítko v horní liště (nebo menu **Validovat → Validovat znovu**) spustí validaci téhož balíčku nebo skupiny bez otevření dialogu. Zůstanou volby z dialogu Nová validace (vynucené verze DMF, vypnuté nástroje, výstupy a podrobnost logu); výchozí verze DMF a přeskakovaná pravidla se vezmou z aktuálního Nastavení. Změníte-li tedy něco v Nastavení, můžete rovnou ověřit, jak se výsledek změní.
+**Validovat znovu:** tlačítko v horní liště (nebo menu **Validovat → Validovat znovu**) spustí validaci téhož balíčku nebo skupiny bez otevření dialogu. Zůstanou volby z dialogu Nová validace (vynucené verze DMF, vypnuté nástroje, výstupy a podrobnost logu); výchozí verze DMF, přeskakovaná pravidla a adresář protokolů se vezmou z aktuálního Nastavení. Změníte-li tedy něco v Nastavení, můžete rovnou ověřit, jak se výsledek změní.
 
 # Skupina balíčků #
 Při validaci skupiny se v hlavním okně nahoře zobrazí **tabulka balíčků** (balíček, typ a verze, výsledek, počty chyb, varování a informací, doba) a pod ní výsledky balíčku vybraného v tabulce, ve třech panelech jako u jednoho balíčku. Horní lišta ukazuje počty validních a nevalidních balíčků.
@@ -110,12 +110,12 @@ Verze, proti které se balíček validuje, když ji sám neuvádí. Balíček s 
 ![Nastavení, záložka Výchozí verze DMF](images/gui-12-nastaveni-verze.png)
 
 ## Externí nástroje ##
-Stejná tabulka jako při startu. Tlačítkem **Nastavit cestu…** zadáte adresář nástroje, **Zrušit cestu** nastavení odstraní (nástroj se pak hledá v PATH). Nová cesta se hned zkontroluje, uloží se tlačítkem **Uložit**.
+Stejná tabulka jako při startu. Tlačítkem **Nastavit cestu…** zadáte adresář nástroje, **Zrušit cestu** nastavení odstraní (nástroj se pak hledá v systémové proměnné PATH). Nová cesta se hned zkontroluje, uloží se tlačítkem **Uložit**.
 
 ![Nastavení, záložka Externí nástroje](images/gui-13-nastaveni-nastroje.png)
 
 ## Přeskakovaná pravidla ##
-Pro vybraný typ dokumentu a verzi DMF zaškrtněte sekce, které se při validaci mají přeskočit. Protokol je uvede jako přeskočené. Každá verze DMF má vlastní seznam sekcí a nastavení zůstane uložené i po restartu aplikace.
+Pro vybraný typ dokumentu a verzi DMF zaškrtněte sekce, které se při validaci mají přeskočit. V seznamu sekcí výsledku a v textovém logu jsou označené jako přeskočené. Každá verze DMF má vlastní seznam sekcí a nastavení zůstane uložené i po restartu aplikace.
 
 ## Slovníky ##
 Seznam slovníků, podle kterých validace kontroluje kódy v metadatech (kódy zemí, jazyků, rolí MARC a kódy institucí Sigla). **Zobrazit hodnoty…** ukáže obsah slovníku. Slovník kódů institucí lze tlačítkem **Aktualizovat…** stáhnout znovu z adresy v konfiguraci; aktualizace proběhne ve vlastním okně a tlačítko Uložit se jí netýká.
@@ -132,7 +132,7 @@ Zobrazí adresář, do kterého se ukládají protokoly a logy, adresář konfig
 Pokud při startu uložený adresář konfigurace neexistuje, aplikace to oznámí a použije výchozí.
 
 ## Ukládání změn ##
-Změny se uloží až tlačítkem **Uložit**. Když okno zavřete (tlačítkem Zrušit, klávesou Esc nebo křížkem) s neuloženými změnami, aplikace se zeptá:
+Změny se uloží až tlačítkem **Uložit**. Když okno zavřete (tlačítkem Zrušit, které bez změn nese název Zavřít, klávesou Esc nebo křížkem) s neuloženými změnami, aplikace se zeptá:
 
 ![Dotaz Uložit změny?](images/gui-15-ulozit-zmeny.png)
 
