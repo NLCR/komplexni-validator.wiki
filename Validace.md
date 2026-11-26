@@ -279,6 +279,7 @@ java -jar KomplexniValidatorCLI.jar \
 ```
 
 # Přehled parametrů #
+
 | parametr | význam |
 |---|---|
 | `-a`, `--action` | akce: `VALIDATE_PSP`, `VALIDATE_PSP_GROUP`, `VALIDATE_METADATA_BY_PROFILE`, `BUILD_MINIFIED_PACKAGE` |
