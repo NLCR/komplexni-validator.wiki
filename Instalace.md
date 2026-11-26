@@ -9,7 +9,7 @@ Instalace spočívá pouze v rozbalení archivu. Informace o možnostech spušt�
 # Grafická aplikace (GUI)
 Instalátory a portable verze obsahují vlastní Javu, na počítači tedy Java nainstalovaná být nemusí. Nejsou podepsané: Windows SmartScreen při prvním spuštění zobrazí varování (zvolit „Více informací“ a „Přesto spustit“), macOS stažený soubor zablokuje (aplikaci povolit v Nastavení → Soukromí a zabezpečení → „Přesto otevřít“).
 ### Windows 64b
-Stáhněte a spusťte `KomplexniValidatorGUI-<verze>_Windows_x86_64_installer.exe`. Instalátor nepotřebuje práva správce, aplikaci nainstaluje pro přihlášeného uživatele do `%LOCALAPPDATA%\KomplexniValidator` a aplikace se spouští ze seznamu programů v nabídce Start. Bez instalace: rozbalte `KomplexniValidatorGUI-<verze>_Windows_x86_64_portable.zip` a spusťte `KomplexniValidator.exe`.
+Stáhněte a spusťte `KomplexniValidatorGUI-<verze>_Windows_x86_64_installer.exe`. Instalátor nepotřebuje práva správce, aplikaci nainstaluje pro přihlášeného uživatele do `%LOCALAPPDATA%\KomplexniValidator` a aplikace se spouští ze seznamu programů v nabídce Start. Bez instalace: rozbalte `KomplexniValidatorGUI-<verze>_Windows_x86_64_portable.zip` a spusťte `Komplexní validátor.exe`.
 ### Linux 64b
 Stáhněte a rozbalte `KomplexniValidatorGUI-<verze>_Linux_x64_portable.zip`. Aplikace se spouští souborem `bin/KomplexniValidator`.
 ### macOS (OS X) 64b
