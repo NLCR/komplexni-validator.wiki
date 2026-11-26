@@ -14,7 +14,7 @@ Komplexní validátor validuje tyto typy dokumentů:
  * jednotky fondu (kartotéční lístky a výstřižky),
  * e-publikace: e-monografie, e-periodika a skládaná e-periodika (od verze 3.0, nahrazují samostatný Validátor e-publikací).
 
-Typ dokumentu a verze DMF se určují z balíčku (METS `TYPE` a `metadataversion` v info.xml), verzi lze i vynutit. Aktuální tabulka podporovaných verzí DMF a výchozích verzí, které se použijí, když balíček verzi neuvádí, je v [README](https://github.com/NLCR/komplexni-validator#podporované-dmf), aby se seznam neudržoval na dvou místech. Celkem je v konfiguraci 39 fDMF (10 monografií, 9 periodik, 8 zvukových, 1 datové disky, 2 jednotky fondu, 4 e-monografie, 4 e-periodika a 1 skládaná e-periodika).
+Typ dokumentu a verze DMF se určují z balíčku (METS `TYPE` a `metadataversion` v info.xml), verzi lze i vynutit. Aktuální tabulka podporovaných verzí DMF a výchozích verzí, které se použijí, když balíček verzi neuvádí, je v [README](https://github.com/NLCR/komplexni-validator#podporované-dmf), aby se seznam neudržoval na dvou místech. Celkem je v konfiguraci 39 fDMF: monografie 10, periodika 9, zvukové dokumenty 8, datové disky 1, jednotky fondu 2, e-monografie 4, e-periodika 4 a skládaná e-periodika 1.
 
 ## DMF
 DMF jsou standardy v podobě PDF dokumentů, které popisují požadovanou a doporučenou strukturu balíčků, podobu strukturálních, popisných, technických a dalších metadat, obrazových a OCR dat apod. Standardy jsou dostupné na [standardy.ndk.cz](https://standardy.ndk.cz/).

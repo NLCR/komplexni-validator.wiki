@@ -24,7 +24,7 @@ Na Linuxu spouštějte validátor s UTF-8 locale (například `LANG=C.UTF-8 java
 Akce se zadává parametrem `--action` (zkráceně `-a`). Pro validaci slouží `VALIDATE_PSP` (jeden balíček) a `VALIDATE_PSP_GROUP` (skupina balíčků). Další akce jsou popsané na konci stránky.
 
 # Typy dokumentů #
-Typ dokumentu a tím i použité DMF validátor určí z atributu `TYPE` kořenového elementu hlavního souboru METS (soubor XML s `mets` v názvu v kořenovém adresáři balíčku). Typ se nezadává. Každý typ má zkratku, kterou používají volby pro vynucení a preferenci verze DMF:
+Balíček se validuje podle standardu DMF (Definice metadatových formátů) pro jeho typ dokumentu, v konkrétní verzi; pravidla pro jednu verzi DMF se nazývají fDMF (viz [Home](https://github.com/NLCR/komplexni-validator/wiki)). Typ dokumentu a tím i použité DMF validátor určí z atributu `TYPE` kořenového elementu hlavního souboru METS (soubor XML s `mets` v názvu v kořenovém adresáři balíčku). Typ se nezadává. Každý typ má zkratku, kterou používají volby pro vynucení a preferenci verze DMF:
 
 | zkratka | typ dokumentu | hodnota METS `TYPE` |
 |---|---|---|
@@ -115,13 +115,13 @@ Co je dobré vědět:
  * Konfigurace, externí nástroje a jejich verze se zjišťují jen jednou pro celou skupinu. Každý balíček se pak validuje samostatně a dostane vlastní výpis i vlastní verdikt (celkový souhrn za skupinu se nevypisuje).
  * Typ a verze DMF se určují pro každý balíček zvlášť, ve skupině tedy mohou být balíčky různých typů.
  * Soubor ve skupině, který není adresář ani ZIP, validátor přeskočí s hláškou „není adresář ani soubor ZIP, ignoruji“.
- * Skupina se **přeruší na prvním balíčku, který nejde zpracovat**: adresář bez hlavního souboru METS (nebo bez souboru INFO), neplatný XML soubor, nebo balíček, pro jehož typ a verzi DMF není pravidlo (kód 1, viz níže). Balíčky, které na něj ve výpisu navazují, se už neprověří. Pořadí balíčků určuje souborový systém.
+ * Skupina se **přeruší na prvním balíčku, který nejde zpracovat**, například když v něm chybí hlavní soubor METS nebo soubor INFO, XML soubor nejde načíst, METS uvádí neznámý typ dokumentu nebo pro typ a verzi DMF nejsou v konfiguraci pravidla. Balíčky, které by přišly po něm, se už nezvalidují. Pořadí balíčků určuje souborový systém. Jak poznat, které balíčky se zvalidovaly, popisuje oddíl [Návratové kódy](#návratové-kódy).
  * Protokol XML se u skupiny ukládá jen do adresáře (`--xml-protocol-dir`); parametr `--xml-protocol-file` se u skupiny ignoruje.
 
 # Verze DMF #
 Verze DMF, podle které se balíček validuje, se určí v tomto pořadí:
  1. **vynucená verze** (`--forced-dmf-<typ>-version`): platí vždy, bez ohledu na data balíčku,
- 2. verze z balíčku: element `metadataversion` v souboru INFO,
+ 2. verze z balíčku: element `metadataversion` v souboru INFO (`info.xml`),
  3. **preferovaná verze** (`--preferred-dmf-<typ>-version`): použije se, když balíček verzi neuvádí,
  4. výchozí verze daného typu (viz [README](https://github.com/NLCR/komplexni-validator/blob/master/README.md#podporovan%C3%A9-dmf)).
 
@@ -131,9 +131,9 @@ Verze DMF, podle které se balíček validuje, se určí v tomto pořadí:
 --preferred-dmf-mon-version 2.2
 --forced-dmf-emo-version 3.0
 ```
-Pro verzi, jejíž pravidla v `validatorConfig` nejsou, balíček nevaliduje: CLI vypíše zjištěnou nebo vynucenou verzi, seznam podporovaných verzí daného typu a skončí kódem 1 (příklad: `--forced-dmf-fdu-version 9.9` vypíše „Podporované verze (Jednotky fondu): 0.1, 0.2.“). Volby se vztahují vždy jen na balíčky svého typu; vynucená verze pro `mon` nemá vliv na periodika.
+Balíček s verzí, pro kterou v `validatorConfig` nejsou pravidla, se nezvaliduje: CLI vypíše zjištěnou nebo vynucenou verzi, seznam podporovaných verzí daného typu a skončí kódem 1 (příklad: `--forced-dmf-fdu-version 9.9` vypíše „Podporované verze (Jednotky fondu): 0.1, 0.2.“). Volby se vztahují vždy jen na balíčky svého typu; vynucená verze pro `mon` nemá vliv na periodika.
 
-Volby `--preferred-dmf-sr-version` a `--forced-dmf-sr-version` ze starších verzí wiki neexistují. Zkratky `emon`, `eper` a `comper` ze starého Validátoru e-publikací viz [níže](#přechod-z-validátoru-e-publikací).
+Volby `--preferred-dmf-sr-version` a `--forced-dmf-sr-version`, které uváděly starší verze této stránky, validátor nezná a skončí chybou „Unrecognized option“. Zkratky `emon`, `eper` a `comper` ze starého Validátoru e-publikací viz [níže](#přechod-z-validátoru-e-publikací).
 
 # Externí nástroje #
 Pro kontrolu obrazových (JPEG 2000), zvukových (WAV, MP3) a e-publikačních (PDF, EPUB) souborů validátor používá externí nástroje. Všechny jsou volitelné. Postup instalace, podporované verze a to, jaký adresář se u kterého nástroje zadává, je na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace) a v README: [Podporované verze nástrojů](https://github.com/NLCR/komplexni-validator/blob/master/README.md#podporovan%C3%A9-verze-n%C3%A1stroj%C5%AF).
@@ -202,6 +202,7 @@ Bude použita verze standardu Jednotky fondu 0.1
 Validátor inicializován, spouštím validace
 
 Celkem: 136 problémů (135x INFO, 1x WARNING), balík je: validní
+Validováno Komplexním Validátorem ve verzi 3.0-alpha, build z 26. 11. 2026
 ```
 Problémy mají úroveň INFO, WARNING nebo ERROR. Balík je **nevalidní**, má-li aspoň jednu chybu úrovně ERROR; informace a varování verdikt nemění.
 
@@ -227,13 +228,14 @@ Pro dávkové zpracování bývá vhodnější nižší podrobnost a XML protoko
  * `--xml-protocol-dir` ukládá protokol každého balíčku do zadaného adresáře, který musí existovat. Soubor se jmenuje `<rok_měsíc_den_hodina_minuta_sekunda>_<název adresáře balíčku>.xml`, například `2026_11_26_23_20_25_nk-00027x.xml`. U skupiny balíčků je to jediná možnost.
  * Jsou-li zadané oba, použije se `--xml-protocol-file`.
  * Bez nich se protokol neukládá.
- * Nepodaří-li se protokol zapsat (například adresář neexistuje), CLI to ohlásí na chybový výstup, validace i návratový kód zůstanou beze změny.
+ * Nepodaří-li se protokol zapsat (například adresář neexistuje), CLI vypíše „Xml export se nepodařilo vytvořit“ s důvodem; validace se dokončí a výsledek je ve výpisu.
 
 # Návratové kódy #
- * **0**: CLI skončilo běžně. Platí to i pro balíček, který validací neprošel (nevalidní balík kód nemění, výsledek je ve výpisu a v protokolu), pro `--help` a `--version`, ale také pro řadu chyb, které se hlásí jen textem na chybový výstup: chybějící nebo chybná hodnota parametru (včetně neznámého parametru, neznámé akce a hodnoty `-v` mimo 0 až 3), chybějící `--tmp-dir` u souboru ZIP, balíček bez hlavního souboru METS nebo s nečitelným XML, nebo chybná konfigurace. Podle návratového kódu proto nelze poznat, že validace proběhla; ověřte, že výpis končí řádkem „Celkem: … balík je: validní/nevalidní“, nebo zkontrolujte protokol XML.
- * **1**: balíček se nezvalidoval a protokol nevznikl. Dvě situace: pro zjištěný nebo vynucený typ a verzi DMF není definovaná fDMF (výpis uvádí podporované verze), nebo zadaný balíček či skupina neexistuje nebo ji nelze číst (Java vypíše výjimku).
+Výsledek validace poznáte z výpisu a z protokolu XML, ne z návratového kódu:
+ * U každého zvalidovaného balíčku výpis obsahuje řádek „Celkem: … balík je: validní“ (nebo „nevalidní“). Nevalidní balík návratový kód nemění.
+ * Protokol XML (je-li zadán `--xml-protocol-file` nebo `--xml-protocol-dir`) vznikne jen pro balíček, který se zvalidoval. U skupiny balíčků tak počet protokolů nebo řádků „Celkem:“ ukáže, kolik balíčků se zvalidovalo.
 
-Žádné další návratové kódy CLI nepoužívá. Při zpracování skupiny balíčků se návratový kód nesčítá: kód 1 vzniká jen přerušením skupiny na balíčku, který nejde zpracovat (viz výše), nevalidní balíčky ve skupině kód nemění.
+Návratový kód **1** znamená, že se balíček nezvalidoval: například pro jeho typ a verzi DMF nejsou v konfiguraci pravidla, nebo zadaný balíček neexistuje. Kód **0** ale neznamená, že validace proběhla: ve verzi 3.0 jím končí i chybné parametry a některé další chyby, které CLI hlásí jen textem na chybový výstup. Ve skriptech proto kontrolujte text výpisu nebo protokol XML; na návratový kód se nespoléhejte, jeho chování se může v dalších verzích změnit.
 
 # Cesty s mezerami a diakritikou #
 Cesty k balíčkům, ke konfiguraci i k nástrojům smějí obsahovat mezery a českou diakritiku. Cesty s mezerami uvádějte v uvozovkách:
@@ -243,7 +245,7 @@ java -jar KomplexniValidatorCLI.jar ^
     --psp "D:\Moje data\Balíčky\nk-00027x" ^
     --config-dir "C:\Program Files\Komplexní validátor\validatorConfig"
 ```
-Ve Windows nekončete cestu v uvozovkách zpětným lomítkem (`"D:\Data\"`), příkazový řádek by uvozovku vzal jako součást hodnoty. Na Windows navíc JHOVE, shntool, MP3val a Kakadu nenajdou soubor, jehož cesta obsahuje znak mimo znakovou sadu systému (v českých Windows středoevropskou, tedy například řecké nebo ruské písmeno); validace pak hlásí chyby těchto nástrojů, i když jsou soubory v pořádku. Balíčky proto na Windows ukládejte do cest bez takových znaků.
+Ve Windows nekončete cestu v uvozovkách zpětným lomítkem (`"D:\Data\"`), příkazový řádek by uvozovku vzal jako součást hodnoty. Některé externí nástroje na Windows nezvládnou znaky mimo znakovou sadu systému (například řecká nebo ruská písmena), podrobnosti jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace).
 
 # Přechod z Validátoru e-publikací #
 Funkce Validátoru e-publikací jsou ve verzi 3.0 součástí Komplexního validátoru, e-publikace se validují stejnou akcí `VALIDATE_PSP` jako ostatní balíčky. Typ se pozná z METS `TYPE` (`electronic_monograph`, `electronic_periodical`, `electronic_coll_journal`).
@@ -268,7 +270,7 @@ java -jar KomplexniValidatorCLI.jar \
     --metadata-file /cesta/k/mods_page_rda.xml
 ```
 
-**Minifikovaný balíček** (`BUILD_MINIFIED_PACKAGE`): vyrobí zmenšenou kopii balíčku, ve které jsou obrazové, zvukové, textové a ALTO soubory nahrazené prázdnými soubory stejného jména. Hodí se k nahrání na webovou validaci. Parametr `--psp` (adresář nebo ZIP) a `--minified-psp-dir` (existující adresář pro výsledek) jsou povinné, kopie vznikne v podadresáři `<název balíčku>_minified`:
+**Minifikovaný balíček** (`BUILD_MINIFIED_PACKAGE`): vyrobí zmenšenou kopii balíčku, ve které jsou soubory JPEG 2000 (`.jp2`), zvukové soubory (`.wav`, `.mp3`), soubory OCR TXT a ALTO nahrazené prázdnými soubory stejného jména. Hodí se k nahrání na webovou validaci. Parametr `--psp` (adresář nebo ZIP) a `--minified-psp-dir` (existující adresář pro výsledek) jsou povinné, `--tmp-dir` ani `--config-dir` potřeba nejsou. Kopie vznikne v podadresáři `<název adresáře balíčku>_minified`, u souboru ZIP `<název souboru ZIP>_extracted_minified`:
 ```
 java -jar KomplexniValidatorCLI.jar \
     --action BUILD_MINIFIED_PACKAGE \
@@ -280,7 +282,7 @@ java -jar KomplexniValidatorCLI.jar \
 | parametr | význam |
 |---|---|
 | `-a`, `--action` | akce: `VALIDATE_PSP`, `VALIDATE_PSP_GROUP`, `VALIDATE_METADATA_BY_PROFILE`, `BUILD_MINIFIED_PACKAGE` |
-| `--config-dir` | adresář `validatorConfig`, povinný pro validaci |
+| `--config-dir` | adresář `validatorConfig`, povinný pro validaci balíčku, skupiny i metadatového profilu |
 | `--psp` | balíček (adresář nebo ZIP) |
 | `--psp-group` | skupina balíčků (adresář nebo ZIP) |
 | `-t`, `--tmp-dir` | existující adresář pro rozbalení souborů ZIP |

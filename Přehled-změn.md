@@ -8,7 +8,7 @@ Verze 3.0 je ve stavu předvydání (3.0-alpha); finální vydání viz [vydán�
  * Změny úrovně hlášek: nevalidní info.xml proti XSD je varování (dříve chyba), u zvukových dokumentů jsou kontroly, které DMF uvádí jen jako doporučení (např. rozlišení 300 PPI u obrazových kopií obalů a nosičů), varování místo chyby.
  * Další opravy: archivní kopie zvuku se kontroluje nástroji pro WAV ([issue #104](https://github.com/NLCR/komplexni-validator/issues/104)), OCR u zvuku je nepovinné podle DMF, ALTO 2.x se validuje proti schématu 2.0 nebo 2.1, CLI skončí kódem 1, když pro zjištěný typ a verzi DMF neexistuje fDMF.
  * Rychlost: načítá se konfigurace jen pro typ a verzi DMF použitou v balíčku, takže spuštění CLI u malých balíků je dvakrát až třikrát rychlejší; validace skupiny balíků načte konfiguraci a zjistí nástroje jednou ([issue #166](https://github.com/NLCR/komplexni-validator/issues/166)).
- * Instalátory a názvy souborů: Windows aplikace i spustitelný soubor se jmenují „Komplexní validátor“ (`Komplexní validátor.exe`). Windows instalátor novější verze nahradí starší i mezi předvydáními; **instalátor 3.0-alpha odinstaluje nainstalovanou verzi 2.9, kdo chce 2.9 ponechat, použije portable zip**. Soubory vydání jsou `KomplexniValidatorGUI-<verze>_<platforma>_…` a `KomplexniValidatorCLI-<verze>.zip` (viz [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace)).
+ * Instalátory: Windows aplikace i spustitelný soubor se jmenují „Komplexní validátor“ (`Komplexní validátor.exe`). Windows instalátor novější verze nahradí starší i mezi předvydáními; **instalátor 3.0-alpha odinstaluje nainstalovanou verzi 2.9, kdo chce 2.9 ponechat, použije portable zip** (viz [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace)).
  * Konvence verzí: `3.0-alpha`, `3.0-alpha2`, `3.0-beta`, `3.0-rc1`, `3.0`, `3.0.1` ([issue #248](https://github.com/NLCR/komplexni-validator/issues/248)). Atribut `validatorVersion` vlastní konfigurace se porovnává jen s hlavní verzí aplikace; konfiguraci z verze 2.9 je třeba přepsat na `3.0`.
 
 ## Verze 2.9 ##
@@ -40,6 +40,11 @@ Vydáno 24. 6. 2026, [vydání 2.7](https://github.com/NLCR/komplexni-validator/
  * XSD pro XML validační report: [issue #211](https://github.com/NLCR/komplexni-validator/issues/211)
  * Duplicitní identifikátory jsou nově hlášeny jako chyba: [issue #224](https://github.com/NLCR/komplexni-validator/issues/224); revize chybových hlášek u atributu `authority` v MODS: [issue #230](https://github.com/NLCR/komplexni-validator/issues/230)
  * Opravy chyb: [issue #13](https://github.com/NLCR/komplexni-validator/issues/13), [issue #203](https://github.com/NLCR/komplexni-validator/issues/203), [issue #220](https://github.com/NLCR/komplexni-validator/issues/220), [issue #222](https://github.com/NLCR/komplexni-validator/issues/222), [issue #223](https://github.com/NLCR/komplexni-validator/issues/223)
+
+## Verze 2.6.1 ##
+Vydáno 7. 11. 2025, [vydání 2.6.1](https://github.com/NLCR/komplexni-validator/releases/tag/v2.6.1) (předvydání: [2.6.1-beta](https://github.com/NLCR/komplexni-validator/releases/tag/v2.6.1-beta)).
+ * Opravy: [issue #103](https://github.com/NLCR/komplexni-validator/issues/103), [issue #206](https://github.com/NLCR/komplexni-validator/issues/206), [issue #207](https://github.com/NLCR/komplexni-validator/issues/207), [issue #208](https://github.com/NLCR/komplexni-validator/issues/208), [issue #210](https://github.com/NLCR/komplexni-validator/issues/210), [issue #212](https://github.com/NLCR/komplexni-validator/issues/212), [issue #213](https://github.com/NLCR/komplexni-validator/issues/213), [issue #214](https://github.com/NLCR/komplexni-validator/issues/214), [issue #216](https://github.com/NLCR/komplexni-validator/issues/216)
+ * Přidána sigla ABH308
 
 ## Verze 2.6 ##
  * Podpora nového druhu fDMF - digitální disky (verze 0.1)

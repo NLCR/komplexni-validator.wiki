@@ -1,7 +1,7 @@
 Tato stránka popisuje sestavení Komplexního validátoru 3.0 ze zdrojových kódů. Hotové aplikace ke stažení jsou na stránce [vydání](https://github.com/NLCR/komplexni-validator/releases), instalace je popsaná na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace).
 
 # Požadavky #
- * **JDK 17 nebo novější** (například jen JDK 21). Kód se vždy překládá pro Javu 17, výsledné jary tedy běží na Javě 17 a novější. Gradle toolchain se nepoužívá, sestavení běží s JDK, které je v `JAVA_HOME` nebo v PATH.
+ * **JDK 17 nebo novější** (stačí například jen JDK 21). Kód se vždy překládá pro Javu 17, výsledné jary tedy běží na Javě 17 a novější. Gradle toolchain se nepoužívá, sestavení běží s JDK, které je v `JAVA_HOME` nebo v PATH.
  * Git a při prvním sestavení přístup k internetu (Gradle stáhne závislosti). Gradle samotný instalovat nemusíte, repozitář obsahuje Gradle wrapper (`gradlew`, ve Windows `gradlew.bat`).
 
 Verzi Javy ověříte příkazem:
@@ -32,13 +32,13 @@ Výsledek je v adresáři `build/libs/` příslušného modulu, verze je hodnota
 |---|---|
 | `modules/cliModule/build/libs/cliModule-<verze>.jar` | CLI se všemi závislostmi, spustitelný příkazem `java -jar` |
 | `modules/guiModule/build/libs/guiModule-<verze>-shadow.jar` | GUI se závislostmi (podklad pro balíčky z jpackage); vzniká úlohou `./gradlew :modules:guiModule:shadowJar` |
-| `modules/sharedModule/build/libs/sharedModule-<verze>.jar` | jádro bez závislostí |
+| `modules/sharedModule/build/libs/sharedModule-<verze>.jar` | jádro (s knihovnami, na kterých závisí), samostatně se nepoužívá |
 
 Jen CLI jar bez spuštění testů:
 ```
 ./gradlew :modules:cliModule:jar
 ```
-Jar neobsahuje konfiguraci validace, při spuštění je potřeba zadat adresář s konfigurací z repozitáře:
+CLI čte konfiguraci validace vždy z adresáře zadaného parametrem `--config-dir`, při spuštění z repozitáře tedy například:
 ```
 java -jar modules/cliModule/build/libs/cliModule-<verze>.jar \
     --action VALIDATE_PSP --psp /cesta/k/baliku \
@@ -56,7 +56,7 @@ spustí grafickou aplikaci. CLI mají úlohy například:
 ./gradlew :modules:cliModule:runVersion
 ./gradlew :modules:cliModule:runDevValidateFundUnit
 ```
-Poslední z nich validuje syntetický balíček jednotky fondu z testovacích dat bez externích nástrojů. Všechny úlohy jsou definované v [modules/cliModule/build.gradle](https://github.com/NLCR/komplexni-validator/blob/master/modules/cliModule/build.gradle), úlohy GUI v [modules/guiModule/build.gradle](https://github.com/NLCR/komplexni-validator/blob/master/modules/guiModule/build.gradle). Úlohy s předponou `runDevMr` jsou nastavené pro konkrétní vývojový počítač a jinde nepoběží.
+Poslední z nich validuje syntetický balíček jednotky fondu z testovacích dat s vypnutými nástroji pro obraz a zvuk. Všechny úlohy jsou definované v [modules/cliModule/build.gradle](https://github.com/NLCR/komplexni-validator/blob/master/modules/cliModule/build.gradle), úlohy GUI v [modules/guiModule/build.gradle](https://github.com/NLCR/komplexni-validator/blob/master/modules/guiModule/build.gradle). Úlohy s předponou `runDevMr` jsou nastavené pro konkrétní vývojový počítač a jinde nepoběží.
 
 # Soubory vydání #
 Instalátory, portable aplikace a zipy, které se nahrávají do vydání na GitHubu (`KomplexniValidatorCLI-<verze>.zip`, `KomplexniValidatorGUI-<verze>.zip`, portable verze pro Windows a Linux, instalátory `.exe` pro Windows a `.dmg` pro macOS), se sestavují podle postupu v [release.md](https://github.com/NLCR/komplexni-validator/blob/master/release.md). Je tam popsaná příprava verze, sestavení pomocí `jpackage` (na Windows s WiX Toolset 3.14), skript `tools/release/build-assets.sh` a vydání na GitHubu. Postup se tu neopakuje, aby se neudržoval na dvou místech. V `build.gradle` se před sestavením nic ručně nemění.
