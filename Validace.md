@@ -202,7 +202,7 @@ Bude použita verze standardu Jednotky fondu 0.1
 Validátor inicializován, spouštím validace
 
 Celkem: 136 problémů (135x INFO, 1x WARNING), balík je: validní
-Validováno Komplexním Validátorem ve verzi 3.0-alpha, build z 26. 11. 2026
+Validováno Komplexním Validátorem ve verzi 3.0-beta, build z 26. 11. 2026
 ```
 Problémy mají úroveň INFO, WARNING nebo ERROR. Balík je **nevalidní**, má-li aspoň jednu chybu úrovně ERROR; informace a varování verdikt nemění.
 
