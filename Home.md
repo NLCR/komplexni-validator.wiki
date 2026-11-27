@@ -1,3 +1,5 @@
+> **Verze 3.0-beta.** Dokumentace předběžného vydání 3.0-beta (e-publikace, nové grafické rozhraní, nové externí nástroje) je na samostatných stránkách: [úvod](https://github.com/NLCR/komplexni-validator/wiki/Home-3.0-beta), [instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace-3.0-beta), [validace přes GUI](https://github.com/NLCR/komplexni-validator/wiki/Validace-p%C5%99es-GUI-3.0-beta), [validace z příkazové řádky](https://github.com/NLCR/komplexni-validator/wiki/Validace-3.0-beta), [přehled změn](https://github.com/NLCR/komplexni-validator/wiki/P%C5%99ehled-zm%C4%9Bn-3.0-beta). Stránky bez označení popisují aktuální verzi 2.9.
+
 # Komplexní validátor
 Komplexní validátor je softwarový nástroj určený pro validaci digitalizačních balíčků (PSP/SIP) podle standardů **Definice metadatových formátů** (dále DMF). 
 Nástroj existuje jako grafická aplikace (GUI) ve verzích pro MacOS, Windows a Linux a také jako aplikace pro příkazový řádek (CLI). 
