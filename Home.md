@@ -56,7 +56,7 @@ Nelze naopak přidávat a upravovat validační a vyhodnocovací funkce v functi
  * upravovat profily pro validaci binárních souborů externími nástroji
  * upravovat a přidávat pravidla, proměnné a vzory v rules.xml
 
-Vlastní konfigurace musí mít v atributu `validatorVersion` stejnou hlavní verzi jako aplikace (podrobnosti v [README](https://github.com/NLCR/komplexni-validator#konfigurace-validace)).
+Vlastní konfigurace musí obsahovat soubor `manifest.properties` se stejnou hlavní verzí, jakou má aplikace (podrobnosti v [README](https://github.com/NLCR/komplexni-validator#konfigurace-validace)). Konfiguraci z verze 2.x validátor 3.x odmítne hned při spuštění.
 
 ## Použití
  * [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace) – instalace GUI a CLI a externích nástrojů

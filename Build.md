@@ -74,4 +74,4 @@ První předvydání daného stupně je bez čísla (`3.0-alpha`), další se č
 
 Číselná verze instalátoru se z `appVersion` odvodí sama. Ve Windows roste i mezi předvydáními téže verze (například `3.0-alpha` je 3.0.101 a `3.0` je 3.0.900), takže novější sestavení starší při instalaci nahradí. Pravidla převodu jsou v [gradle/app-version.gradle](https://github.com/NLCR/komplexni-validator/blob/master/gradle/app-version.gradle) a v [release.md](https://github.com/NLCR/komplexni-validator/blob/master/release.md).
 
-Konfigurační soubory validátoru (`validatorConfig`) nesou atribut `validatorVersion`, který se porovnává jen s hlavní verzí aplikace: aplikace 3.x načte konfiguraci s `validatorVersion` „3.0“ i „3.1“, konfiguraci „2.9“ ne.
+Verzi konfigurace validátoru (`validatorConfig`) nese soubor `manifest.properties` v jejím kořeni (`configVersion`, hlavní a vedlejší číslo verze aplikace, se kterou konfigurace vyšla). Aplikace 3.x načte jen konfiguraci 3.x; při jiné vedlejší verzi upozorní a pokračuje. Při změně hlavní nebo vedlejší verze aplikace se `configVersion` upravuje, hlídá to test.
