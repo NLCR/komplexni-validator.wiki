@@ -231,11 +231,20 @@ Pro dávkové zpracování bývá vhodnější nižší podrobnost a XML protoko
  * Nepodaří-li se protokol zapsat (například adresář neexistuje), CLI vypíše „Xml export se nepodařilo vytvořit“ s důvodem; validace se dokončí a výsledek je ve výpisu.
 
 # Návratové kódy #
-Výsledek validace poznáte z výpisu a z protokolu XML, ne z návratového kódu:
+Zda je balíček validní, poznáte z výpisu a z protokolu XML, ne z návratového kódu:
  * U každého zvalidovaného balíčku výpis obsahuje řádek „Celkem: … balík je: validní“ (nebo „nevalidní“). Nevalidní balík návratový kód nemění.
  * Protokol XML (je-li zadán `--xml-protocol-file` nebo `--xml-protocol-dir`) vznikne jen pro balíček, který se zvalidoval. U skupiny balíčků tak počet protokolů nebo řádků „Celkem:“ ukáže, kolik balíčků se zvalidovalo.
 
-Návratový kód **1** znamená, že se balíček nezvalidoval: například pro jeho typ a verzi DMF nejsou v konfiguraci pravidla, nebo zadaný balíček neexistuje. Kód **0** ale neznamená, že validace proběhla: ve verzi 3.0 jím končí i chybné parametry a některé další chyby, které CLI hlásí jen textem na chybový výstup. Ve skriptech proto kontrolujte text výpisu nebo protokol XML; na návratový kód se nespoléhejte, jeho chování se může v dalších verzích změnit.
+Návratové kódy CLI:
+
+| kód | význam |
+|-----|--------|
+| `0` | validace proběhla a protokol vznikl (balíček může být validní i nevalidní), nebo byla vyžádána nápověda či verze |
+| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: například pro jeho typ a verzi DMF nejsou v konfiguraci pravidla, balíček neexistuje, nejde přečíst nebo rozbalit |
+| `2` | chyba použití: chybějící nebo neznámý parametr či akce, chybná hodnota parametru |
+| `3` | chyba konfigurace validátoru: adresář `--config-dir` neexistuje, chybí v něm `manifest.properties`, má jinou hlavní verzi nebo je vadný |
+
+Do verze 2.9 končily chyby použití a chyby konfigurace kódem 0. Kdo návratový kód vyhodnocuje ve skriptech, ať si to zkontroluje.
 
 # Cesty s mezerami a diakritikou #
 Cesty k balíčkům, ke konfiguraci i k nástrojům smějí obsahovat mezery a českou diakritiku. Cesty s mezerami uvádějte v uvozovkách:
