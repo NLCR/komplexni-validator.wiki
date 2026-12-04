@@ -181,7 +181,7 @@ Vypnuto použití nástroje Kakadu.
 ```
  * **Nástroj není dostupný** (nenalezen, nepodařilo se zjistit jeho verzi): pro validaci se vypne. Pravidla, která ho používají, ohlásí jednu informaci (INFO) „nástroj … není dostupný“ a soubory se jím nekontrolují. Validace tím neselže a verdikt se nemění.
  * **Neověřená verze**: nástroj má verzi, která není v seznamu ověřených řad (`verifiedVersions` v [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml)). Pod řádkem s verzí je v CLI poznámka „neověřená verze, ověřené řady: …“, protokol má u každého pravidla, které nástroj používá, jednu informaci (INFO) „nástroj … je ve verzi …, která nebyla s validátorem ověřena“. Validace běží dál a výsledky ani verdikt se nemění.
- * **Nástroj selže při kontrole konkrétního souboru** (spadne, nespustí se nebo skončí neobvyklým návratovým kódem): u souboru se ohlásí chyba (ERROR) „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje.
+ * **Nástroj selže při kontrole konkrétního souboru** (spadne, nespustí se, skončí neobvyklým návratovým kódem nebo v jeho výstupu chybí údaj, že soubor zpracoval, například když soubor nenajde nebo nepřečte): u souboru se ohlásí jedna chyba (ERROR) „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje.
 
 # Resolver URN:NBN #
 Kontrola registrace identifikátorů URN:NBN se ptá Resolveru (CZIDLO) na síti. Výchozí je produkční instalace https://resolver.nkp.cz. Parametrem `--urnnbn-resolver-url` ji lze přepnout na jinou, například testovací:
@@ -254,7 +254,7 @@ java -jar KomplexniValidatorCLI.jar ^
     --psp "D:\Moje data\Balíčky\nk-00027x" ^
     --config-dir "C:\Program Files\Komplexní validátor\validatorConfig"
 ```
-Ve Windows nekončete cestu v uvozovkách zpětným lomítkem (`"D:\Data\"`), příkazový řádek by uvozovku vzal jako součást hodnoty. Některé externí nástroje na Windows nezvládnou znaky mimo znakovou sadu systému (například řecká nebo ruská písmena), podrobnosti jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace).
+Ve Windows nekončete cestu v uvozovkách zpětným lomítkem (`"D:\Data\"`), příkazový řádek by uvozovku vzal jako součást hodnoty. Cesta k balíku smí na Windows obsahovat i znaky mimo znakovou sadu systému (například řecká nebo ruská písmena), výjimky jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace).
 
 # Přechod z Validátoru e-publikací #
 Funkce Validátoru e-publikací jsou ve verzi 3.0 součástí Komplexního validátoru, e-publikace se validují stejnou akcí `VALIDATE_PSP` jako ostatní balíčky. Typ se pozná z METS `TYPE` (`electronic_monograph`, `electronic_periodical`, `electronic_coll_journal`).
