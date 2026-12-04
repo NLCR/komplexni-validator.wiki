@@ -181,7 +181,7 @@ Vypnuto použití nástroje Kakadu.
 ```
  * **Nástroj není dostupný** (nenalezen, nepodařilo se zjistit jeho verzi): pro validaci se vypne. Pravidla, která ho používají, ohlásí jednu informaci (INFO) „nástroj … není dostupný“ a soubory se jím nekontrolují. Validace tím neselže a verdikt se nemění.
  * **Neověřená verze**: nástroj má verzi, která není v seznamu ověřených řad (`verifiedVersions` v [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml)). Pod řádkem s verzí je v CLI poznámka „neověřená verze, ověřené řady: …“, protokol má u každého pravidla, které nástroj používá, jednu informaci (INFO) „nástroj … je ve verzi …, která nebyla s validátorem ověřena“. Validace běží dál a výsledky ani verdikt se nemění.
- * **Nástroj selže při kontrole konkrétního souboru** (spadne, nespustí se, skončí neobvyklým návratovým kódem nebo v jeho výstupu chybí údaj, že soubor zpracoval, například když soubor nenajde nebo nepřečte): u souboru se ohlásí jedna chyba (ERROR) „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje.
+ * **Nástroj selže při kontrole konkrétního souboru** (spadne, nespustí se, skončí neobvyklým návratovým kódem nebo v jeho výstupu chybí údaj, že soubor zpracoval, například když soubor nenajde nebo nepřečte): u souboru se ohlásí jedna chyba (ERROR) „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje. U ImageMagicku a Kakadu se chybějící údaj hlásí jen tehdy, když profil u souboru sám žádný problém nenašel; vadný soubor tyto nástroje ohlásí vlastní chybou.
 
 # Resolver URN:NBN #
 Kontrola registrace identifikátorů URN:NBN se ptá Resolveru (CZIDLO) na síti. Výchozí je produkční instalace https://resolver.nkp.cz. Parametrem `--urnnbn-resolver-url` ji lze přepnout na jinou, například testovací:
@@ -268,6 +268,13 @@ Zkratky typů v názvech voleb se změnily. Staré volby validátor přijímá d
 | `--preferred-dmf-comper-version`, `--forced-dmf-comper-version` | `--preferred-dmf-sep-version`, `--forced-dmf-sep-version` |
 
 Zadá-li se nový i starý tvar, má přednost nový. V nových skriptech používejte jen nový tvar. Soubory PDF a EPUB kontrolují nástroje veraPDF (`--verapdf-path`) a EPUBCheck (`--epubcheck-path`), viz [Externí nástroje](#externí-nástroje).
+
+Rozdíly ve výsledcích proti Validátoru e-publikací 2.4, které se týkají identifikátorů:
+ * Název balíčku, který není odvozen od UUID nebo URN:NBN intelektuální entity balíčku (u e-periodik číslo nebo příloha, u e-monografií svazek), je chyba; Validátor e-publikací hlásil varování. Pravidlo se jmenuje `PSP_ID_DERIVED_FROM_IE_ID` (dříve `PSP_ID_DERIVED_FROM_TITLE_ID`).
+ * Stejný identifikátor u více záznamů (pravidla `MODS_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS` a `DC_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS`) je chyba; Validátor e-publikací hlásil varování.
+ * Tvar UUID v záznamech MODS se kontroluje ve všech verzích e-publikací, neplatné UUID je chyba; Validátor e-publikací ho kontroloval jen u e-monografií 2.3, 2.4 a 3.0.
+
+Úplný seznam rozdílů je v poznámkách k vydání 3.0.
 
 # Další akce #
 **Metadatový profil** (`VALIDATE_METADATA_BY_PROFILE`): validuje jeden soubor s metadaty proti profilu z konfigurace validátoru, bez celého balíčku. Parametry `--config-dir`, `--metadata-profile-id` a `--metadata-file` jsou povinné, protokol XML lze uložit parametry `--xml-protocol-file` nebo `--xml-protocol-dir`. Identifikátor profilu má tvar `<fDMF>:<typ profilu>:<formát>:<název profilu>`, například:
