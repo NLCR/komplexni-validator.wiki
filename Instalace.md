@@ -21,7 +21,7 @@ java -jar KomplexniValidatorGUI.jar
 ```
 Je potřeba Java 17 nebo novější s JavaFX (jar obsahuje knihovny JavaFX jen pro Linux).
 #### Poznámka
-Když Java neobsahuje JavaFX, aplikace se nespustí a Java ohlásí chybějící třídy JavaFX. Řešením je Java s JavaFX, například Liberica JDK ve variantě „Full“ nebo Azul Zulu ve variantě „JDK FX“ (Temurin a většina ostatních distribucí JavaFX neobsahuje), případně doinstalování JavaFX. To může pro některé linuxové distribuce s OpenJDK vypadat následovně (pro verzi 3.0 neověřeno):
+Když Java neobsahuje JavaFX, aplikace se nespustí a Java ohlásí chybějící třídy JavaFX. Řešením je Java s JavaFX, například Liberica JDK ve variantě „Full“ nebo Azul Zulu v sestavě s JavaFX (Temurin JavaFX neobsahuje), případně doinstalování JavaFX. To může pro některé linuxové distribuce s OpenJDK vypadat následovně (pro verzi 3.0 neověřeno):
 ```
 apt-get install openjfx
 ```
