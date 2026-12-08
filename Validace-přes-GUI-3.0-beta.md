@@ -1,5 +1,7 @@
 > **Verze 3.0-beta.** Tato stránka popisuje předběžné vydání 3.0-beta a může se ještě měnit. Pro aktuální verzi 2.9 platí [původní stránka](https://github.com/NLCR/komplexni-validator/wiki/Validace-p%C5%99es-GUI).
 
+> **Co se změnilo proti 3.0-beta.** Menu mají nové názvy a členění (**Validace**, **Výsledky**, **Nastavení**, **Nápověda**), přibyla položka **Validace → Zavřít validaci** a aplikace má nový vzhled: modrý pruh s nabídkou, modré hlavičky dialogů a nová ikona. Klávesa Esc zavře také okno O aplikaci a v okně Externí nástroje funguje jako Pokračovat. Dialogy se otevírají nad oknem, ze kterého se otevírají. **Snímky obrazovky zatím ukazují vzhled 3.0-beta (bílé hlavičky, staré názvy nabídek) a budou nahrazeny.** Přehled všech změn je na stránce [Přehled změn](https://github.com/NLCR/komplexni-validator/wiki/Přehled-změn-3.0-beta).
+
 Tato stránka popisuje validaci v grafické aplikaci Komplexní validátor 3.0. Instalaci aplikace a externích nástrojů popisuje stránka [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace-3.0-beta), validaci z příkazového řádku stránka [Validace](https://github.com/NLCR/komplexni-validator/wiki/Validace-3.0-beta). Snímky obrazovky jsou z macOS. Na Windows a Linuxu vypadají okna stejně, liší se jen vzhledem systému (rámeček okna, písmo) a klávesovými zkratkami (viz poslední oddíl).
 
 # Spuštění aplikace #
@@ -15,16 +17,16 @@ Tabulka ukazuje u každého nástroje, k čemu slouží a v jakém je stavu:
 
 Nástroje jsou **volitelné**. Bez nástroje se kontroly souborů, které ho potřebují, přeskočí a protokol to uvede. Pokud nástroj leží v adresáři, který aplikace nezná, zadejte ho tlačítkem **Nastavit cestu…** (zadává se adresář, ve kterém je spustitelný soubor nástroje). Cesta se hned zkontroluje. Tlačítko **Zrušit cestu** (jen u nástroje s nastavenou cestou) nastavení odstraní. Instalace nástrojů a odkaz na podporované verze jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace-3.0-beta) (odkazy „Návod k instalaci nástrojů“ a „Podporované verze nástrojů“ v dolní části okna).
 
-Okno zavřete tlačítkem **Pokračovat** (nebo křížkem, aplikace tím neskončí). Když jsou všechny nástroje nalezeny a okno se už dříve zobrazilo, zavře se samo. Kontrolu nástrojů zopakujete tlačítkem **Zkontrolovat znovu**. Odkaz **Zkontrolovat nástroje** v hlavním okně otevře Nastavení na záložce Externí nástroje.
+Okno zavřete tlačítkem **Pokračovat** (nebo klávesou Esc či křížkem, aplikace tím neskončí; Esc nefunguje, dokud kontrola běží). Když jsou všechny nástroje nalezeny a okno se už dříve zobrazilo, zavře se samo. Kontrolu nástrojů zopakujete tlačítkem **Zkontrolovat znovu**. Odkaz **Zkontrolovat nástroje** v hlavním okně otevře Nastavení na záložce Externí nástroje.
 
 Po zavření se zobrazí hlavní okno:
 
 ![Hlavní okno aplikace před první validací](images/gui-02-hlavni-okno.png)
 
-Je v něm jediné tlačítko **Nová validace…** a pod ním přehled: kolik verzí fDMF je načteno a kolik externích nástrojů je dostupných. Nahoře je menu **Validovat**, **Nastavení**, **Zobrazit** a **Nápověda** (Online nápověda a O aplikaci).
+Je v něm jediné tlačítko **Nová validace…** a pod ním přehled: kolik verzí fDMF je načteno a kolik externích nástrojů je dostupných. Nahoře je menu **Validace**, **Výsledky**, **Nastavení** a **Nápověda** (Nápověda na webu a O aplikaci).
 
 # Nová validace #
-Dialog otevřete tlačítkem **Nová validace…** nebo v menu **Validovat → Nová validace…**.
+Dialog otevřete tlačítkem **Nová validace…** nebo v menu **Validace → Nová validace…**.
 
 ![Dialog Nová validace](images/gui-03-nova-validace.png)
 
@@ -66,9 +68,9 @@ Po stisku **Validovat** se dialog zavře a v hlavním okně se zobrazí průběh
 
 ![Průběh validace](images/gui-07-prubeh.png)
 
-Horní lišta ukazuje název balíčku, typ a verzi DMF, dobu běhu a průběžné počty chyb, varování a informací. Pod ní je ukazatel s aktuální sekcí, pravidlem a počtem hotových pravidel. Seznam sekcí ukazuje stav každé sekce (čeká, probíhá, hotová). Hotové sekce a jejich pravidla můžete procházet už během validace. Během běhu jsou menu **Nastavení** a **Zobrazit** nedostupná.
+Horní lišta ukazuje název balíčku, typ a verzi DMF, dobu běhu a průběžné počty chyb, varování a informací. Pod ní je ukazatel s aktuální sekcí, pravidlem a počtem hotových pravidel. Seznam sekcí ukazuje stav každé sekce (čeká, probíhá, hotová). Hotové sekce a jejich pravidla můžete procházet už během validace. Během běhu jsou menu **Nastavení** a **Výsledky** nedostupná.
 
-**Zrušení validace:** tlačítkem **Zrušit validaci** v horní liště, nebo v menu **Validovat → Zrušit validaci**. Výsledky pravidel, která už doběhla, zůstanou; sekce a pravidla, která nedoběhla, jsou označená „zrušeno“ a verdikt je „Zrušeno“.
+**Zrušení validace:** tlačítkem **Zrušit validaci** v horní liště, nebo v menu **Validace → Zrušit validaci**. Výsledky pravidel, která už doběhla, zůstanou; sekce a pravidla, která nedoběhla, jsou označená „zrušeno“ a verdikt je „Zrušeno“.
 
 ![Zrušená validace](images/gui-08-zruseno.png)
 
@@ -87,9 +89,11 @@ Nad panely jsou **filtry**: zaškrtávátka chyby, varování a informace určuj
 
 **Kopírování:** problém zkopírujete do schránky kontextovou nabídkou (**Kopírovat problém**, **Kopírovat všechny zobrazené problémy**) nebo zkratkou Cmd+C (Ctrl+C) po výběru problému. Kontextová nabídka sekce a pravidla kopíruje jejich název a popis.
 
-**Protokol a log:** pokud jste při validaci zapnuli protokol XML nebo textový log, jsou v horní liště odkazy **Protokol XML** a **Textový log**; otevřou soubor ve výchozí aplikaci systému. Ikona složky vedle odkazu (**Zobrazit ve složce**) ukáže soubor ve správci souborů. Totéž nabízí menu **Zobrazit**.
+**Protokol a log:** pokud jste při validaci zapnuli protokol XML nebo textový log, jsou v horní liště odkazy **Protokol XML** a **Textový log**; otevřou soubor ve výchozí aplikaci systému. Ikona složky vedle odkazu (**Zobrazit ve složce**) ukáže soubor ve správci souborů. Totéž nabízí menu **Výsledky** (**Otevřít protokol XML**, **Zobrazit protokol XML ve složce**, **Otevřít textový log**, **Zobrazit textový log ve složce**).
 
-**Validovat znovu:** tlačítko v horní liště (nebo menu **Validovat → Validovat znovu**) spustí validaci téhož balíčku nebo skupiny bez otevření dialogu. Zůstanou volby z dialogu Nová validace (vynucené verze DMF, vypnuté nástroje, výstupy a podrobnost logu); výchozí verze DMF, přeskakovaná pravidla a adresář protokolů se vezmou z aktuálního Nastavení. Změníte-li tedy něco v Nastavení, můžete rovnou ověřit, jak se výsledek změní.
+**Validovat znovu:** tlačítko v horní liště (nebo menu **Validace → Validovat znovu**) spustí validaci téhož balíčku nebo skupiny bez otevření dialogu. Zůstanou volby z dialogu Nová validace (vynucené verze DMF, vypnuté nástroje, výstupy a podrobnost logu); výchozí verze DMF, přeskakovaná pravidla a adresář protokolů se vezmou z aktuálního Nastavení. Změníte-li tedy něco v Nastavení, můžete rovnou ověřit, jak se výsledek změní.
+
+**Zavření validace:** menu **Validace → Zavřít validaci** zavře zobrazený výsledek (dokončené, zrušené i neúspěšné validace) a vrátí hlavní okno na úvodní obrazovku. Protokol a log na disku zůstávají. Během validace položka dostupná není, validaci je nejdřív potřeba zrušit.
 
 # Skupina balíčků #
 Při validaci skupiny se v hlavním okně nahoře zobrazí **tabulka balíčků** (balíček, typ a verze, výsledek, počty chyb, varování a informací, doba) a pod ní výsledky balíčku vybraného v tabulce, ve třech panelech jako u jednoho balíčku. Horní lišta ukazuje počty validních a nevalidních balíčků.
@@ -100,7 +104,7 @@ Při validaci skupiny se v hlavním okně nahoře zobrazí **tabulka balíčků*
  * Zaškrtávátko **jen nevalidní** nad tabulkou zobrazí jen nevalidní balíčky.
  * Kontextová nabídka řádku tabulky nabízí **Validovat znovu jen tento balík** (po skončení validace skupiny), otevření a zobrazení protokolu XML a textového logu ve složce a zkopírování cesty k balíčku.
  * Protokol a log vznikají pro každý balíček zvlášť.
- * Tlačítko **Exportovat souhrn do CSV…** (nebo menu **Validovat → Exportovat souhrn do CSV…**) uloží tabulku do souboru CSV. Soubor obsahuje pro každý balíček cestu, typ, verzi DMF, verdikt, počty chyb, varování a informací, dobu, cesty k protokolu a logu a případnou chybovou hlášku.
+ * Tlačítko **Exportovat souhrn do CSV…** (nebo menu **Výsledky → Exportovat souhrn do CSV…**) uloží tabulku do souboru CSV. Soubor obsahuje pro každý balíček cestu, typ, verzi DMF, verdikt, počty chyb, varování a informací, dobu, cesty k protokolu a logu a případnou chybovou hlášku.
  * Zrušení a „Validovat znovu“ fungují jako u jednoho balíčku, zrušení se týká celé skupiny.
 
 # Nastavení #
@@ -150,3 +154,5 @@ Zkratky jsou uvedené v menu u příslušných položek. Na macOS se používá 
 | Cmd+. (macOS), Esc (Windows, Linux) | Zrušit validaci |
 | Cmd/Ctrl+, | Nastavení… |
 | Cmd/Ctrl+C | v seznamu problémů zkopíruje vybraný problém |
+
+V dialozích klávesa Esc zavře okno; v Nastavení se při neuložených změnách zeptá, v okně Externí nástroje funguje jako Pokračovat.

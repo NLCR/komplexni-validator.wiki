@@ -1,5 +1,7 @@
 > **Verze 3.0-beta.** Tato stránka popisuje předběžné vydání 3.0-beta a může se ještě měnit. Pro aktuální verzi 2.9 platí [původní stránka](https://github.com/NLCR/komplexni-validator/wiki/Validace).
 
+> **Co se změnilo proti 3.0-beta.** CLI vytvoří protokol i tehdy, když z adresáře nejde určit typ a verzi DMF (`fdmf` s typem „Neurčeno“, jedna chyba s důvodem, návratový kód zůstává 1) a validace skupiny pak pokračuje dalším balíčkem. Hlášky o nezvalidovaném balíčku mají za „Chyba:“ mezeru. Nástroj, který soubor nezkontroloval, se hlásí jednou chybou a cesta k balíku smí na Windows obsahovat znaky mimo znakovou sadu systému. U e-publikací se mění výsledek validace (název balíčku, duplicitní identifikátory, UUID, identifikátory z INFO), v profilech MIX archivní kopie se jinak kontroluje element `TargetData`. Podrobnosti jsou na stránce [Přehled změn](https://github.com/NLCR/komplexni-validator/wiki/Přehled-změn-3.0-beta).
+
 Tato stránka popisuje validaci z příkazového řádku (CLI) ve verzi 3.0. Validaci v grafické aplikaci popisuje stránka [Validace přes GUI](https://github.com/NLCR/komplexni-validator/wiki/Validace-přes-GUI-3.0-beta), instalace aplikací a externích nástrojů stránka [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace-3.0-beta).
 
 # Co stáhnout a jak spustit #
@@ -117,7 +119,7 @@ Co je dobré vědět:
  * Konfigurace, externí nástroje a jejich verze se zjišťují jen jednou pro celou skupinu. Každý balíček se pak validuje samostatně a dostane vlastní výpis i vlastní verdikt (celkový souhrn za skupinu se nevypisuje).
  * Typ a verze DMF se určují pro každý balíček zvlášť, ve skupině tedy mohou být balíčky různých typů.
  * Soubor ve skupině, který není adresář ani ZIP, validátor přeskočí s hláškou „není adresář ani soubor ZIP, ignoruji“.
- * Skupina se **přeruší na prvním balíčku, který nejde zpracovat**, například když v něm chybí hlavní soubor METS nebo soubor INFO, XML soubor nejde načíst, METS uvádí neznámý typ dokumentu nebo pro typ a verzi DMF nejsou v konfiguraci pravidla. Balíčky, které by přišly po něm, se už nezvalidují. Pořadí balíčků určuje souborový systém. Jak poznat, které balíčky se zvalidovaly, popisuje oddíl [Návratové kódy](#návratové-kódy).
+ * Balíček, ze kterého nejde určit typ a verze DMF (chybí nebo je víckrát hlavní soubor METS či soubor INFO, XML soubor nejde načíst, METS uvádí neznámý typ dokumentu nebo pro typ a verzi DMF nejsou v konfiguraci pravidla), se nezvaliduje, ale dostane protokol s jedinou chybou a validace skupiny **pokračuje dalším balíčkem**. Pořadí balíčků určuje souborový systém. Výsledný návratový kód je 1, když se nezvalidoval aspoň jeden balíček; podrobnosti jsou v oddílu [Návratové kódy](#návratové-kódy).
  * Protokol XML se u skupiny ukládá jen do adresáře (`--xml-protocol-dir`); parametr `--xml-protocol-file` se u skupiny ignoruje.
 
 # Verze DMF #
@@ -183,7 +185,7 @@ Vypnuto použití nástroje Kakadu.
 ```
  * **Nástroj není dostupný** (nenalezen, nepodařilo se zjistit jeho verzi): pro validaci se vypne. Pravidla, která ho používají, ohlásí jednu informaci (INFO) „nástroj … není dostupný“ a soubory se jím nekontrolují. Validace tím neselže a verdikt se nemění.
  * **Neověřená verze**: nástroj má verzi, která není v seznamu ověřených řad (`verifiedVersions` v [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml)). Pod řádkem s verzí je v CLI poznámka „neověřená verze, ověřené řady: …“, protokol má u každého pravidla, které nástroj používá, jednu informaci (INFO) „nástroj … je ve verzi …, která nebyla s validátorem ověřena“. Validace běží dál a výsledky ani verdikt se nemění.
- * **Nástroj selže při kontrole konkrétního souboru** (spadne, nespustí se nebo skončí neobvyklým návratovým kódem): u souboru se ohlásí chyba (ERROR) „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje.
+ * **Nástroj selže při kontrole konkrétního souboru** (spadne, nespustí se, skončí neobvyklým návratovým kódem nebo v jeho výstupu chybí údaj, že soubor zpracoval, například když soubor nenajde nebo nepřečte): u souboru se ohlásí jedna chyba (ERROR) „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje. U ImageMagicku a Kakadu se chybějící údaj hlásí jen tehdy, když profil u souboru sám žádný problém nenašel; vadný soubor tyto nástroje ohlásí vlastní chybou.
 
 # Resolver URN:NBN #
 Kontrola registrace identifikátorů URN:NBN se ptá Resolveru (CZIDLO) na síti. Výchozí je produkční instalace https://resolver.nkp.cz. Parametrem `--urnnbn-resolver-url` ji lze přepnout na jinou, například testovací:
@@ -235,16 +237,18 @@ Pro dávkové zpracování bývá vhodnější nižší podrobnost a XML protoko
 # Návratové kódy #
 Zda je balíček validní, poznáte z výpisu a z protokolu XML, ne z návratového kódu:
  * U každého zvalidovaného balíčku výpis obsahuje řádek „Celkem: … balík je: validní“ (nebo „nevalidní“). Nevalidní balík návratový kód nemění.
- * Protokol XML (je-li zadán `--xml-protocol-file` nebo `--xml-protocol-dir`) vznikne jen pro balíček, který se zvalidoval. U skupiny balíčků tak počet protokolů nebo řádků „Celkem:“ ukáže, kolik balíčků se zvalidovalo.
+ * Protokol XML (je-li zadán `--xml-protocol-file` nebo `--xml-protocol-dir`) vznikne pro balíček, který se zvalidoval, i pro balíček, ze kterého nejde určit typ a verze DMF (viz níže). Nevznikne u balíčku, který nejde přečíst nebo rozbalit.
 
 Návratové kódy CLI:
 
 | kód | význam |
 |-----|--------|
 | `0` | validace proběhla a protokol vznikl (balíček může být validní i nevalidní), nebo byla vyžádána nápověda či verze |
-| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: například pro jeho typ a verzi DMF nejsou v konfiguraci pravidla, balíček neexistuje, nejde přečíst nebo rozbalit |
+| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: nejde určit jeho typ a verzi DMF nebo pro ně není fDMF (protokol přesto vznikne, viz níže), nejde přečíst nebo rozbalit, nebo jeho data nejdou zpracovat; neexistuje; stejný kód dává i neodchycená chyba |
 | `2` | chyba použití: chybějící nebo neznámý parametr či akce, chybná hodnota parametru |
 | `3` | chyba konfigurace validátoru: adresář `--config-dir` neexistuje, chybí v něm `manifest.properties`, má jinou hlavní verzi nebo je vadný |
+
+Když CLI nedokáže určit typ dokumentu a verzi DMF (v adresáři chybí nebo je víckrát soubor METS či INFO, některý z nich není well-formed, METS má neznámý typ, pro zjištěnou verzi není fDMF, nebo adresář balíček vůbec neobsahuje), balíček se nezvaliduje, ale textový výpis i protokol XML (pokud je vyžádán) přesto vzniknou. Protokol je platný podle stejného schématu jako ostatní: element `fdmf` má `type="Neurčeno"` a prázdnou `version`, verdikt je nevalidní a jediná sekce „Rozpoznání balíku“ má jedno pravidlo `PACKAGE_RECOGNIZED` s jednou chybou (ERROR), která uvádí důvod. Stejná hláška jde i na chybový výstup a návratový kód zůstává 1. Ve skupině balíčků takový balíček dostane protokol a validace pokračuje dalším balíčkem. GUI se v těchto případech chová jako dřív: problém ohlásí a protokol nevytvoří.
 
 Do verze 2.9 končily chyby použití a chyby konfigurace kódem 0. Kdo návratový kód vyhodnocuje ve skriptech, ať si to zkontroluje.
 
@@ -256,7 +260,7 @@ java -jar KomplexniValidatorCLI.jar ^
     --psp "D:\Moje data\Balíčky\nk-00027x" ^
     --config-dir "C:\Program Files\Komplexní validátor\validatorConfig"
 ```
-Ve Windows nekončete cestu v uvozovkách zpětným lomítkem (`"D:\Data\"`), příkazový řádek by uvozovku vzal jako součást hodnoty. Některé externí nástroje na Windows nezvládnou znaky mimo znakovou sadu systému (například řecká nebo ruská písmena), podrobnosti jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace-3.0-beta).
+Ve Windows nekončete cestu v uvozovkách zpětným lomítkem (`"D:\Data\"`), příkazový řádek by uvozovku vzal jako součást hodnoty. Cesta k balíku smí na Windows obsahovat i znaky mimo znakovou sadu systému (například řecká nebo ruská písmena), výjimky jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace-3.0-beta).
 
 # Přechod z Validátoru e-publikací #
 Funkce Validátoru e-publikací jsou ve verzi 3.0 součástí Komplexního validátoru, e-publikace se validují stejnou akcí `VALIDATE_PSP` jako ostatní balíčky. Typ se pozná z METS `TYPE` (`electronic_monograph`, `electronic_periodical`, `electronic_coll_journal`).
@@ -270,6 +274,13 @@ Zkratky typů v názvech voleb se změnily. Staré volby validátor přijímá d
 | `--preferred-dmf-comper-version`, `--forced-dmf-comper-version` | `--preferred-dmf-sep-version`, `--forced-dmf-sep-version` |
 
 Zadá-li se nový i starý tvar, má přednost nový. V nových skriptech používejte jen nový tvar. Soubory PDF a EPUB kontrolují nástroje veraPDF (`--verapdf-path`) a EPUBCheck (`--epubcheck-path`), viz [Externí nástroje](#externí-nástroje).
+
+Rozdíly ve výsledcích proti Validátoru e-publikací 2.4, které se týkají identifikátorů:
+ * Název balíčku, který není odvozen od UUID nebo URN:NBN intelektuální entity balíčku (u e-periodik číslo nebo příloha, u e-monografií svazek), je chyba; Validátor e-publikací hlásil varování. Pravidlo se jmenuje `PSP_ID_DERIVED_FROM_IE_ID` (dříve `PSP_ID_DERIVED_FROM_TITLE_ID`).
+ * Stejný identifikátor u více záznamů (pravidla `MODS_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS` a `DC_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS`) je chyba; Validátor e-publikací hlásil varování.
+ * Tvar UUID v záznamech MODS se kontroluje ve všech verzích e-publikací, neplatné UUID je chyba; Validátor e-publikací ho kontroloval jen u e-monografií 2.3, 2.4 a 3.0.
+
+Úplný seznam rozdílů je v poznámkách k vydání.
 
 # Další akce #
 **Metadatový profil** (`VALIDATE_METADATA_BY_PROFILE`): validuje jeden soubor s metadaty proti profilu z konfigurace validátoru, bez celého balíčku. Parametry `--config-dir`, `--metadata-profile-id` a `--metadata-file` jsou povinné, protokol XML lze uložit parametry `--xml-protocol-file` nebo `--xml-protocol-dir`. Identifikátor profilu má tvar `<fDMF>:<typ profilu>:<formát>:<název profilu>`, například:

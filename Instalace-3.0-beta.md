@@ -1,5 +1,7 @@
 > **Verze 3.0-beta.** Tato stránka popisuje předběžné vydání 3.0-beta a může se ještě měnit. Pro aktuální verzi 2.9 platí [původní stránka](https://github.com/NLCR/komplexni-validator/wiki/Instalace).
 
+> **Co se změnilo proti 3.0-beta.** Doplněno, které distribuce Javy obsahují JavaFX pro spuštění z jaru ([issue #39](https://github.com/NLCR/komplexni-validator/issues/39)). U externích nástrojů je popsáno, jaké cesty a názvy souborů smějí obsahovat na Windows (znaky mimo znakovou sadu systému, `&`, `%`, `^`, výjimky). Přehled všech změn je na stránce [Přehled změn](https://github.com/NLCR/komplexni-validator/wiki/Přehled-změn-3.0-beta).
+
 Instalační soubory jsou ke stažení v sekci [releases](https://github.com/NLCR/komplexni-validator/releases). Tato stránka popisuje Komplexní validátor 3.0; návod pro verzi 2.9 je na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace).
 
 # Aplikace pro terminál/příkazový řádek (CLI) #
@@ -23,7 +25,7 @@ java -jar KomplexniValidatorGUI.jar
 ```
 Je potřeba Java 17 nebo novější s JavaFX (jar obsahuje knihovny JavaFX jen pro Linux).
 #### Poznámka
-Když Java neobsahuje JavaFX, aplikace se nespustí a Java ohlásí chybějící třídy JavaFX. Řešením je Java s JavaFX (některé distribuce Javy ho nabízejí přibalený), případně doinstalování JavaFX. To může pro některé linuxové distribuce s OpenJDK vypadat následovně (pro verzi 3.0 neověřeno):
+Když Java neobsahuje JavaFX, aplikace se nespustí a Java ohlásí chybějící třídy JavaFX. Řešením je Java s JavaFX, například Liberica JDK ve variantě „Full“ nebo Azul Zulu v sestavě s JavaFX (Temurin JavaFX neobsahuje), případně doinstalování JavaFX. To může pro některé linuxové distribuce s OpenJDK vypadat následovně (pro verzi 3.0 neověřeno):
 ```
 apt-get install openjfx
 ```
@@ -38,7 +40,7 @@ Validátor využívá externí nástroje pro kontroly obrazových (JPEG 2000), z
 
 Kam zadat nástroj: v GUI v okně Nastavení → Externí nástroje tlačítkem „Nastavit cestu…“ (stejnou tabulku ukazuje i dialog Externí nástroje při startu aplikace), v CLI parametrem `--<nástroj>-path`, např. `--jhove-path`. Zadává se vždy **adresář**, ve kterém je spustitelný soubor nástroje (u každého nástroje v oddílu „Nastavení pracovního adresáře“). Bez zadané cesty se nástroj hledá v PATH; výjimkou je EPUBCheck, u něhož se bez cesty hledá `epubcheck.jar` v pracovním adresáři.
 
-Cesty k nástrojům i k balíkům smějí obsahovat mezery a českou diakritiku. Na Windows ale JHOVE, shntool, MP3val a Kakadu nenajdou soubor, jehož cesta obsahuje znak mimo znakovou sadu systému (v českých Windows středoevropskou, tedy například řecké nebo ruské písmeno v názvu adresáře); validace pak hlásí chyby těchto nástrojů, i když jsou soubory v pořádku. Balíky i nástroje proto na Windows ukládejte do cest bez takových znaků.
+Cesty k nástrojům i k balíkům smějí obsahovat mezery a českou diakritiku. Na Windows smí cesta k balíku obsahovat i znaky mimo znakovou sadu systému (například řecká nebo ruská písmena) a znaky `&`, `%` a `^`. Výjimky, u kterých validace ohlásí u souboru jednu chybu: síťová cesta (`\\server\…`) se znakem mimo znakovou sadu u nástrojů JHOVE a veraPDF, cesta delší než 260 znaků u nástrojů Jpylyzer, Kakadu, shntool, MP3val a Checkmate, a soubor, jehož vlastní název obsahuje znak mimo znakovou sadu systému (nástrojům JHOVE, veraPDF a EPUBCheck se takový soubor nepředá, Kakadu, shntool a MP3val ho neotevřou; Jpylyzer, ImageMagick a Checkmate ho přečtou) nebo (u JHOVE a veraPDF) znak `& | < > ^ % "`. Nástroje samotné ukládejte do cest bez znaků mimo znakovou sadu systému.
 
 Volání nástrojů a čtení jejich výstupu definuje soubor [externalUtils.xml](https://github.com/NLCR/komplexni-validator/blob/master/modules/sharedModule/src/main/resources/nkp/pspValidator/shared/validatorConfig/externalUtils.xml), který je součástí konfigurace validátoru. Výstup nástroje se může mezi verzemi lišit (viz např. [#52](https://github.com/NLCR/komplexni-validator/issues/52)); proto validátor u verze mimo ověřené řady upozorní (v GUI „neověřená verze“, v protokolu jedna informace u pravidel, která nástroj používají) a validace běží dál.
 
