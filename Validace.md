@@ -115,7 +115,7 @@ Co je dobré vědět:
  * Konfigurace, externí nástroje a jejich verze se zjišťují jen jednou pro celou skupinu. Každý balíček se pak validuje samostatně a dostane vlastní výpis i vlastní verdikt (celkový souhrn za skupinu se nevypisuje).
  * Typ a verze DMF se určují pro každý balíček zvlášť, ve skupině tedy mohou být balíčky různých typů.
  * Soubor ve skupině, který není adresář ani ZIP, validátor přeskočí s hláškou „není adresář ani soubor ZIP, ignoruji“.
- * Skupina se **přeruší na prvním balíčku, který nejde zpracovat**, například když v něm chybí hlavní soubor METS nebo soubor INFO, XML soubor nejde načíst, METS uvádí neznámý typ dokumentu nebo pro typ a verzi DMF nejsou v konfiguraci pravidla. Balíčky, které by přišly po něm, se už nezvalidují. Pořadí balíčků určuje souborový systém. Jak poznat, které balíčky se zvalidovaly, popisuje oddíl [Návratové kódy](#návratové-kódy).
+ * Balíček, ze kterého nejde určit typ a verze DMF (chybí nebo je víckrát hlavní soubor METS či soubor INFO, XML soubor nejde načíst, METS uvádí neznámý typ dokumentu nebo pro typ a verzi DMF nejsou v konfiguraci pravidla), se nezvaliduje, ale dostane protokol s jedinou chybou a validace skupiny **pokračuje dalším balíčkem**. Pořadí balíčků určuje souborový systém. Výsledný návratový kód je 1, když se nezvalidoval aspoň jeden balíček; podrobnosti jsou v oddílu [Návratové kódy](#návratové-kódy).
  * Protokol XML se u skupiny ukládá jen do adresáře (`--xml-protocol-dir`); parametr `--xml-protocol-file` se u skupiny ignoruje.
 
 # Verze DMF #
@@ -233,16 +233,18 @@ Pro dávkové zpracování bývá vhodnější nižší podrobnost a XML protoko
 # Návratové kódy #
 Zda je balíček validní, poznáte z výpisu a z protokolu XML, ne z návratového kódu:
  * U každého zvalidovaného balíčku výpis obsahuje řádek „Celkem: … balík je: validní“ (nebo „nevalidní“). Nevalidní balík návratový kód nemění.
- * Protokol XML (je-li zadán `--xml-protocol-file` nebo `--xml-protocol-dir`) vznikne jen pro balíček, který se zvalidoval. U skupiny balíčků tak počet protokolů nebo řádků „Celkem:“ ukáže, kolik balíčků se zvalidovalo.
+ * Protokol XML (je-li zadán `--xml-protocol-file` nebo `--xml-protocol-dir`) vznikne pro balíček, který se zvalidoval, i pro balíček, ze kterého nejde určit typ a verze DMF (viz níže). Nevznikne u balíčku, který nejde přečíst nebo rozbalit.
 
 Návratové kódy CLI:
 
 | kód | význam |
 |-----|--------|
 | `0` | validace proběhla a protokol vznikl (balíček může být validní i nevalidní), nebo byla vyžádána nápověda či verze |
-| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: například pro jeho typ a verzi DMF nejsou v konfiguraci pravidla, balíček neexistuje, nejde přečíst nebo rozbalit |
+| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: nejde určit jeho typ a verzi DMF nebo pro ně není fDMF (protokol přesto vznikne, viz níže), nejde přečíst nebo rozbalit, nebo jeho data nejdou zpracovat; neexistuje; stejný kód dává i neodchycená chyba |
 | `2` | chyba použití: chybějící nebo neznámý parametr či akce, chybná hodnota parametru |
 | `3` | chyba konfigurace validátoru: adresář `--config-dir` neexistuje, chybí v něm `manifest.properties`, má jinou hlavní verzi nebo je vadný |
+
+Když CLI nedokáže určit typ dokumentu a verzi DMF (v adresáři chybí nebo je víckrát soubor METS či INFO, některý z nich není well-formed, METS má neznámý typ, pro zjištěnou verzi není fDMF, nebo adresář balíček vůbec neobsahuje), balíček se nezvaliduje, ale textový výpis i protokol XML (pokud je vyžádán) přesto vzniknou. Protokol je platný podle stejného schématu jako ostatní: element `fdmf` má `type="Neurčeno"` a prázdnou `version`, verdikt je nevalidní a jediná sekce „Rozpoznání balíku“ má jedno pravidlo `PACKAGE_RECOGNIZED` s jednou chybou (ERROR), která uvádí důvod. Stejná hláška jde i na chybový výstup a návratový kód zůstává 1. Ve skupině balíčků takový balíček dostane protokol a validace pokračuje dalším balíčkem. GUI se v těchto případech chová jako dřív: problém ohlásí a protokol nevytvoří.
 
 Do verze 2.9 končily chyby použití a chyby konfigurace kódem 0. Kdo návratový kód vyhodnocuje ve skriptech, ať si to zkontroluje.
 
@@ -268,6 +270,13 @@ Zkratky typů v názvech voleb se změnily. Staré volby validátor přijímá d
 | `--preferred-dmf-comper-version`, `--forced-dmf-comper-version` | `--preferred-dmf-sep-version`, `--forced-dmf-sep-version` |
 
 Zadá-li se nový i starý tvar, má přednost nový. V nových skriptech používejte jen nový tvar. Soubory PDF a EPUB kontrolují nástroje veraPDF (`--verapdf-path`) a EPUBCheck (`--epubcheck-path`), viz [Externí nástroje](#externí-nástroje).
+
+Rozdíly ve výsledcích proti Validátoru e-publikací 2.4, které se týkají identifikátorů:
+ * Název balíčku, který není odvozen od UUID nebo URN:NBN intelektuální entity balíčku (u e-periodik číslo nebo příloha, u e-monografií svazek), je chyba; Validátor e-publikací hlásil varování. Pravidlo se jmenuje `PSP_ID_DERIVED_FROM_IE_ID` (dříve `PSP_ID_DERIVED_FROM_TITLE_ID`).
+ * Stejný identifikátor u více záznamů (pravidla `MODS_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS` a `DC_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS`) je chyba; Validátor e-publikací hlásil varování.
+ * Tvar UUID v záznamech MODS se kontroluje ve všech verzích e-publikací, neplatné UUID je chyba; Validátor e-publikací ho kontroloval jen u e-monografií 2.3, 2.4 a 3.0.
+
+Úplný seznam rozdílů je v poznámkách k vydání.
 
 Rozdíly ve výsledcích proti Validátoru e-publikací 2.4, které se týkají identifikátorů:
  * Název balíčku, který není odvozen od UUID nebo URN:NBN intelektuální entity balíčku (u e-periodik číslo nebo příloha, u e-monografií svazek), je chyba; Validátor e-publikací hlásil varování. Pravidlo se jmenuje `PSP_ID_DERIVED_FROM_IE_ID` (dříve `PSP_ID_DERIVED_FROM_TITLE_ID`).

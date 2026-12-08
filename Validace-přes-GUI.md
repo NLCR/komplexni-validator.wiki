@@ -13,7 +13,7 @@ Tabulka ukazuje u každého nástroje, k čemu slouží a v jakém je stavu:
 
 Nástroje jsou **volitelné**. Bez nástroje se kontroly souborů, které ho potřebují, přeskočí a protokol to uvede. Pokud nástroj leží v adresáři, který aplikace nezná, zadejte ho tlačítkem **Nastavit cestu…** (zadává se adresář, ve kterém je spustitelný soubor nástroje). Cesta se hned zkontroluje. Tlačítko **Zrušit cestu** (jen u nástroje s nastavenou cestou) nastavení odstraní. Instalace nástrojů a odkaz na podporované verze jsou na stránce [Instalace](https://github.com/NLCR/komplexni-validator/wiki/Instalace) (odkazy „Návod k instalaci nástrojů“ a „Podporované verze nástrojů“ v dolní části okna).
 
-Okno zavřete tlačítkem **Pokračovat** (nebo křížkem, aplikace tím neskončí). Když jsou všechny nástroje nalezeny a okno se už dříve zobrazilo, zavře se samo. Kontrolu nástrojů zopakujete tlačítkem **Zkontrolovat znovu**. Odkaz **Zkontrolovat nástroje** v hlavním okně otevře Nastavení na záložce Externí nástroje.
+Okno zavřete tlačítkem **Pokračovat** (nebo klávesou Esc či křížkem, aplikace tím neskončí; Esc nefunguje, dokud kontrola běží). Když jsou všechny nástroje nalezeny a okno se už dříve zobrazilo, zavře se samo. Kontrolu nástrojů zopakujete tlačítkem **Zkontrolovat znovu**. Odkaz **Zkontrolovat nástroje** v hlavním okně otevře Nastavení na záložce Externí nástroje.
 
 Po zavření se zobrazí hlavní okno:
 
@@ -64,7 +64,7 @@ Po stisku **Validovat** se dialog zavře a v hlavním okně se zobrazí průběh
 
 ![Průběh validace](images/gui-07-prubeh.png)
 
-Horní lišta ukazuje název balíčku, typ a verzi DMF, dobu běhu a průběžné počty chyb, varování a informací. Pod ní je ukazatel s aktuální sekcí, pravidlem a počtem hotových pravidel. Seznam sekcí ukazuje stav každé sekce (čeká, probíhá, hotová). Hotové sekce a jejich pravidla můžete procházet už během validace. Během běhu jsou menu **Nastavení** a **Zobrazit** nedostupná.
+Horní lišta ukazuje název balíčku, typ a verzi DMF, dobu běhu a průběžné počty chyb, varování a informací. Pod ní je ukazatel s aktuální sekcí, pravidlem a počtem hotových pravidel. Seznam sekcí ukazuje stav každé sekce (čeká, probíhá, hotová). Hotové sekce a jejich pravidla můžete procházet už během validace. Během běhu jsou menu **Nastavení** a **Výsledky** nedostupná.
 
 **Zrušení validace:** tlačítkem **Zrušit validaci** v horní liště, nebo v menu **Validace → Zrušit validaci**. Výsledky pravidel, která už doběhla, zůstanou; sekce a pravidla, která nedoběhla, jsou označená „zrušeno“ a verdikt je „Zrušeno“.
 
@@ -150,3 +150,5 @@ Zkratky jsou uvedené v menu u příslušných položek. Na macOS se používá 
 | Cmd+. (macOS), Esc (Windows, Linux) | Zrušit validaci |
 | Cmd/Ctrl+, | Nastavení… |
 | Cmd/Ctrl+C | v seznamu problémů zkopíruje vybraný problém |
+
+V dialozích klávesa Esc zavře okno; v Nastavení se při neuložených změnách zeptá, v okně Externí nástroje funguje jako Pokračovat.
