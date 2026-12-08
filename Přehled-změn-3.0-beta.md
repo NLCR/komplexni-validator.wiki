@@ -3,7 +3,7 @@
 > **Co se změnilo proti 3.0-beta.** Stránky označené příponou 3.0-beta popisují vždy nejnovější předběžnou verzi 3.0, nyní 3.0-beta2. Změny proti 3.0-beta jsou v prvním oddílu níže, ostatní oddíly popisují verzi 3.0 jako celek (u některých položek je už zahrnut stav 3.0-beta2).
 
 ## Verze 3.0-beta2 ##
-Změny proti 3.0-beta, datum vydání doplnit. Úplné poznámky k vydání jsou u příslušného vydání na GitHubu.
+Změny proti 3.0-beta. Vydáno 8. 12. 2026, [vydání 3.0-beta2](https://github.com/NLCR/komplexni-validator/releases/tag/v3.0-beta2).
  * **Změny, které mohou změnit výsledek validace:**
    * Externí nástroje: nástroj, který soubor nezkontroloval (spadl, nespustil se, nebo o souboru nic nevypsal), se hlásí jednou chybou „nástroj … soubor nezkontroloval“ s úryvkem výstupu, ne řadou hlášek u jednoho souboru ([issue #32](https://github.com/NLCR/komplexni-validator/issues/32)). Počet a text hlášek se tak mění u nečitelných a prázdných souborů.
    * E-publikace: název balíčku, který neodpovídá identifikátorům intelektuální entity (`PSP_ID_DERIVED_FROM_IE_ID`), je nově chyba, dříve varování ([issue #276](https://github.com/NLCR/komplexni-validator/issues/276)). E-periodikum pojmenované podle UUID titulu místo čísla je tedy nově nevalidní.
